@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hospitalet — Medical &amp; EMS — Digital Håndbogsportal</title>
+  <title>Beredskabet hos Legacy RP — Digital Håndbogsportal</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -877,65 +877,6 @@
       .hero { padding: 20px; }
       .hero h1 { font-size: 1.4rem; }
     }
-  
-    /* Organisationsdiagram */
-    .org-chart { padding: 8px 4px 4px; }
-    .org-top { display: flex; justify-content: center; }
-    .org-node-top {
-      background: var(--primary-soft);
-      border: 2px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 12px 26px;
-      text-align: center;
-      min-width: 240px;
-    }
-    .org-node-top strong { display: block; font-size: 1.05rem; }
-    .org-node-top span { font-size: 0.8rem; color: var(--text-muted); }
-    .org-stem { width: 2px; height: 18px; background: var(--border-light); margin: 0 auto; }
-    .org-fork {
-      height: 22px; width: 50%; margin: 0 auto 0;
-      border: 2px solid var(--border-light); border-bottom: none;
-      border-radius: 10px 10px 0 0;
-    }
-    .org-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .org-col { display: flex; flex-direction: column; align-items: stretch; }
-    .org-dept {
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      text-align: center;
-      margin-bottom: 0;
-    }
-    .org-dept strong { display: block; font-size: 1.02rem; }
-    .org-dept span { font-size: 0.78rem; color: var(--text-muted); }
-    .org-dept.med { background: var(--primary-soft); border: 2px solid var(--primary); }
-    .org-dept.ems { background: var(--success-soft); border: 2px solid var(--success); }
-    .org-link { width: 2px; height: 14px; background: var(--border-light); margin: 0 auto; }
-    .org-rank {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      padding: 9px 12px;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-    .org-rank b { font-weight: 700; }
-    .org-rank small { color: var(--text-muted); font-size: 0.8rem; }
-    .org-rank.top { border-color: rgba(245, 158, 11, 0.55); background: var(--warning-soft); }
-    .org-note { margin-top: 16px; font-size: 0.85rem; color: var(--text-muted); text-align: center; }
-    @media (max-width: 720px) {
-      .org-cols { grid-template-columns: 1fr; gap: 28px; }
-      .org-fork { display: none; }
-    }
-
-    /* Tjekliste */
-    .check-list { list-style: none; padding-left: 0 !important; }
-    .check-list li { margin-bottom: 6px; }
-    .check-item { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.93rem; color: #cbd5e1; }
-    .check-item input { width: 17px; height: 17px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; }
-    .check-item input:checked + span { color: var(--text-dim); text-decoration: line-through; }
-    .skills-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin: 10px 0 4px; }
-    .prove-line { margin-top: 10px; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--success-soft); border: 1px solid rgba(16, 185, 129, 0.3); font-size: 0.88rem; color: #a7f3d0; }
-    .card-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -961,11 +902,12 @@
   <!-- Mobile Top Header -->
   <div class="mobile-header">
     <button class="btn btn-ghost btn-sm" onclick="toggleSidebar()">☰ Menu</button>
-    <strong style="font-size:0.95rem;">Hospitalet • Håndbog</strong>
+    <strong style="font-size:0.95rem;">Beredskabet • Legacy RP</strong>
     <button class="btn btn-ghost btn-sm" onclick="openAdminLogin()">🔒 Admin</button>
   </div>
 
   <div class="app-shell">
+    <!-- Sidebar Navigation -->
     <aside class="sidebar" id="sidebar">
       <div>
         <div class="brand">
@@ -976,8 +918,8 @@
             </svg>
           </div>
           <div>
-            <div class="brand-title">HOSPITALET</div>
-            <div class="brand-sub">Medical &amp; EMS • Håndbogsportal</div>
+            <div class="brand-title">BEREDSKABET</div>
+            <div class="brand-sub">Legacy RP • Håndbogsportal</div>
           </div>
         </div>
 
@@ -985,12 +927,15 @@
         <ul class="nav-list" id="navList">
           <li><a class="nav-link active" href="#forord" onclick="closeSidebarMobile()"><span class="nav-icon">👋</span> <span>Forord &amp; Velkomst</span></a></li>
           <li><a class="nav-link" href="#forventninger" onclick="closeSidebarMobile()"><span class="nav-icon">⭐</span> <span>Forventninger</span></a></li>
-          <li><a class="nav-link" href="#oversigt" onclick="closeSidebarMobile()"><span class="nav-icon">🗺️</span> <span>Organisationsdiagram</span></a></li>
-          <li><a class="nav-link" href="#direktoer" onclick="closeSidebarMobile()"><span class="nav-icon">🏛️</span> <span>Hospital Director</span></a></li>
-          <li><a class="nav-link" href="#medical" onclick="closeSidebarMobile()"><span class="nav-icon">🩺</span> <span>Medical Department</span></a></li>
-          <li><a class="nav-link" href="#ems" onclick="closeSidebarMobile()"><span class="nav-icon">🚑</span> <span>EMS Department</span></a></li>
-          <li><a class="nav-link" href="#regler" onclick="closeSidebarMobile()"><span class="nav-icon">⚖️</span> <span>Regelsæt</span></a></li>
-          <li><a class="nav-link" href="#tjekliste" onclick="closeSidebarMobile()"><span class="nav-icon">✅</span> <span>Oprykning &amp; tjekliste</span></a></li>
+          <li><a class="nav-link" href="#regler" onclick="closeSidebarMobile()"><span class="nav-icon">⚖️</span> <span>Regler hos Beredskabet</span></a></li>
+          <li><a class="nav-link" href="#roller" onclick="closeSidebarMobile()"><span class="nav-icon">🩺</span> <span>Ledelse &amp; Rolleoversigt</span></a></li>
+          <li><a class="nav-link" href="#elever" onclick="closeSidebarMobile()"><span class="nav-icon">🎓</span> <span>Elever &amp; Studerende</span></a></li>
+          <li><a class="nav-link" href="#journal" onclick="closeSidebarMobile()"><span class="nav-icon">📋</span> <span>Journalskrivning</span></a></li>
+          <li><a class="nav-link" href="#radio-telefon" onclick="closeSidebarMobile()"><span class="nav-icon">📻</span> <span>Radio &amp; Telefon (Vagt)</span></a></li>
+          <li><a class="nav-link" href="#doedsfald" onclick="closeSidebarMobile()"><span class="nav-icon">🕯️</span> <span>Retningslinjer ved dødsfald</span></a></li>
+          <li><a class="nav-link" href="#hjemmeopkald" onclick="closeSidebarMobile()"><span class="nav-icon">🏠</span> <span>Hjemmeopkald</span></a></li>
+          <li><a class="nav-link" href="#udlevering" onclick="closeSidebarMobile()"><span class="nav-icon">📂</span> <span>Udlevering af journaler</span></a></li>
+          <li><a class="nav-link hr-nav-link" href="#hr-regler" onclick="closeSidebarMobile()"><span class="nav-icon">🔐</span> <span>HR Regler (Låst)</span></a></li>
         </ul>
       </div>
 
@@ -1000,13 +945,15 @@
       </div>
     </aside>
 
+    <!-- Main Content -->
     <main class="main" id="mainContent">
 
+      <!-- Hero + Live Search -->
       <section class="hero">
         <div class="hero-top">
           <div>
-            <div class="hero-badge">🏥 OFFICIEL DRIFTS- &amp; PERSONALEPORTAL</div>
-            <h1 data-editable>HOSPITALET — MEDICAL &amp; EMS</h1>
+            <div class="hero-badge">🚑 LEGACY RP • OFFICIEL DRIFTS- &amp; PERSONALEPORTAL</div>
+            <h1 data-editable>BEREDSKABET HOS LEGACY RP</h1>
             <p class="hero-motto" data-editable>| Et stærkt beredskab starter med et stærkt samarbejde |</p>
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
@@ -1017,9 +964,13 @@
 
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" class="search-input"
-            placeholder="Søg i hele håndbogen (f.eks. Paramedic, regler, oprykning, træning, Doctor)..."
-            autocomplete="off" />
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Søg i hele håndbogen (f.eks. radio, dødsfald, dommerkendelse, TEMS, hjemmeopkald, journal)..."
+            autocomplete="off"
+          />
           <div class="search-shortcut">
             <button class="clear-search" id="clearSearchBtn" onclick="clearSearch()">Ryd</button>
             <span class="kbd">Ctrl + K</span>
@@ -1028,12 +979,13 @@
 
         <div class="quick-tags">
           <span class="quick-tags-label">Hurtig søgning:</span>
-          <button class="tag-btn" onclick="quickSearch('Doctor')">🩺 Doctor</button>
-          <button class="tag-btn" onclick="quickSearch('Paramedic')">🚑 Paramedic</button>
-          <button class="tag-btn" onclick="quickSearch('Oprykning')">⬆️ Oprykning</button>
-          <button class="tag-btn" onclick="quickSearch('Prøve')">📝 Prøve</button>
-          <button class="tag-btn" onclick="quickSearch('Advarsel')">⚠️ Konsekvenser</button>
-          <button class="tag-btn" onclick="quickSearch('Radio')">📻 Radio</button>
+          <button class="tag-btn" onclick="quickSearch('Radiofrekvens')">📻 Radiofrekvens</button>
+          <button class="tag-btn" onclick="quickSearch('Stå som Åben')">📱 Stå som Åben</button>
+          <button class="tag-btn" onclick="quickSearch('dødsfald')">🕯️ Dødsfald</button>
+          <button class="tag-btn" onclick="quickSearch('Hjemmeopkald')">🏠 Hjemmeopkald</button>
+          <button class="tag-btn" onclick="quickSearch('dommerkendelse')">⚖️ Dommerkendelse</button>
+          <button class="tag-btn" onclick="quickSearch('TEMS')">🛡️ TEMS / HEMS</button>
+          <button class="tag-btn" onclick="quickSearch('Elev')">🎓 Elever</button>
         </div>
 
         <div class="search-status" id="searchStatus">
@@ -1042,16 +994,41 @@
         </div>
       </section>
 
+      <!-- Quick Shift Status Strip -->
       <div class="shift-strip">
-        <div class="strip-card"><div class="strip-icon">🏛️</div><div><div class="strip-label">Afdelinger</div><div class="strip-val" data-editable>Medical + EMS</div></div></div>
-        <div class="strip-card"><div class="strip-icon">📊</div><div><div class="strip-label">Trin</div><div class="strip-val" data-editable>6 i hver afdeling</div></div></div>
-        <div class="strip-card"><div class="strip-icon">⬆️</div><div><div class="strip-label">Oprykning</div><div class="strip-val" data-editable>Ét trin ad gangen</div></div></div>
-        <div class="strip-card"><div class="strip-icon">⚠️</div><div><div class="strip-label">Konsekvenser</div><div class="strip-val" data-editable>Advarsel → afskedigelse</div></div></div>
+        <div class="strip-card">
+          <div class="strip-icon">📻</div>
+          <div>
+            <div class="strip-label">Vagtradio</div>
+            <div class="strip-val" data-editable>Frekvens 2 (Tilgående / Fragående)</div>
+          </div>
+        </div>
+        <div class="strip-card">
+          <div class="strip-icon">📱</div>
+          <div>
+            <div class="strip-label">Vagtstatus i app</div>
+            <div class="strip-val" data-editable>På vagt + Ambulance → Åben</div>
+          </div>
+        </div>
+        <div class="strip-card">
+          <div class="strip-icon">📋</div>
+          <div>
+            <div class="strip-label">Journalpligt</div>
+            <div class="strip-val" data-editable>Navn i overskrift + Underskrift</div>
+          </div>
+        </div>
+        <div class="strip-card">
+          <div class="strip-icon">🕯️</div>
+          <div>
+            <div class="strip-label">Dødserklæring</div>
+            <div class="strip-val" data-editable>Kun uddannede læger</div>
+          </div>
+        </div>
       </div>
 
       <div class="no-results" id="noResults">
         <h3>Ingen resultater matchede din søgning</h3>
-        <p style="color:var(--text-muted);margin:8px 0 14px;">Prøv et andet søgeord som f.eks. <em>Doctor</em>, <em>EMT</em>, <em>regler</em> eller <em>oprykning</em>.</p>
+        <p style="color:var(--text-muted);margin:8px 0 14px;">Prøv et andet søgeord som f.eks. <em>journal</em>, <em>radio</em>, <em>læge</em>, <em>advokat</em> eller <em>politiet</em>.</p>
         <button class="btn btn-primary" onclick="clearSearch()">Nulstil søgning</button>
       </div>
 
@@ -1063,16 +1040,19 @@
         </div>
         <p data-editable id="nyesteOpdateringText">Når der sker ændringer nogen steder, skal de skrives i nyeste opdatering os, så man kan se hvad der er tilføjet... skal stå der indtil næste gang jeg trykker opdater dato eller download index.html (datoen skal opdateres automatisk hvis der trykkes download)</p>
         <ul class="latest-update-list" id="nyesteOpdateringLog">
-          <li data-editable>Håndbogen er skrevet om til to afdelinger (Medical og EMS) med organisationsdiagram, trin, træning, regelsæt og tjekliste.</li>
+          <li data-editable>Opgave-rammedokument for HR (punkt 1–7) tilføjet under HR-afdelingen.</li>
         </ul>
       </div>
 
+      <!-- 1. FORORD -->
       <section class="handbook-section" id="forord" data-section data-section-name="Forord & Velkomst">
         <div class="section-header">
-          <h2 class="section-title"><span>👋</span> <span data-editable>Forord — Velkommen til hospitalet!</span></h2>
+          <h2 class="section-title"><span>👋</span> <span data-editable>Forord — Velkommen til beredskabet!</span></h2>
           <div class="section-header-right">
             <span class="section-badge" data-editable>Introduktion</span>
             <div class="admin-section-controls">
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion op" onclick="moveSection(this, \'up\')">⬆️ Op</button>
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion ned" onclick="moveSection(this, \'down\')">⬇️ Ned</button>
               <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('forord')">+ Kort</button>
               <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
             </div>
@@ -1080,9 +1060,10 @@
         </div>
         <div class="cards-grid single">
           <div class="card" data-searchable>
-            <p data-editable>Hvis du læser dette, er du blevet en del af hospitalet. Du skal være med til at hjælpe dem, der har brug for det, når alle andre løber væk. Det er ikke altid nemt, men det er altid spændende.</p>
-            <p data-editable>Hospitalet har to afdelinger med hver sin uddannelse: <strong>Medical Department</strong> (lægerne) og <strong>EMS Department</strong> (ambulancen). Begge ledes af hospitalsdirektøren. Her kan du se, hvad hver stilling går ud på, hvad du skal kunne for at rykke op, og hvilke regler der gælder for os alle.</p>
-            <p data-editable><strong>Velkommen til holdet. Vi glæder os til at se dig i aktion.</strong></p>
+            <p data-editable>Hvis du læser dette, betyder det, at du er blevet en del af holdet, der rykker ud, når alle andre løber væk. Det er ikke altid kønt, det er ikke altid nemt – men vi lover, at det altid er spændende.</p>
+            <p data-editable>Denne håndbog er lavet for at gøre dit liv lettere (og fordi vi ikke kan være overalt og råbe instrukser i radioen). Her finder du alt fra regler og rutiner til tips, der kan redde både liv og måske en dårlig joke.</p>
+            <p data-editable>Husk, vi er ikke kun kolleger – vi er et hold. Vi hjælper hinanden, vi bakker hinanden op, og vi tager en kop kaffe sammen (eller en Monster), når støvet har lagt sig. Seriøsitet og professionalisme er vigtigt, men uden et grin i ny og næ bliver selv den bedste vagt lidt for lang.</p>
+            <p data-editable><strong>Velkommen til familien i uniform. Vi glæder os til at se dig i aktion – og ja, du skal nok få lov til at trykke på sirenen!</strong></p>
             <div class="card-attachments"></div>
             <div class="admin-card-controls">
               <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
@@ -1094,12 +1075,15 @@
         </div>
       </section>
 
+      <!-- 2. FORVENTNINGER -->
       <section class="handbook-section" id="forventninger" data-section data-section-name="Forventninger">
         <div class="section-header">
-          <h2 class="section-title"><span>⭐</span> <span data-editable>Forventninger til dig som ansat</span></h2>
+          <h2 class="section-title"><span>⭐</span> <span data-editable>Forventninger til dig som ansat i beredskabet</span></h2>
           <div class="section-header-right">
             <span class="section-badge" data-editable>4 kerneværdier</span>
             <div class="admin-section-controls">
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion op" onclick="moveSection(this, \'up\')">⬆️ Op</button>
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion ned" onclick="moveSection(this, \'down\')">⬇️ Ned</button>
               <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('forventninger')">+ Kort</button>
               <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
             </div>
@@ -1119,6 +1103,7 @@
               <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
             </div>
           </div>
+
           <div class="card" data-searchable>
             <div class="card-header">
               <h3 class="card-title" data-editable>2. Tænk kreativt</h3>
@@ -1132,6 +1117,7 @@
               <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
             </div>
           </div>
+
           <div class="card" data-searchable>
             <div class="card-header">
               <h3 class="card-title" data-editable>3. Samarbejd og støt dine kolleger</h3>
@@ -1145,6 +1131,7 @@
               <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
             </div>
           </div>
+
           <div class="card" data-searchable>
             <div class="card-header">
               <h3 class="card-title" data-editable>4. Vær åben og nysgerrig</h3>
@@ -1161,491 +1148,27 @@
         </div>
       </section>
 
-      <section class="handbook-section" id="oversigt" data-section data-section-name="Organisationsdiagram">
+      <!-- 3. REGLER -->
+      <section class="handbook-section" id="regler" data-section data-section-name="Regler hos Beredskabet">
         <div class="section-header">
-          <h2 class="section-title"><span>🗺️</span> <span data-editable>Organisationsdiagram</span></h2>
+          <h2 class="section-title"><span>⚖️</span> <span data-editable>Regler hos Beredskabet</span></h2>
           <div class="section-header-right">
-            <span class="section-badge" data-editable>1 direktør · 2 afdelinger · 12 stillinger</span>
+            <span class="section-badge" data-editable>7 grundregler</span>
             <div class="admin-section-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('oversigt')">+ Kort</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
-            </div>
-          </div>
-        </div>
-        <div class="cards-grid single">
-          <div class="card" data-searchable>
-            <p data-editable>Hospitalet har to uddannelsesveje under én direktør: <strong>Medical</strong> med 6 trin og <strong>EMS</strong> med 6 trin. Højeste rang står øverst, startniveauet nederst.</p>
-            <div class="org-chart">
-              <div class="org-top">
-                <div class="org-node-top"><strong data-editable>Hospital Director</strong><span data-editable>Hospitalsdirektør · øverste leder</span></div>
-              </div>
-              <div class="org-stem"></div>
-              <div class="org-fork"></div>
-              <div class="org-cols">
-          <div class="org-col">
-            <div class="org-dept med"><strong data-editable>Medical Department</strong><span data-editable>Læger · 6 trin</span></div>
-            <div class="org-link"></div>
-            <div class="org-rank top"><b data-editable>Chief Medical Officer</b> <small data-editable>· Medicinsk chef</small></div>
-            <div class="org-link"></div>
-            <div class="org-rank"><b data-editable>Senior Doctor</b> <small data-editable>· Speciallæge</small></div>
-            <div class="org-link"></div>
-            <div class="org-rank"><b data-editable>Emergency Doctor</b> <small data-editable>· Akutlæge</small></div>
-            <div class="org-link"></div>
-            <div class="org-rank"><b data-editable>Doctor</b> <small data-editable>· Læge</small></div>
-            <div class="org-link"></div>
-            <div class="org-rank"><b data-editable>Resident Doctor</b> <small data-editable>· Yngre læge</small></div>
-            <div class="org-link"></div>
-            <div class="org-rank"><b data-editable>Medical Student</b> <small data-editable>· Lægestuderende</small></div>
-          </div>
-          <div class="org-col">
-            <div class="org-dept ems"><strong data-editable>EMS Department</strong><span data-editable>Ambulance · 6 trin</span></div>
-            <div class="org-link"></div>
-            <div class="org-rank top"><b data-editable>Chief of EMS</b> <small data-editable>· Ambulancechef</small></div>
-            <div class="org-link"></div>
-            <div class="org-rank"><b data-editable>Lieutenant / Captain</b> <small data-editable>· Løjtnant / Kaptajn</small></div>
-            <div class="org-link"></div>
-            <div class="org-rank"><b data-editable>Senior Paramedic</b> <small data-editable>· Erfaren paramediciner</small></div>
-            <div class="org-link"></div>
-            <div class="org-rank"><b data-editable>Paramedic</b> <small data-editable>· Paramediciner</small></div>
-            <div class="org-link"></div>
-            <div class="org-rank"><b data-editable>EMT</b> <small data-editable>· Ambulancebehandler</small></div>
-            <div class="org-link"></div>
-            <div class="org-rank"><b data-editable>EMT Trainee</b> <small data-editable>· Ambulanceelev</small></div>
-          </div>
-              </div>
-              <div class="org-note" data-editable>Man starter nederst i sin afdeling og rykker op ét trin ad gangen.</div>
-            </div>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="handbook-section" id="direktoer" data-section data-section-name="Hospital Director">
-        <div class="section-header">
-          <h2 class="section-title"><span>🏛️</span> <span data-editable>Hospital Director</span></h2>
-          <div class="section-header-right">
-            <span class="section-badge" data-editable>Ledelsen</span>
-            <div class="admin-section-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('direktoer')">+ Kort</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
-            </div>
-          </div>
-        </div>
-        <div class="cards-grid single">
-          <div class="card" data-searchable>
-            <div class="card-header">
-              <div>
-                <h3 class="card-title" data-editable>Hospital Director</h3>
-                <div class="card-sub" data-editable>Hospitalsdirektør</div>
-              </div>
-              <span class="role-pill pill-ledelse">Ledelsen</span>
-            </div>
-            <p data-editable>Hospitalsdirektøren er øverste leder og står over begge afdelinger. Rollen er ikke en del af nogen af de to uddannelser, men en lederstilling man når fra toppen af enten Medical eller EMS.</p>
-            <ul>
-              <li data-editable><strong>Ansvar:</strong> Hospitalets samlede drift, økonomi og strategi. Direktøren sætter rammerne, og Chief Medical Officer og Chief of EMS leder hver deres afdeling inden for dem.</li>
-              <li data-editable><strong>Hvem kan blive det:</strong> Den, der er Chief Medical Officer eller Chief of EMS og har bestået direktørtræningen.</li>
-              <li data-editable><strong>Træning:</strong> Hospitalsledelse og strategi, budget og ressourcefordeling, sundhedslov og etik, krisehåndtering og samarbejde mellem de to afdelinger.</li>
-            </ul>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="handbook-section" id="medical" data-section data-section-name="Medical Department">
-        <div class="section-header">
-          <h2 class="section-title"><span>🩺</span> <span data-editable>Medical Department — lægeuddannelsen</span></h2>
-          <div class="section-header-right">
-            <span class="section-badge" data-editable>6 trin</span>
-            <div class="admin-section-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('medical')">+ Kort</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
-            </div>
-          </div>
-        </div>
-        <div class="callout" data-searchable><p data-editable>Rang 1 er den højeste, og den laveste rang er startniveauet. Du skal kunne alt på listen og bestå prøven, før du rykker op. Man kan altid det, man kunne på rangene under.</p></div>
-        <div class="cards-grid">
-          <div class="card" id="med-1" data-searchable>
-            <div class="card-header">
-              <div>
-                <h3 class="card-title" data-editable>1. Chief Medical Officer</h3>
-                <div class="card-sub" data-editable>Medicinsk chef · Øverste rang</div>
-              </div>
-              <span class="role-pill pill-med">Rang 1</span>
-            </div>
-            <p data-editable>Øverste leder af Medical Department. Ansvarlig over for direktøren for medicinsk kvalitet og patientsikkerhed i hele hospitalet.</p>
-            <div class="skills-label">Skal kunne særligt</div>
-            <ul>
-              <li data-editable>Lede hele lægeafdelingen.</li>
-              <li data-editable>Godkende nye læger og uddannelsesforløb.</li>
-              <li data-editable>Fordele ansvar og opgaver.</li>
-              <li data-editable>Håndtere alvorlige behandlingssager.</li>
-              <li data-editable>Kontrollere kvaliteten af patientbehandling.</li>
-              <li data-editable>Vejlede og uddanne Senior Doctors.</li>
-            </ul>
-            <div class="prove-line" data-editable><strong>Prøve:</strong> Lederinterview.</div>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-          <div class="card" id="med-2" data-searchable>
-            <div class="card-header">
-              <div>
-                <h3 class="card-title" data-editable>2. Senior Doctor</h3>
-                <div class="card-sub" data-editable>Speciallæge</div>
-              </div>
-              <span class="role-pill pill-med">Rang 2</span>
-            </div>
-            <p data-editable>Speciallæge. Har fagligt ansvar inden for et speciale, tager de sværeste tilfælde og underviser yngre læger.</p>
-            <div class="skills-label">Skal kunne særligt</div>
-            <ul>
-              <li data-editable>Håndtere komplicerede patientforløb.</li>
-              <li data-editable>Udføre avanceret traumebehandling.</li>
-              <li data-editable>Varetage operationer og specialbehandling.</li>
-              <li data-editable>Undervise og supervisere yngre læger.</li>
-              <li data-editable>Vurdere kritiske patienttilstande.</li>
-            </ul>
-            <div class="prove-line" data-editable><strong>Prøve:</strong> Undervis et hold og bliv godkendt af Chief Medical Officer.</div>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-          <div class="card" id="med-3" data-searchable>
-            <div class="card-header">
-              <div>
-                <h3 class="card-title" data-editable>3. Emergency Doctor</h3>
-                <div class="card-sub" data-editable>Akutlæge</div>
-              </div>
-              <span class="role-pill pill-med">Rang 3</span>
-            </div>
-            <p data-editable>Akutlæge. Modtager kritisk syge og tilskadekomne, leder traumeteamet og samarbejder tæt med EMS.</p>
-            <div class="skills-label">Skal kunne særligt</div>
-            <ul>
-              <li data-editable>Modtage kritisk syge og tilskadekomne patienter.</li>
-              <li data-editable>Behandle skudsår, stikskader og alvorlige traumer.</li>
-              <li data-editable>Udføre genoplivning (CPR).</li>
-              <li data-editable>Håndtere hjertestop og vejrtrækningsproblemer.</li>
-              <li data-editable>Foretage akut stabilisering.</li>
-              <li data-editable>Samarbejde med EMS ved større ulykker.</li>
-            </ul>
-            <div class="prove-line" data-editable><strong>Prøve:</strong> Øvelse sammen med EMS.</div>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-          <div class="card" id="med-4" data-searchable>
-            <div class="card-header">
-              <div>
-                <h3 class="card-title" data-editable>4. Doctor</h3>
-                <div class="card-sub" data-editable>Læge · Færdiguddannet læge</div>
-              </div>
-              <span class="role-pill pill-med">Rang 4</span>
-            </div>
-            <p data-editable>Selvstændig læge. Diagnosticerer og behandler egne patienter og vejleder Resident Doctors.</p>
-            <div class="skills-label">Skal kunne særligt</div>
-            <ul>
-              <li data-editable>Foretage selvstændige patientundersøgelser.</li>
-              <li data-editable>Stille diagnoser.</li>
-              <li data-editable>Behandle almindelige skader og sygdomme.</li>
-              <li data-editable>Sy sår og behandle mindre traumer.</li>
-              <li data-editable>Ordinere medicin inden for hospitalets regler.</li>
-              <li data-editable>Udarbejde komplette patientjournaler.</li>
-            </ul>
-            <div class="prove-line" data-editable><strong>Prøve:</strong> Casetest.</div>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-          <div class="card" id="med-5" data-searchable>
-            <div class="card-header">
-              <div>
-                <h3 class="card-title" data-editable>5. Resident Doctor</h3>
-                <div class="card-sub" data-editable>Yngre læge</div>
-              </div>
-              <span class="role-pill pill-med">Rang 5</span>
-            </div>
-            <p data-editable>Læge under uddannelse. Undersøger patienter, skriver journal og ordinerer behandling, men altid under supervision.</p>
-            <div class="skills-label">Skal kunne særligt</div>
-            <ul>
-              <li data-editable>Gennemføre patientundersøgelser.</li>
-              <li data-editable>Udføre mindre behandlinger.</li>
-              <li data-editable>Assistere ved operationer.</li>
-              <li data-editable>Vurdere vitale værdier.</li>
-              <li data-editable>Arbejde under supervision af en erfaren læge.</li>
-              <li data-editable>Fremlægge behandlingsplaner for sin vejleder.</li>
-            </ul>
-            <div class="prove-line" data-editable><strong>Prøve:</strong> 3 patienter under opsyn af en Doctor.</div>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-          <div class="card" id="med-6" data-searchable>
-            <div class="card-header">
-              <div>
-                <h3 class="card-title" data-editable>6. Medical Student</h3>
-                <div class="card-sub" data-editable>Lægestuderende · Startniveau</div>
-              </div>
-              <span class="role-pill pill-med">Rang 6</span>
-            </div>
-            <p data-editable>Studerende i lægeuddannelsen. Observerer og assisterer under tilsyn og træffer ingen selvstændige beslutninger.</p>
-            <div class="skills-label">Skal kunne særligt</div>
-            <ul>
-              <li data-editable>Grundlæggende patientmodtagelse.</li>
-              <li data-editable>Måling af puls, blodtryk og temperatur.</li>
-              <li data-editable>Grundlæggende førstehjælp.</li>
-              <li data-editable>Kendskab til anatomi.</li>
-              <li data-editable>Observere og assistere læger.</li>
-              <li data-editable>Skrive simple patientnotater under vejledning.</li>
-            </ul>
-            <div class="prove-line" data-editable><strong>Prøve:</strong> Regelprøve og en vagt med en Doctor.</div>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="handbook-section" id="ems" data-section data-section-name="EMS Department">
-        <div class="section-header">
-          <h2 class="section-title"><span>🚑</span> <span data-editable>EMS Department — ambulanceuddannelsen</span></h2>
-          <div class="section-header-right">
-            <span class="section-badge" data-editable>6 trin</span>
-            <div class="admin-section-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('ems')">+ Kort</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
-            </div>
-          </div>
-        </div>
-        <div class="callout" data-searchable><p data-editable>Rang 1 er den højeste, og den laveste rang er startniveauet. Du skal kunne alt på listen og bestå prøven, før du rykker op. Man kan altid det, man kunne på rangene under.</p></div>
-        <div class="cards-grid">
-          <div class="card" id="ems-1" data-searchable>
-            <div class="card-header">
-              <div>
-                <h3 class="card-title" data-editable>1. Chief of EMS</h3>
-                <div class="card-sub" data-editable>Ambulancechef · Øverste rang</div>
-              </div>
-              <span class="role-pill pill-spec">Rang 1</span>
-            </div>
-            <p data-editable>Øverste leder af EMS Department. Ansvarlig over for direktøren for hele ambulancetjenesten og dens beredskab.</p>
-            <div class="skills-label">Skal kunne særligt</div>
-            <ul>
-              <li data-editable>Lede hele EMS-afdelingen.</li>
-              <li data-editable>Godkende uddannelsesforløb.</li>
-              <li data-editable>Udarbejde procedurer for ambulancepersonale.</li>
-              <li data-editable>Varetage personaleledelse.</li>
-              <li data-editable>Kontrollere kvaliteten af præhospital behandling.</li>
-              <li data-editable>Samarbejde med Hospital Director og CMO.</li>
-            </ul>
-            <div class="prove-line" data-editable><strong>Prøve:</strong> Lederinterview.</div>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-          <div class="card" id="ems-2" data-searchable>
-            <div class="card-header">
-              <div>
-                <h3 class="card-title" data-editable>2. Lieutenant / Captain</h3>
-                <div class="card-sub" data-editable>Løjtnant / Kaptajn</div>
-              </div>
-              <span class="role-pill pill-spec">Rang 2</span>
-            </div>
-            <p data-editable>Første ledelsestrin. Leder en vagt og en station, fordeler opgaver og godkender oprykninger op til og med Senior Paramedic.</p>
-            <div class="skills-label">Skal kunne særligt</div>
-            <ul>
-              <li data-editable>Lede ambulancepersonalet på vagten.</li>
-              <li data-editable>Fordele ambulanceopgaver.</li>
-              <li data-editable>Håndtere større hændelser.</li>
-              <li data-editable>Kontrollere patientjournaler.</li>
-              <li data-editable>Vejlede og uddanne personale.</li>
-              <li data-editable>Håndtere konflikter og personalesager.</li>
-            </ul>
-            <div class="prove-line" data-editable><strong>Prøve:</strong> Lederinterview.</div>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-          <div class="card" id="ems-3" data-searchable>
-            <div class="card-header">
-              <div>
-                <h3 class="card-title" data-editable>3. Senior Paramedic</h3>
-                <div class="card-sub" data-editable>Erfaren paramediciner</div>
-              </div>
-              <span class="role-pill pill-spec">Rang 3</span>
-            </div>
-            <p data-editable>Erfaren paramediciner. Tager de svære opgaver og er mentor for nyere kolleger.</p>
-            <div class="skills-label">Skal kunne særligt</div>
-            <ul>
-              <li data-editable>Håndtere kritiske patienter.</li>
-              <li data-editable>Udføre avanceret præhospital behandling.</li>
-              <li data-editable>Varetage traumebehandling.</li>
-              <li data-editable>Assistere ved genoplivning.</li>
-              <li data-editable>Være mentor for Paramedics og EMT.</li>
-              <li data-editable>Vurdere behovet for akutlæge.</li>
-            </ul>
-            <div class="prove-line" data-editable><strong>Prøve:</strong> Vær mentor for en trainee og bliv godkendt af en Captain.</div>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-          <div class="card" id="ems-4" data-searchable>
-            <div class="card-header">
-              <div>
-                <h3 class="card-title" data-editable>4. Paramedic</h3>
-                <div class="card-sub" data-editable>Paramediciner · Færdiguddannet paramediciner</div>
-              </div>
-              <span class="role-pill pill-spec">Rang 4</span>
-            </div>
-            <p data-editable>Avanceret behandling på skadestedet med medicin, drop og EKG. Leder behandlingen af patienten i ambulancen.</p>
-            <div class="skills-label">Skal kunne særligt</div>
-            <ul>
-              <li data-editable>Foretage selvstændig patientvurdering.</li>
-              <li data-editable>Udføre ABCDE-vurdering.</li>
-              <li data-editable>Behandle almindelige traumer.</li>
-              <li data-editable>Håndtere medicinske nødsituationer.</li>
-              <li data-editable>Administrere godkendt medicin.</li>
-              <li data-editable>Transportere og overvåge patienter.</li>
-            </ul>
-            <div class="prove-line" data-editable><strong>Prøve:</strong> Casetest.</div>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-          <div class="card" id="ems-5" data-searchable>
-            <div class="card-header">
-              <div>
-                <h3 class="card-title" data-editable>5. EMT</h3>
-                <div class="card-sub" data-editable>Ambulancebehandler</div>
-              </div>
-              <span class="role-pill pill-spec">Rang 5</span>
-            </div>
-            <p data-editable>Grundlæggende behandling på skadestedet: vitale målinger, ilt, blødningsstop og immobilisering. Assisterer Paramedic.</p>
-            <div class="skills-label">Skal kunne særligt</div>
-            <ul>
-              <li data-editable>Udføre grundlæggende førstehjælp.</li>
-              <li data-editable>Måle vitale værdier.</li>
-              <li data-editable>Stoppe blødninger.</li>
-              <li data-editable>Udføre basal sårbehandling.</li>
-              <li data-editable>Hjælpe med stabilisering og patienttransport.</li>
-              <li data-editable>Assistere Paramedic ved behandling.</li>
-            </ul>
-            <div class="prove-line" data-editable><strong>Prøve:</strong> Praktisk prøve.</div>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-          <div class="card" id="ems-6" data-searchable>
-            <div class="card-header">
-              <div>
-                <h3 class="card-title" data-editable>6. EMT Trainee</h3>
-                <div class="card-sub" data-editable>Ambulanceelev · Startniveau</div>
-              </div>
-              <span class="role-pill pill-spec">Rang 6</span>
-            </div>
-            <p data-editable>Elev i ambulancetjenesten. Kører med som observatør, lærer udstyret at kende og behandler ikke selvstændigt.</p>
-            <div class="skills-label">Skal kunne særligt</div>
-            <ul>
-              <li data-editable>Grundlæggende førstehjælp.</li>
-              <li data-editable>Kende ambulanceudstyr.</li>
-              <li data-editable>Lære patientmodtagelse.</li>
-              <li data-editable>Lære kommunikation over radio.</li>
-              <li data-editable>Observere og assistere EMT.</li>
-              <li data-editable>Følge sin makker under alle opgaver.</li>
-            </ul>
-            <div class="prove-line" data-editable><strong>Prøve:</strong> Regelprøve og en vagt med en mentor.</div>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="handbook-section" id="regler" data-section data-section-name="Regelsæt">
-        <div class="section-header">
-          <h2 class="section-title"><span>⚖️</span> <span data-editable>Regelsæt</span></h2>
-          <div class="section-header-right">
-            <span class="section-badge" data-editable>5 afsnit</span>
-            <div class="admin-section-controls">
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion op" onclick="moveSection(this, \'up\')">⬆️ Op</button>
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion ned" onclick="moveSection(this, \'down\')">⬇️ Ned</button>
               <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('regler')">+ Kort</button>
               <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
             </div>
           </div>
         </div>
-        <div class="callout warning" data-searchable><p data-editable>Reglerne gælder for alle i Medical og EMS. Brydes de, følger konsekvenserne nederst.</p></div>
         <div class="cards-grid">
           <div class="card" data-searchable>
             <div class="card-header">
-              <h3 class="card-title" data-editable>Generelle regler</h3>
-              <span class="role-pill pill-ledelse">Alle</span>
+              <h3 class="card-title" data-editable>Vær professionel og kommuniker</h3>
+              <span class="role-pill pill-med">Teamwork</span>
             </div>
-            <ol>
-              <li data-editable>Vær høflig og respektfuld over for patienter og kolleger.</li>
-              <li data-editable>Brug radioen kort og klart, og kun til tjenesten.</li>
-              <li data-editable>Behandl alle patienter lige, uanset hvem de er.</li>
-              <li data-editable>Hold tavshed om det, du ser og hører i tjenesten.</li>
-              <li data-editable>Gør kun det, din rang må, og brug kun det udstyr og den medicin, du har lov til.</li>
-              <li data-editable>Mød til tiden, og meld afbud, hvis du ikke kan komme.</li>
-              <li data-editable>Brug aldrig tjenestens køretøjer, udstyr eller medicin privat.</li>
-              <li data-editable>Følg ordrer fra dine overordnede. Hvis noget er farligt, så sig det først.</li>
-            </ol>
+            <p data-editable>Vi kan ikke læse hinandens tanker, selvom det kunne være virkelig smart. Vær professionel når du er på arbejde, og kommuniker med din kollega, hvis du er i tvivl om noget, hvis der er noget der irriterer dig, eller andet. Vi er et team.</p>
             <div class="card-attachments"></div>
             <div class="admin-card-controls">
               <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
@@ -1654,17 +1177,13 @@
               <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
             </div>
           </div>
+
           <div class="card" data-searchable>
             <div class="card-header">
-              <h3 class="card-title" data-editable>Medical Department</h3>
-              <span class="role-pill pill-med">Medical</span>
+              <h3 class="card-title" data-editable>Følg ledelsen</h3>
+              <span class="role-pill pill-ledelse">Kommandovej</span>
             </div>
-            <ol>
-              <li data-editable>Skriv journal på hver patient.</li>
-              <li data-editable>Recepter og operationer må kun Doctor og højere give.</li>
-              <li data-editable>Resident Doctor og Medical Student arbejder altid under opsyn.</li>
-              <li data-editable>De mest kritiske patienter behandles først.</li>
-            </ol>
+            <p data-editable>Ledelsen har overblikket, og kommer der en ordre fra dem, forventes det at denne ordre følges. Her hjælper det ikke at hviske: “Min idé er meget bedre”. Hvis du i så fald tror det, så læs reglen ovenover. Kommuniker.</p>
             <div class="card-attachments"></div>
             <div class="admin-card-controls">
               <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
@@ -1673,17 +1192,13 @@
               <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
             </div>
           </div>
+
           <div class="card" data-searchable>
             <div class="card-header">
-              <h3 class="card-title" data-editable>EMS Department</h3>
-              <span class="role-pill pill-spec">EMS</span>
+              <h3 class="card-title" data-editable>Specialkøretøjer er ikke legetøj</h3>
+              <span class="role-pill pill-alert">Køretøjer</span>
             </div>
-            <ol>
-              <li data-editable>Sikre skadestedet, før du behandler.</li>
-              <li data-editable>Kør forsvarligt, og brug udrykning kun ved rigtige udkald.</li>
-              <li data-editable>Meld status til centralen og hospitalet.</li>
-              <li data-editable>Efterlad aldrig ambulancen åben eller uden opsyn.</li>
-            </ol>
+            <p data-editable>MC, helikopter og andet skal kun bruges til deres godkendte opgaver. Ingen vilde stunts, eller en tur rundt om blokken.</p>
             <div class="card-attachments"></div>
             <div class="admin-card-controls">
               <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
@@ -1692,17 +1207,13 @@
               <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
             </div>
           </div>
+
           <div class="card" data-searchable>
             <div class="card-header">
-              <h3 class="card-title" data-editable>Oprykning</h3>
-              <span class="role-pill pill-hr">Karriere</span>
+              <h3 class="card-title" data-editable>Sikkerhed først</h3>
+              <span class="role-pill pill-alert">Egensikkerhed</span>
             </div>
-            <ol>
-              <li data-editable>Man rykker ét trin ad gangen.</li>
-              <li data-editable>Du skal have bestået træningen og prøven for trinnet.</li>
-              <li data-editable>En overordnet skal godkende oprykningen.</li>
-              <li data-editable>Du skal have været aktiv i en periode, ledelsen bestemmer.</li>
-            </ol>
+            <p data-editable>Vi kan ikke sikre patienten den rigtige hjælp, hvis vi selv er i fare. Hold øje med dine omgivelser, og vurder om du er i sikkerhed, inden du træder til og hjælper patienten.</p>
             <div class="card-attachments"></div>
             <div class="admin-card-controls">
               <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
@@ -1711,18 +1222,43 @@
               <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
             </div>
           </div>
+
           <div class="card" data-searchable>
             <div class="card-header">
-              <h3 class="card-title" data-editable>Konsekvenser</h3>
-              <span class="role-pill pill-alert">Sanktioner</span>
+              <h3 class="card-title" data-editable>Dokumentation er hellig</h3>
+              <span class="role-pill pill-med">Journal</span>
             </div>
-            <p data-editable>Grove brud giver afskedigelse med det samme. Det gælder for eksempel misbrug af medicin, at svigte en patient med vilje eller at true andre.</p>
-            <ol>
-              <li data-editable>Mundtlig advarsel</li>
-              <li data-editable>Skriftlig advarsel</li>
-              <li data-editable>Nedrykning</li>
-              <li data-editable>Afskedigelse</li>
-            </ol>
+            <p data-editable>Hvis det ikke står i rapporten, så er det ikke sket. Små skader, hvor der ikke er brugt de store redskaber eller ressourcer, behøver ikke at blive skrevet ned. Er det en mere omfattende procedure skal det skrives ned, for din sikkerhed men også for patientens.</p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable>
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Tavshedspligt</h3>
+              <span class="role-pill pill-alert">Fortroligt</span>
+            </div>
+            <p data-editable>Det betyder, at oplysninger om patienter bliver mellem os og journalen. Vi går ikke ud i byen og fortæller historier, hvor personer kan genkendes, og vi taler ikke højt om patienter i det offentlige rum. Patienternes tillid er lige så vigtig som deres behandling.</p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable>
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Uniform</h3>
+              <span class="role-pill pill-hr">Påklædning</span>
+            </div>
+            <p data-editable>Vi skal bære den uniform, som passer til vores stilling. Vi har bestemte uniformer på hospitalet, men ønsker du at bære andet, skal det først godkendes af ledelsen, men tænk dig om. Hvis du vil lave modeopvisning, så find en anden catwalk end hospitalet.</p>
             <div class="card-attachments"></div>
             <div class="admin-card-controls">
               <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
@@ -1734,86 +1270,232 @@
         </div>
       </section>
 
-      <section class="handbook-section" id="tjekliste" data-section data-section-name="Oprykning & tjekliste">
+      <!-- 4. LEDELSE & ROLLEOVERSIGT -->
+      <section class="handbook-section" id="roller" data-section data-section-name="Ledelse & Rolleoversigt">
         <div class="section-header">
-          <h2 class="section-title"><span>✅</span> <span data-editable>Oprykning &amp; tjekliste</span></h2>
+          <h2 class="section-title"><span>🩺</span> <span data-editable>Ledelse &amp; Rolleoversigt — Hvem gør hvad?</span></h2>
           <div class="section-header-right">
-            <span class="section-badge" data-editable>Sæt flueben</span>
+            <span class="section-badge" data-editable>15 roller</span>
             <div class="admin-section-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('tjekliste')">+ Kort</button>
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion op" onclick="moveSection(this, \'up\')">⬆️ Op</button>
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion ned" onclick="moveSection(this, \'down\')">⬇️ Ned</button>
+              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('roller')">+ Kort</button>
               <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
             </div>
           </div>
         </div>
-        <div class="callout" data-searchable><p data-editable><strong>Regler for at rykke op:</strong> 1) Bestå teoriprøven for trinnet. 2) Bestå den praktiske prøve eller simulationen. 3) Bliv godkendt af en person på næste niveau i samme afdeling. 4) Man springer aldrig et trin over. Vil du videre til den anden afdeling, starter du forfra nederst i den.</p></div>
-        <div class="cards-grid">
-          <div class="card" data-searchable>
+
+        <div class="filter-tabs" id="roleFilterTabs">
+          <button class="filter-tab active" onclick="filterRoles('all', this)">Alle roller (15)</button>
+          <button class="filter-tab" onclick="filterRoles('ledelse', this)">Ledelse (3)</button>
+          <button class="filter-tab" onclick="filterRoles('hr', this)">HR &amp; Uddannelse (2)</button>
+          <button class="filter-tab" onclick="filterRoles('medicinsk', this)">Medicinsk Personale (5)</button>
+          <button class="filter-tab" onclick="filterRoles('specialer', this)">Specialer (5)</button>
+        </div>
+
+        <div class="cards-grid" id="rolesGrid">
+          <div class="card" data-searchable data-role-group="ledelse">
             <div class="card-header">
-              <h3 class="card-title" data-editable>Fælles moduler (for alle)</h3>
-              <span class="role-pill pill-ledelse">Alle</span>
-            </div>
-            <ul class="check-list">
-              <li><label class="check-item"><input type="checkbox" data-check="fael-1"><span data-editable>Hospitalsintroduktion og regler</span></label></li>
-              <li><label class="check-item"><input type="checkbox" data-check="fael-2"><span data-editable>Patientsikkerhed, håndhygiejne og tavshedspligt</span></label></li>
-              <li><label class="check-item"><input type="checkbox" data-check="fael-3"><span data-editable>Grundlæggende HLR og førstehjælp</span></label></li>
-              <li><label class="check-item"><input type="checkbox" data-check="fael-4"><span data-editable>Kommunikation og radio</span></label></li>
-              <li><label class="check-item"><input type="checkbox" data-check="fael-5"><span data-editable>Samarbejde mellem Medical og EMS</span></label></li>
-            </ul>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-          <div class="card" data-searchable>
-            <div class="card-header">
-              <h3 class="card-title" data-editable>Medical Department</h3>
-              <span class="role-pill pill-med">Medical</span>
-            </div>
-            <ul class="check-list">
-              <li><label class="check-item"><input type="checkbox" data-check="med-1"><span data-editable>Medical Student (Lægestuderende)</span></label></li>
-              <li><label class="check-item"><input type="checkbox" data-check="med-2"><span data-editable>Resident Doctor (Yngre læge)</span></label></li>
-              <li><label class="check-item"><input type="checkbox" data-check="med-3"><span data-editable>Doctor (Læge)</span></label></li>
-              <li><label class="check-item"><input type="checkbox" data-check="med-4"><span data-editable>Emergency Doctor (Akutlæge)</span></label></li>
-              <li><label class="check-item"><input type="checkbox" data-check="med-5"><span data-editable>Senior Doctor (Speciallæge)</span></label></li>
-              <li><label class="check-item"><input type="checkbox" data-check="med-6"><span data-editable>Chief Medical Officer (Medicinsk chef)</span></label></li>
-            </ul>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-          <div class="card" data-searchable>
-            <div class="card-header">
-              <h3 class="card-title" data-editable>EMS Department</h3>
-              <span class="role-pill pill-spec">EMS</span>
-            </div>
-            <ul class="check-list">
-              <li><label class="check-item"><input type="checkbox" data-check="ems-1"><span data-editable>EMT Trainee (Ambulanceelev)</span></label></li>
-              <li><label class="check-item"><input type="checkbox" data-check="ems-2"><span data-editable>EMT (Ambulancebehandler)</span></label></li>
-              <li><label class="check-item"><input type="checkbox" data-check="ems-3"><span data-editable>Paramedic (Paramediciner)</span></label></li>
-              <li><label class="check-item"><input type="checkbox" data-check="ems-4"><span data-editable>Senior Paramedic (Erfaren paramediciner)</span></label></li>
-              <li><label class="check-item"><input type="checkbox" data-check="ems-5"><span data-editable>Lieutenant / Captain (Løjtnant / Kaptajn)</span></label></li>
-              <li><label class="check-item"><input type="checkbox" data-check="ems-6"><span data-editable>Chief of EMS (Ambulancechef)</span></label></li>
-            </ul>
-            <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
-          </div>
-          <div class="card" data-searchable>
-            <div class="card-header">
-              <h3 class="card-title" data-editable>Hospital Director</h3>
+              <h3 class="card-title" data-editable>Regionschef</h3>
               <span class="role-pill pill-ledelse">Ledelsen</span>
             </div>
-            <ul class="check-list">
-              <li><label class="check-item"><input type="checkbox" data-check="dir-1"><span data-editable>Direktørtræning (kræver Chief Medical Officer eller Chief of EMS)</span></label></li>
-            </ul>
+            <p data-editable>Ansvarlig for den overordnede ledelse af beredskabet i regionen. Træffer beslutninger, sikrer koordinering mellem enheder og har det endelige ansvar for indsatsen. Nogle gange lykkes det, andre gange ikke.</p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable data-role-group="ledelse">
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Beredskabschef</h3>
+              <span class="role-pill pill-ledelse">Ledelsen</span>
+            </div>
+            <p data-editable>Står for den daglige operative ledelse under indsatsen. Koordinerer holdene på stedet, fordeler ressourcer og sikrer, at indsatsen forløber effektivt og sikkert. Arbejder tæt sammen med regionschefen. (Hvilket er meget værdsat).</p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable data-role-group="ledelse">
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Regionschef Personlig Assistent</h3>
+              <span class="role-pill pill-ledelse">Ledelsen</span>
+            </div>
+            <p data-editable>Støtter ledelsen med planlægning, administration og koordinering. Holder miraklerne kørende, så vi andre kan gøre vores arbejde.</p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable data-role-group="hr">
+            <div class="card-header">
+              <h3 class="card-title" data-editable>HR</h3>
+              <span class="role-pill pill-hr">HR &amp; Uddannelse</span>
+            </div>
+            <p data-editable>HR er ansvarlig for personaleadministration og trivsel i beredskabet. De holder styr på ansættelser og fravær. HR er dem, du skal kontakte, hvis du har spørgsmål om regler, løn eller generelle personaleforhold. Papirarbejde, kurser og overlevelsesplaner – tak for HR!</p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable data-role-group="hr">
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Uddannelsesvejleder</h3>
+              <span class="role-pill pill-hr">HR &amp; Uddannelse</span>
+            </div>
+            <p data-editable>Uddannelsesvejlederen sørger for, at alle medlemmer får den træning og vejledning, de har brug for. Det inkluderer introduktion, planlægning af undervisning, og opfølgning på deres kompetencer. Uddannelsesvejlederen kan være en personlig GPS til viden og overlevelse!</p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable data-role-group="medicinsk">
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Læge</h3>
+              <span class="role-pill pill-med">Medicinsk</span>
+            </div>
+            <p data-editable>Holdets medicinske kaptajn og overbliks-superhelt. Lægen vurderer situationen og beslutter, hvilken behandling der skal sættes i gang, og sørger for at patienten får den bedst mulige pleje. De bevæger sig gennem kaos, selvsikkert og legende, på trods af at de nogle gange tænker “Hvordan fanden endte jeg her?”</p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable data-role-group="medicinsk">
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Paramediciner</h3>
+              <span class="role-pill pill-med">Medicinsk</span>
+            </div>
+            <p data-editable>Holdets akutte specialist. De håndterer kritiske patienter, udfører avancerede behandlinger på skadestedet og under transport. Paramedicineren holder hovedet koldt og balancerer mellem livreddende beslutninger og forsøger at huske, hvor de lagde deres udstyr for 30 sekunder siden.</p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable data-role-group="medicinsk">
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Ambulancebehandler</h3>
+              <span class="role-pill pill-med">Medicinsk</span>
+            </div>
+            <p data-editable>Første kontakt med patienten og er en multitasking-superhelt. De vurderer, stabiliserer og holder styr på patienter, kolleger og andre små kaos-momenter, samtidig med de prøver at forklare, hvorfor det hele tager lidt længere tid, når trafikken er imod dem.</p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable data-role-group="medicinsk">
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Ambulance Elev</h3>
+              <span class="role-pill pill-med">Under uddannelse</span>
+            </div>
+            <p data-editable>Den nye på holdet, som prøver at finde ud af, hvad alt udstyret skal bruges til. De stiller mange spørgsmål og bliver langsomt en stabil del af teamet. Ambulanceeleven balancerer mellem entusiasme og kaos, og lærer ofte af deres små, uskyldige fejl – som vi alle kan grine af.</p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable data-role-group="medicinsk">
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Lægestuderende</h3>
+              <span class="role-pill pill-med">Under uddannelse</span>
+            </div>
+            <p data-editable>Den nysgerrige nybegynder, der prøver at forstå alt fra medicinske procedurer til hvordan kaosset på hospitalet egentlig fungerer. Den studerende hjælper, observerer og bliver stille og roligt til en værdifuld del af teamet.</p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable data-role-group="specialer">
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Akutlæge</h3>
+              <span class="role-pill pill-spec">Speciale</span>
+            </div>
+            <p data-editable>Den medicinske ekspert på skadestedet, der håndterer kritiske og komplekse patienter. Akutlægen vurderer patientens tilstand, prioriterer behandling, og træffer beslutning om videre behandling og transport. De tager ansvar, beslutninger, og prøver at lade som om at alle tingene er under kontrol, når de tydeligvis ikke er.</p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable data-role-group="specialer">
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Psykiater</h3>
+              <span class="role-pill pill-spec">Speciale</span>
+            </div>
+            <p data-editable>Psykiateren vurderer patienters psykologiske tilstand, støtter både patienter og kollegaer. Psykiateren kombinerer faglig ekspertise med tålmodighed, empati og evnen til at bevare overblikket. Den rolige stemme midt i kaosset – og til tider kan de tænke, at nogle gange er deres kollegaer næsten mere udfordrende end patienterne. <em>(Se også Håndbog for Psykiatri)</em></p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable data-role-group="specialer">
+            <div class="card-header">
+              <h3 class="card-title" data-editable>TEMS (Tactical Emergency Medical Support)</h3>
+              <span class="role-pill pill-spec">Speciale</span>
+            </div>
+            <p data-editable>Specialteam der kombinerer medicinsk ekspertise med taktik. De træder ind i farlige og uforudsigelige situationer. De bruges ved anmodning fra politiet, eller i situationer hvor der udveksles skud. Nogle gange kunne det være fedt, hvis de kunne løbe i slowmotion mens et fedt soundtrack kører i baggrunden.</p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable data-role-group="specialer">
+            <div class="card-header">
+              <h3 class="card-title" data-editable>HEMS (Helicopter Emergency Medical Service)</h3>
+              <span class="role-pill pill-spec">Speciale</span>
+            </div>
+            <p data-editable>Luftens helte. De flyver ind, når andre ikke kan nå frem, og udfører avanceret behandling og transporterer patienten sikkert. De har overblik, holder hovedet koldt, samt prøver at huske på, hvilke knapper der gør hvad.</p>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable data-role-group="specialer">
+            <div class="card-header">
+              <h3 class="card-title" data-editable>MC (Motorcykel Behandler)</h3>
+              <span class="role-pill pill-spec">Speciale</span>
+            </div>
+            <p data-editable>MC er ikke til daglig drift eller personlige ærinder. De kan deltage i arrangementer, bilshows og andre events. Det kræver uddannet personale med balanceevne, så det ikke bliver for pinligt.</p>
             <div class="card-attachments"></div>
             <div class="admin-card-controls">
               <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
@@ -1822,13 +1504,657 @@
             </div>
           </div>
         </div>
-        <div style="margin-top:12px;"><button class="btn btn-ghost btn-sm" onclick="resetChecklist()">↺ Nulstil tjekliste</button></div>
+      </section>
+
+      <!-- 5. RETNINGSLINJER FOR ELEVER OG STUDERENDE -->
+      <section class="handbook-section" id="elever" data-section data-section-name="Elever & Studerende">
+        <div class="section-header">
+          <h2 class="section-title"><span>🎓</span> <span data-editable>Retningslinjer for Elever og Studerende</span></h2>
+          <div class="section-header-right">
+            <span class="section-badge" data-editable>Læring &amp; drift</span>
+            <div class="admin-section-controls">
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion op" onclick="moveSection(this, \'up\')">⬆️ Op</button>
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion ned" onclick="moveSection(this, \'down\')">⬇️ Ned</button>
+              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('elever')">+ Kort</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" data-searchable>
+          <p data-editable>Elever og studerende er en vigtig del af beredskabet – de er fremtidens kollegaer, og deres læring afhænger af samarbejdet mellem dem selv, de uddannede og vejlederne. Derfor har alle et fælles ansvar for, at læring og drift går hånd i hånd, uden at gå på kompromis med patientsikkerhed eller faglighed.</p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card" data-searchable>
+            <div class="card-header"><h3 class="card-title" data-editable>Generelle retningslinjer</h3></div>
+            <ul>
+              <li data-editable>Elever og studerende må kun køre alene, hvis de føler sig trygge i opgaven, og det vurderes forsvarligt i forhold til patientens tilstand.</li>
+              <li data-editable>En lægestuderende bør som udgangspunkt følge en uddannet læge, for at lære arbejdsgange, kommunikation og behandlingsprincipper.</li>
+              <li data-editable>Dog kan den studerende også følge en behandler ud i marken, hvis det giver relevant læring.</li>
+              <li data-editable>Hvis der er behov for lægefaglig assistance på hospitalet, skal den studerende vende tilbage og hjælpe dér.</li>
+              <li data-editable>Det samme gælder den anden vej rundt: en behandler-elev må gerne gå med en læge, hvis det bidrager til deres læring.</li>
+            </ul>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable>
+            <div class="card-header"><h3 class="card-title" data-editable>Elever og Studerendes Ansvar</h3></div>
+            <ul>
+              <li data-editable>Det er elevens og den studerendes eget ansvar at opsøge læring, stille spørgsmål og aktivt deltage i arbejdet.</li>
+              <li data-editable>De skal selv opsøge kollegaer at følges med, melde sig ind på radio, og vise initiativ – både i drift og på hospitalet.</li>
+              <li data-editable>De skal være ærlige omkring deres kompetenceniveau, og sige fra, hvis de føler sig usikre.</li>
+            </ul>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable>
+            <div class="card-header"><h3 class="card-title" data-editable>Den Uddannedes Ansvar</h3></div>
+            <ul>
+              <li data-editable>Når en uddannet møder ind, bør de tjekke, hvem der ellers er på vagt – især om der er elever eller studerende til stede.</li>
+              <li data-editable>Hvis der er en elev på arbejde, skal de opsøges og tilbydes at følges med, så ingen står alene uden læringsmuligheder.</li>
+              <li data-editable>Den uddannede skal aktivt inddrage eleven i arbejdsopgaver, forklare beslutninger, og give plads til læring, også i pressede situationer.</li>
+            </ul>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable>
+            <div class="card-header"><h3 class="card-title" data-editable>Vejlederens Ansvar</h3></div>
+            <p data-editable>Vejlederen har det overordnede ansvar for, at eleven eller den studerende opnår deres læringsmål inden for uddannelsesperioden. Det indebærer at:</p>
+            <ul>
+              <li data-editable>Følge op på læringsmål og erfaringer løbende.</li>
+              <li data-editable>Opsøge kollegaer, der har haft eleven med, for at høre om progression og indsats.</li>
+              <li data-editable>Sikre, at eleven får relevant erfaring i både hospitalets og det præhospitale arbejde.</li>
+              <li data-editable>Tage samtaler, hvis der er behov for støtte, ekstra undervisning eller justering i læringsplanen.</li>
+            </ul>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. JOURNALSPRIVNING -->
+      <section class="handbook-section" id="journal" data-section data-section-name="Journalskrivning">
+        <div class="section-header">
+          <h2 class="section-title"><span>📋</span> <span data-editable>Journalskrivning &amp; Skabeloner</span></h2>
+          <div class="section-header-right">
+            <span class="section-badge" data-editable>1-klik kopiering</span>
+            <div class="admin-section-controls">
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion op" onclick="moveSection(this, \'up\')">⬆️ Op</button>
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion ned" onclick="moveSection(this, \'down\')">⬇️ Ned</button>
+              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('journal')">+ Kort</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout warning" data-searchable>
+          <p data-editable><strong>Hvis det ikke er skrevet ned, er det ikke sket.</strong> En journal <strong>SKAL</strong> altid indeholde: <strong>1) Patientens navn (i overskriften)</strong> og <strong>2) Hvem der har skrevet journalen</strong>.</p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card" data-searchable>
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Eksempel på Standard Patientjournal</h3>
+              <span class="role-pill pill-med">Skabelon</span>
+            </div>
+            <div class="template-header">
+              <span class="template-label">Klar til MDT / Journalsystem</span>
+              <button class="btn btn-primary btn-sm" onclick="copyTemplate('tpl-standard')">📋 Kopiér skabelon</button>
+            </div>
+            <div class="template-box" id="tpl-standard" data-editable>Hændelsesbeskrivelse
+- Borger blev fundet bevidstløs på parkeringspladsen. Synlige kvæstelser på hoved og venstre arm. Vidner fortalte at borgeren muligvis blev påkørt.
+
+Observationer
+- Borgeren fremstod forvirret, men samarbejdsvillig. Reagerede normalt på smerte. Ingen tegn på påvirkning.
+
+Behandling
+- Foretog hurtig bevidsthedstjek, ABC-Vurdering. Rensede sår, påførte bandage. Transporterede borgeren tilbage til hospitalet, hvor der blev foretaget røntgen.
+- Røntgen viste ingen tegn på skader.
+
+Konklusion
+- Borger er blevet rådgivet til at indtage paracetamol. Hvis han fortsat oplever smerter, eller komplikationer inden for en uge skal han henvende sig igen.
+
+Underskrift:
+Dit Navn | P-nummer</div>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable>
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Eksempel på Journal ved dødsfald</h3>
+              <span class="role-pill pill-alert">Dødsfald</span>
+            </div>
+            <div class="template-header">
+              <span class="template-label">Kun ved lægeerklæret dødsfald</span>
+              <button class="btn btn-primary btn-sm" onclick="copyTemplate('tpl-death')">📋 Kopiér skabelon</button>
+            </div>
+            <div class="template-box" id="tpl-death" data-editable>Dato: DD/MM/ÅÅÅÅ
+Navn på afdøde: Fulde Navn
+CPR: XXXXXX-XXXX
+
+Køn:
+Mand / Kvinde
+
+Dødsårsag:
+Beskriv skader, fund og medicinsk årsag til dødsfaldet.
+
+Dødstidspunkt:
+TT.MM
+
+Underskrevet af:
+Lægens Navn | P-nummer</div>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. RADIO & TELEFON -->
+      <section class="handbook-section" id="radio-telefon" data-section data-section-name="Radio & Telefon (Vagt)">
+        <div class="section-header">
+          <h2 class="section-title"><span>📻</span> <span data-editable>Radio &amp; Telefon ved vagtstart</span></h2>
+          <div class="section-header-right">
+            <span class="section-badge" data-editable>Daglig rutine</span>
+            <div class="admin-section-controls">
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion op" onclick="moveSection(this, \'up\')">⬆️ Op</button>
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion ned" onclick="moveSection(this, \'down\')">⬇️ Ned</button>
+              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('radio-telefon')">+ Kort</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card" data-searchable>
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Radio — Frekvens 2</h3>
+              <span class="role-pill pill-med">Kommunikation</span>
+            </div>
+            <p data-editable>Vores radiofrekvens er <strong>2</strong>. Den skal du være forbundet til, når du er på arbejde, så vi kan kommunikere og få fat på hinanden.</p>
+            <p data-editable>Hold radiokommunikationen til et minimum, så det ikke forstyrrer andre i deres arbejde.</p>
+            <ul>
+              <li data-editable><strong>Når du møder ind:</strong> Annoncér over radioen med dit P-nummer, f.eks.: <code>"L-01 er tilgående"</code></li>
+              <li data-editable><strong>Når du går af vagt:</strong> Annoncér over radioen med dit P-nummer, f.eks.: <code>"L-01 er fragående"</code></li>
+            </ul>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable>
+            <div class="card-header">
+              <h3 class="card-title" data-editable>Telefonen — Vagtstatus &amp; Åbn hospitalet</h3>
+              <span class="role-pill pill-ledelse">3 trin</span>
+            </div>
+            <p data-editable>Når du møder på arbejde, skal du på din telefon sikre både egen vagtstatus og at borgerne kan ringe efter os:</p>
+            <div class="steps-grid">
+              <div class="step-card">
+                <div class="step-num">1</div>
+                <p data-editable>Åbn appen <strong>Firmaer</strong> på din telefon.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">2</div>
+                <p data-editable>Under <em>Oversigt</em>: Tryk på knappen så du skifter fra <em>Ikke på vagt</em> til <strong>På vagt</strong>.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">3</div>
+                <p data-editable>Gå til fanen <strong>Firmaer</strong> → vælg <strong>Ambulance</strong> → tryk på den grønne knap <strong>Stå som Åben</strong>.</p>
+              </div>
+            </div>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. RETNINGSLINJER VED DØDSFALD -->
+      <section class="handbook-section" id="doedsfald" data-section data-section-name="Retningslinjer ved dødsfald">
+        <div class="section-header">
+          <h2 class="section-title"><span>🕯️</span> <span data-editable>Retningslinjer ved dødsfald</span></h2>
+          <div class="section-header-right">
+            <span class="section-badge" data-editable>Klinisk procedure</span>
+            <div class="admin-section-controls">
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion op" onclick="moveSection(this, \'up\')">⬆️ Op</button>
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion ned" onclick="moveSection(this, \'down\')">⬇️ Ned</button>
+              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('doedsfald')">+ Kort</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout danger" data-searchable>
+          <p data-editable><strong>Vigtigt:</strong> Kun uddannede læger kan erklære en patient død. Inden man kontakter læge mhp. at erklære død, skal man have gjort alt, hvad der er forsvarligt.</p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card" data-searchable>
+            <div class="card-header"><h3 class="card-title" data-editable>1. Kontroller vitale tegn grundigt</h3></div>
+            <ul>
+              <li data-editable>Puls</li>
+              <li data-editable>Vejrtrækning</li>
+              <li data-editable>Bevidsthedsniveau</li>
+              <li data-editable>Blodtryk</li>
+              <li data-editable>SAT (iltmætning)</li>
+            </ul>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable>
+            <div class="card-header"><h3 class="card-title" data-editable>2. Gennemfør relevante akutte behandlinger</h3></div>
+            <ul>
+              <li data-editable>Genoplivningsforsøg (CPR) hvis der er indikation.</li>
+              <li data-editable>Medicin eller interventioner, som kan ændre patientens tilstand, skal overvejes og evt. udføres.</li>
+            </ul>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable>
+            <div class="card-header"><h3 class="card-title" data-editable>3. Vurder hele situationen</h3></div>
+            <ul>
+              <li data-editable>Er der særlige forhold, der gør, at yderligere behandling er forsvarlig/meningsfuld?</li>
+              <li data-editable>Tænk på patientens alder, helbredstilstand, kendte sygdomme, pårørendes tilstedeværelse og realistisk chance for at overleve.</li>
+            </ul>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable>
+            <div class="card-header"><h3 class="card-title" data-editable>4. Dokumentér alt &amp; Politivurdering</h3></div>
+            <ul>
+              <li data-editable>Dokumentér hvad der bliver gjort, hvornår, og hvorfor visse tiltag evt. ikke blev forsøgt.</li>
+              <li data-editable>Når døden er fastslået af en uddannet læge, dokumenteres det i journalen (se <em>Journal ved dødsfald</em>).</li>
+              <li data-editable><strong>Mistanke om forbrydelse:</strong> Er der tegn på en kriminel handling, skal politiet kontaktes, og der skal laves en dødsattest.</li>
+            </ul>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. HJEMMEOPKALD -->
+      <section class="handbook-section" id="hjemmeopkald" data-section data-section-name="Hjemmeopkald">
+        <div class="section-header">
+          <h2 class="section-title"><span>🏠</span> <span data-editable>Retningslinjer ved hjemmeopkald</span></h2>
+          <div class="section-header-right">
+            <span class="section-badge" data-editable>Ressourceindsamling</span>
+            <div class="admin-section-controls">
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion op" onclick="moveSection(this, \'up\')">⬆️ Op</button>
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion ned" onclick="moveSection(this, \'down\')">⬇️ Ned</button>
+              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('hjemmeopkald')">+ Kort</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-grid single">
+          <div class="card" data-searchable>
+            <p data-editable>Hjemmeopkald er en måde, hvor vi som personale kan skaffe ressourcer som <strong>tekstiler, bandager, morfin og klude</strong>. Disse ressourcer skal afleveres i <strong>laboratoriet</strong>, så alle har adgang til dem.</p>
+            <ul>
+              <li data-editable>Du må gerne køre i civilt tøj og benytte din private bil.</li>
+              <li data-editable>Overhold altid fartgrænserne og de lokale regler i de forskellige nabolag (f.eks. i Ballers: kør forsigtigt, stop ved linjen før cirklen, og gå roligt ind for at hente dit opkald – vis respekt for folks hjem).</li>
+              <li data-editable><strong>Vagtstatus i civil:</strong> Du skal <u>ikke</u> stå som “PÅ VAGT” under hjemmeopkald, hvis du er i civilt tøj og kører i privat bil. Det sikrer, at kollegaer på arbejde har et klart overblik på flådestyringen over, hvem de kan trække på.</li>
+              <li data-editable><strong>Vagtstatus i uniform/arbejdsbil:</strong> Kører du i arbejdstøj og arbejdsbil, må du gerne være tjekket ind, men så skal du også være klar til at assistere ved opkald.</li>
+              <li data-editable><strong>Primær tilstedeværelse:</strong> Din primære tilstedeværelse skal fortsat være på hospitalet eller præhospitalt. Vi forventer, at du møder på arbejde og hjælper dine kollegaer – og ikke kun laver hjemmeopkald.</li>
+            </ul>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. UDLEVERING AF JOURNALER -->
+      <section class="handbook-section" id="udlevering" data-section data-section-name="Udlevering af journaler">
+        <div class="section-header">
+          <h2 class="section-title"><span>📂</span> <span data-editable>Retningslinjer vedrørende udlevering af journaler</span></h2>
+          <div class="section-header-right">
+            <span class="section-badge" data-editable>Juridisk &amp; MDT</span>
+            <div class="admin-section-controls">
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion op" onclick="moveSection(this, \'up\')">⬆️ Op</button>
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion ned" onclick="moveSection(this, \'down\')">⬇️ Ned</button>
+              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('udlevering')">+ Kort</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout danger" data-searchable>
+          <p data-editable><strong>Generelle regler:</strong> Journaler må <strong>aldrig</strong> udleveres uden gyldig dokumentation, må <strong>ikke</strong> udleveres mundtligt, og må <strong>ikke</strong> udleveres til venner, familie eller andre tredjeparter uden samtykke. Alle MDT-rapporter skal opbevares i systemet.</p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card" data-searchable>
+            <div class="card-header">
+              <h3 class="card-title" data-editable>1. Borgerens egen ret til journal</h3>
+              <span class="role-pill pill-med">Borger</span>
+            </div>
+            <p data-editable>En borger har altid ret til at få udleveret sin egen patientjournal, når følgende krav er opfyldt:</p>
+            <ul>
+              <li data-editable>Borgeren skal identificere sig med gyldig legitimation (ID-kort).</li>
+              <li data-editable>Journalen må kun udleveres til personen selv.</li>
+            </ul>
+            <div class="template-header">
+              <span class="template-label">MDT-rapportkrav</span>
+              <button class="btn btn-primary btn-sm" onclick="copyTemplate('tpl-mdt-borger')">📋 Kopiér MDT-tekst</button>
+            </div>
+            <div class="template-box" id="tpl-mdt-borger" data-editable>Udlevering af patientjournal til borger
+Borgerens navn: [Fulde navn]
+Fødselsdato: [DD/MM/ÅÅÅÅ]
+Tidspunkt for udlevering: [Dato og kl.]
+Status: Borgeren har identificeret sig med gyldigt ID og modtaget sin egen journal.</div>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable>
+            <div class="card-header">
+              <h3 class="card-title" data-editable>2. Advokaters adgang til journaler</h3>
+              <span class="role-pill pill-hr">Advokat</span>
+            </div>
+            <ul>
+              <li data-editable>Advokaten skal fremvise gyldigt skriftligt samtykke underskrevet af borgeren (tjek underskrift, dato og klientens fulde navn).</li>
+              <li data-editable>Advokaten skal legitimere sig med advokat-ID.</li>
+              <li data-editable>Vedhæft billede/fil af samtykkedokumentet i MDT-rapporten.</li>
+            </ul>
+            <div class="template-header">
+              <span class="template-label">MDT-rapportkrav</span>
+              <button class="btn btn-primary btn-sm" onclick="copyTemplate('tpl-mdt-advokat')">📋 Kopiér MDT-tekst</button>
+            </div>
+            <div class="template-box" id="tpl-mdt-advokat" data-editable>Journal udleveret efter samtykke (Advokat)
+Advokatens navn: [Advokatens navn]
+Klientens navn: [Klientens fulde navn]
+Klientens fødselsdato: [DD/MM/ÅÅÅÅ]
+Formål: Journal udleveret efter samtykke.
+Bilag: Billede/fil af underskrevet samtykkeerklæring vedhæftet.</div>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable>
+            <div class="card-header">
+              <h3 class="card-title" data-editable>3. Politiets adgang (Alvorlige sager)</h3>
+              <span class="role-pill pill-alert">Politi</span>
+            </div>
+            <p data-editable>Gælder kun ved efterforskning af: <strong>Mord, forsøg på mord, grov vold eller terror</strong>.</p>
+            <ul>
+              <li data-editable>Politiet skal fremvise skriftlig dokumentation (sagserklæring/efterforskningsdokument) med sagsnummer, underskrift/stempel og navn på ansvarlig betjent.</li>
+              <li data-editable>Vedhæft billede/fil af politiets dokumentation i MDT.</li>
+            </ul>
+            <div class="template-header">
+              <span class="template-label">MDT-rapportkrav</span>
+              <button class="btn btn-primary btn-sm" onclick="copyTemplate('tpl-mdt-politi')">📋 Kopiér MDT-tekst</button>
+            </div>
+            <div class="template-box" id="tpl-mdt-politi" data-editable>Journal udleveret til politiet pga. efterforskning
+Betjentens navn & badge: [Navn + Badge nr.]
+Sagsnummer: [Sagsnummer]
+Sagstype: [Mord / Forsøg på mord / Grov vold / Terror]
+Bilag: Billede/fil af politiets skriftlige dokumentation vedhæftet.</div>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+
+          <div class="card" data-searchable>
+            <div class="card-header">
+              <h3 class="card-title" data-editable>4. Politiets adgang via dommerkendelse</h3>
+              <span class="role-pill pill-ledelse">Dommerkendelse</span>
+            </div>
+            <ul>
+              <li data-editable>Hvis politiet ikke har samtykke og sagen ikke falder under de 4 alvorlige kategorier, kræves gyldig dommerkendelse.</li>
+              <li data-editable>Dommerkendelsen skal være underskrevet af en dommer og tydeligt nævne personens navn og journalens relevans.</li>
+            </ul>
+            <div class="template-header">
+              <span class="template-label">MDT-rapportkrav</span>
+              <button class="btn btn-primary btn-sm" onclick="copyTemplate('tpl-mdt-dommer')">📋 Kopiér MDT-tekst</button>
+            </div>
+            <div class="template-box" id="tpl-mdt-dommer" data-editable>Journal udleveret efter dommerkendelse
+Betjentens navn & badge: [Navn + Badge nr.]
+Dommerens navn: [Dommerens navn]
+Bilag: Billede/fil af underskrevet dommerkendelse vedhæftet.</div>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. HR REGLER (BESKYTTET AF KODE HR123) -->
+      <section class="handbook-section" id="hr-regler" data-section data-section-name="HR Regler (Fortroligt)" data-hr-protected="true">
+        <div class="hr-section-box">
+          <div class="section-header" style="border-bottom-color: rgba(168, 85, 247, 0.35);">
+            <h2 class="section-title"><span>🔐</span> <span data-editable>HR Regler &amp; Retningslinjer</span></h2>
+            <div class="section-header-right">
+              <span class="role-pill pill-hr">Kun HR / Ledelse</span>
+              <button class="btn btn-sm btn-ghost" id="lockHrBtn" style="display:none;" onclick="lockHrSection()">🔒 Lås HR-område</button>
+              <div class="admin-section-controls">
+                <button class="btn btn-sm btn-ghost" title="Flyt sektion op" onclick="moveSection(this, \'up\')">⬆️ Op</button>
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion ned" onclick="moveSection(this, \'down\')">⬇️ Ned</button>
+              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('hr-regler')">+ Kort</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Låst skærm -->
+          <div class="hr-lock-screen" id="hrLockScreen">
+            <div class="hr-lock-icon">🛡️</div>
+            <h3>Dette område er beskyttet</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;max-width:460px;margin:6px auto 0;">
+              Indtast HR-adgangskoden for at låse op og læse interne HR-regler, ansættelsesprocedurer og personaleretrætningslinjer.
+            </p>
+            <div class="hr-lock-form">
+              <input
+                type="password"
+                id="hrPassInput"
+                placeholder="Indtast HR-kode..."
+                onkeydown="if(event.key==='Enter') unlockHrSection()"
+              />
+              <button class="btn btn-purple" onclick="unlockHrSection()">🔓 Lås op</button>
+            </div>
+            <div class="error-msg" id="hrLoginError" style="margin-top:8px;">Forkert HR-kode. Prøv igen.</div>
+          </div>
+
+          <!-- Oplåst indhold -->
+          <div class="hr-unlocked-content" id="hrUnlockedContent">
+            <div class="callout purple">
+              <p data-editable><strong>HR-Fortroligt:</strong> Disse retningslinjer gælder for HR-medarbejdere, uddannelsesvejledere og ledelsen i forbindelse med rekruttering, samtaler, advarsler og fravær.</p>
+            </div>
+
+            <div class="cards-grid">
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title" data-editable>1. Formål &amp; Alt HR-personale</h3>
+                  <span class="role-pill pill-hr">Opgaver</span>
+                </div>
+                <p data-editable><strong>1. Formål:</strong> HR sikrer ensartet, retfærdig og professionel håndtering af personale i EMS og understøtter EMS-ledelsen i ansættelser, personalesager og rekruttering.</p>
+                <p data-editable><strong>2. Alt HR-personale:</strong></p>
+                <ul>
+                  <li data-editable>Administrerer ansættelser og fratrædelser, herunder opdatering af MDT og mail.</li>
+                  <li data-editable>Følger op på aktivitetsniveau (min. 4 og maks. 24 timer ugentligt).</li>
+                  <li data-editable>Håndterer personalesager og -aftaler, herunder fraværssamtaler.</li>
+                  <li data-editable>Dokumenterer og journalfører alle sager og aftaler.</li>
+                  <li data-editable>Fremstiller sager for HR-lederen og indleder dermed HR-sager.</li>
+                  <li data-editable>Samarbejder med uddannelseslederen om nyansættelse af elever og studerende, herunder oprettelse af elevprofil.</li>
+                </ul>
+                <div class="card-attachments"></div>
+                <div class="admin-card-controls">
+                  <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+                  <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+                  <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title" data-editable>3. HR-lederen &amp; 4. Beslutningskompetence</h3>
+                  <span class="role-pill pill-ledelse">Kompetence</span>
+                </div>
+                <p data-editable><strong>3. HR-lederen:</strong></p>
+                <ul>
+                  <li data-editable>Fastlægger HR-strategien sammen med EMS-ledelsen.</li>
+                  <li data-editable>Ansætter og administrerer HR-personale.</li>
+                  <li data-editable>Indkalder alle relevante parter og sikrer partshøring.</li>
+                  <li data-editable>Behandler advarsler, påtaler og disciplinære forløb.</li>
+                </ul>
+                <p data-editable><strong>4. Beslutningskompetence:</strong> Ud fra sager fremstillet af HR-medarbejdere kan HR-lederen:</p>
+                <ul>
+                  <li data-editable>give tjenstlige påtaler og advarsler</li>
+                  <li data-editable>suspendere personale i op til 12 timer. EMS-ledelsen kan forlænge suspensionen til maks. 72 timer.</li>
+                  <li data-editable>HR-lederen kan ikke indlede en sag alene. Alle beslutninger dokumenteres og meddeles EMS-ledelsen.</li>
+                  <li data-editable>Den berørte kan indbringe en afgørelse for EMS-ledelsen.</li>
+                </ul>
+                <div class="card-attachments"></div>
+                <div class="admin-card-controls">
+                  <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+                  <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+                  <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title" data-editable>5. Stillingsmisbrug &amp; Konsekvenser</h3>
+                  <span class="role-pill pill-alert">Misbrug</span>
+                </div>
+                <p data-editable><strong>Stillingsmisbrug er, når HR-funktionen bruges til:</strong></p>
+                <ul>
+                  <li data-editable>personlige opgør</li>
+                  <li data-editable>pres, trusler eller usaglig indflydelse</li>
+                  <li data-editable>omgåelse af procedurer</li>
+                  <li data-editable>tiltag uden nødvendig kompetence eller godkendelse</li>
+                </ul>
+                <p data-editable><strong>Konsekvenser, afhængigt af alvor:</strong></p>
+                <ul>
+                  <li data-editable>fratagelse af HR-funktionen</li>
+                  <li data-editable>udelukkelse fra ledelsesposter</li>
+                  <li data-editable>ophør af ansættelsen ved grove overtrædelser</li>
+                </ul>
+                <div class="card-attachments"></div>
+                <div class="admin-card-controls">
+                  <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+                  <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+                  <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title" data-editable>6. Mistillid, Stillingsmisbrug &amp; 7. Fortrolighed</h3>
+                  <span class="role-pill pill-hr">Fortroligt</span>
+                </div>
+                <p data-editable><strong>6. Behandling af mistillid og stillingsmisbrug:</strong></p>
+                <ul>
+                  <li data-editable>Sager behandles altid af EMS-ledelsen, aldrig internt i HR.</li>
+                  <li data-editable>Alle sager dokumenteres skriftligt.</li>
+                  <li data-editable>Den anklagede høres, før der træffes afgørelse.</li>
+                  <li data-editable>Er en HR-person selv part i en sag, overtager EMS-ledelsen.</li>
+                  <li data-editable>EMS-ledelsen er øverste afgørende instans.</li>
+                </ul>
+                <p data-editable><strong>7. Fortrolighed:</strong> Personalesager er fortrolige og må kun deles med de involverede parter og EMS-ledelsen.</p>
+                <div class="card-attachments"></div>
+                <div class="admin-card-controls">
+                  <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+                  <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+                  <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+                </div>
+              </div>
+            </div>
+          </div>        </div>
       </section>
 
     </main>
   </div>
 
-<!-- Admin Password Modal -->
+  <!-- Admin Password Modal -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal">
       <h3>🔒 Log ind i Admin / Redigér-tilstand</h3>
@@ -1946,12 +2272,11 @@
 
   <div class="toast" id="toast">Kopieret til udklipsholder!</div>
 
-  
   <script>
     const ADMIN_CODE = "ems123";
     const HR_CODE = "HR123";
-    const STORAGE_KEY_MAIN = "hospital_portal_main_v1";
-    const STORAGE_KEY_NAV = "hospital_portal_nav_v1";
+    const STORAGE_KEY_MAIN = "legacy_rp_beredskab_portal_main_v6";
+    const STORAGE_KEY_NAV = "legacy_rp_beredskab_portal_nav_v6";
     let activeTargetCardForMedia = null;
     let activeMediaMode = "image";
 
@@ -1969,6 +2294,7 @@
           document.getElementById("navList").innerHTML = savedNav;
         } catch (e) { console.error(e); }
       }
+      ensureSectionMoveButtons();
       ensureBulletDeleteButtons();
       ensureCardAttachmentContainers();
       bindSearchInput();
@@ -1994,6 +2320,28 @@
     }
 
     // Ensure every <li> inside cards has a delete button for Admin Mode
+    function ensureSectionMoveButtons() {
+      document.querySelectorAll("[data-section]").forEach(sec => {
+        const controls = sec.querySelector(".admin-section-controls");
+        if (controls && !controls.querySelector("[onclick*='moveSection']")) {
+          const downBtn = document.createElement("button");
+          downBtn.className = "btn btn-sm btn-ghost";
+          downBtn.title = "Flyt sektion ned";
+          downBtn.textContent = "⬇️ Ned";
+          downBtn.setAttribute("onclick", "moveSection(this, 'down')");
+
+          const upBtn = document.createElement("button");
+          upBtn.className = "btn btn-sm btn-ghost";
+          upBtn.title = "Flyt sektion op";
+          upBtn.textContent = "⬆️ Op";
+          upBtn.setAttribute("onclick", "moveSection(this, 'up')");
+
+          controls.insertBefore(downBtn, controls.firstChild);
+          controls.insertBefore(upBtn, controls.firstChild);
+        }
+      });
+    }
+
     function ensureBulletDeleteButtons() {
       document.querySelectorAll(".card li").forEach(li => {
         if (!li.querySelector(".del-bullet-btn")) {
@@ -2286,6 +2634,7 @@
 
     function enterAdminMode() {
       clearSearch();
+      ensureSectionMoveButtons();
       ensureBulletDeleteButtons();
       ensureCardAttachmentContainers();
       document.body.classList.add("admin-mode");
@@ -2434,15 +2783,7 @@
         if (target) commitEditableChange(target);
       });
 
-      main.addEventListener("input", (e) => {
-        if (!document.body.classList.contains("admin-mode")) return;
-        const target = e.target.closest("[data-editable]");
-        if (!target || target.closest("[data-changelog-box]")) return;
-        clearTimeout(target._editDebounceTimer);
-        target._editDebounceTimer = setTimeout(() => {
-          commitEditableChange(target);
-        }, 450);
-      });
+
     }
 
     function addBulletToCard(btn) {
@@ -2454,13 +2795,31 @@
         card.insertBefore(ul, targetBefore);
       }
       const li = document.createElement("li");
-      li.setAttribute("data-editable", "");
-      li.setAttribute("contenteditable", "true");
-      li.innerHTML = `Nyt punkt — klik for at redigere tekst... <button type="button" class="del-bullet-btn" title="Slet dette punkt" contenteditable="false" onclick="deleteBullet(this)">🗑️ Slet</button>`;
+      const textSpan = document.createElement("span");
+      textSpan.setAttribute("data-editable", "");
+      textSpan.setAttribute("contenteditable", "true");
+      textSpan.textContent = "Nyt punkt";
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "del-bullet-btn";
+      delBtn.title = "Slet dette punkt";
+      delBtn.textContent = "🗑️ Slet";
+      delBtn.setAttribute("contenteditable", "false");
+      delBtn.setAttribute("onclick", "deleteBullet(this)");
+
+      li.appendChild(textSpan);
+      li.appendChild(delBtn);
       ul.appendChild(li);
+
       const cardTitle = card.querySelector(".card-title")?.textContent?.trim() || "kort";
       recordChangeInLatestUpdate(`Tilføjet nyt punkt under "${cardTitle}".`);
-      li.focus();
+      textSpan.focus();
+      const range = document.createRange();
+      range.selectNodeContents(textSpan);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
     }
 
     function deleteCard(btn) {
@@ -2613,6 +2972,8 @@
           <div class="section-header-right">
             <span class="section-badge" data-editable contenteditable="true">${escapeHtml(badge)}</span>
             <div class="admin-section-controls">
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion op" onclick="moveSection(this, \'up\')">⬆️ Op</button>
+              <button class="btn btn-sm btn-ghost" title="Flyt sektion ned" onclick="moveSection(this, \'down\')">⬇️ Ned</button>
               <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('${secId}')">+ Kort</button>
               <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
             </div>
@@ -2647,6 +3008,43 @@
       recordChangeInLatestUpdate(`Oprettet ny sektion: "${title}".`);
       sec.scrollIntoView({ behavior: "smooth", block: "start" });
       showToast(`Sektionen "${title}" blev oprettet!`);
+    }
+
+    function moveSection(btn, direction) {
+      const sec = btn.closest("[data-section]");
+      if (!sec || !sec.parentNode) return;
+
+      const parent = sec.parentNode;
+      const sibling = direction === "up" ? sec.previousElementSibling : sec.nextElementSibling;
+      if (!sibling || !sibling.matches("[data-section]")) {
+        showToast(direction === "up" ? "Sektionen er allerede øverst." : "Sektionen er allerede nederst.");
+        return;
+      }
+
+      if (direction === "up") {
+        parent.insertBefore(sec, sibling);
+      } else {
+        parent.insertBefore(sibling, sec);
+      }
+
+      const navLink = document.querySelector(`#navList a[href="#${sec.id}"]`);
+      const navLi = navLink ? navLink.closest("li") : null;
+      if (navLi && navLi.parentNode) {
+        const navSibling = direction === "up" ? navLi.previousElementSibling : navLi.nextElementSibling;
+        if (navSibling) {
+          if (direction === "up") {
+            navLi.parentNode.insertBefore(navLi, navSibling);
+          } else {
+            navLi.parentNode.insertBefore(navSibling, navLi);
+          }
+        }
+      }
+
+      syncSectionSelectOptions();
+      const titleEl = sec.querySelector(".section-title span[data-editable]");
+      const name = titleEl ? titleEl.textContent.trim() : sec.id;
+      recordChangeInLatestUpdate(`Flyttede sektionen "${name}" ${direction === "up" ? "op" : "ned"}.`);
+      showToast(`Flyttede "${name}" ${direction === "up" ? "op" : "ned"}.`);
     }
 
     function deleteSection(btn) {
@@ -2770,34 +3168,6 @@
       URL.revokeObjectURL(url);
       showToast("Ny index.html downloadet!");
     }
-  
-
-    // ---- Tjekliste: gem fluebenene i browseren ----
-    const STORAGE_KEY_CHECKS = "hospital_portal_checks_v1";
-    function loadChecks() {
-      let saved = {};
-      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY_CHECKS) || "{}"); } catch (e) {}
-      document.querySelectorAll("input[data-check]").forEach(cb => {
-        cb.checked = !!saved[cb.dataset.check];
-      });
-    }
-    function saveChecks() {
-      const state = {};
-      document.querySelectorAll("input[data-check]").forEach(cb => {
-        if (cb.checked) state[cb.dataset.check] = true;
-      });
-      try { localStorage.setItem(STORAGE_KEY_CHECKS, JSON.stringify(state)); } catch (e) {}
-    }
-    function resetChecklist() {
-      if (!confirm("Vil du nulstille alle flueben i tjeklisten?")) return;
-      document.querySelectorAll("input[data-check]").forEach(cb => { cb.checked = false; });
-      saveChecks();
-      showToast("Tjeklisten er nulstillet.");
-    }
-    document.addEventListener("change", (e) => {
-      if (e.target && e.target.matches && e.target.matches("input[data-check]")) saveChecks();
-    });
-    window.addEventListener("DOMContentLoaded", loadChecks);
-</script>
+  </script>
 </body>
 </html>
