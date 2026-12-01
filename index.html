@@ -1090,6 +1090,25 @@
       }
     }
 
+
+    /* Bottom Admin Add-Section Bar */
+    .admin-add-section-bar {
+      display: none;
+      margin-top: 28px;
+      padding: 20px;
+      border: 2px dashed rgba(59, 130, 246, 0.45);
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.65);
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    body.admin-mode .admin-add-section-bar {
+      display: flex;
+    }
+
   </style>
 </head>
 <body class="">
@@ -1102,7 +1121,7 @@
         <span style="font-weight:400;font-size:0.82rem;opacity:0.9;">(Ret tekst, upload billeder/links, slet punkter/sektioner)</span>
       </div>
       <div class="admin-actions">
-        <button class="btn btn-dark" onclick="openAddSectionModal()">📁 + Ny sektion</button>
+        <button type="button" class="btn btn-dark" onclick="openAddSectionModal()">📁 + Ny sektion</button>
         <button class="btn btn-dark" onclick="openAddCardModal()">➕ Nyt kort / regel</button>
         <button class="btn btn-dark" onclick="setTodayDate()">📅 Opdater dato</button>
         <button class="btn btn-primary" onclick="downloadUpdatedHtml()">⬇️ Download index.html</button>
@@ -1979,6 +1998,11 @@
 
       
 
+
+      <div class="admin-add-section-bar" id="adminAddSectionBar">
+        <button type="button" class="btn btn-primary" onclick="openAddSectionModal()">📁 + Opret ny sektion i håndbogen</button>
+        <button type="button" class="btn btn-ghost" onclick="openAddCardModal()">➕ Tilføj nyt kort til eksisterende sektion</button>
+      </div>
     </main>
   </div>
 
@@ -2010,7 +2034,7 @@
       </div>
       <div class="form-group">
         <label for="newSectionTitle">Sektionens navn</label>
-        <input type="text" id="newSectionTitle" class="form-control" placeholder="F.eks. Radiokoder &amp; Statusmeldinger">
+        <input type="text" id="newSectionTitle" class="form-control" placeholder="F.eks. Radiokoder &amp; Statusmeldinger" onkeydown="if(event.key==='Enter') createNewSection()">
       </div>
       <div class="form-group">
         <label for="newSectionBadge">Mærkat (valgfri)</label>
@@ -2026,7 +2050,7 @@
       </div>
       <div class="modal-actions">
         <button class="btn btn-ghost" onclick="closeModal('addSectionModal')">Annuller</button>
-        <button class="btn btn-primary" onclick="createNewSection()">Opret sektion</button>
+        <button type="button" class="btn btn-primary" onclick="createNewSection()">Opret sektion</button>
       </div>
     </div>
   </div>
@@ -2926,8 +2950,9 @@
       li.innerHTML = `<a class="nav-link" href="#${secId}" onclick="closeSidebarMobile()"><span class="nav-icon">${escapeHtml(icon)}</span> <span>${escapeHtml(title)}</span></a>`;
       navList.appendChild(li);
 
-      // 2. Add Section to Main Content
+      // 2. Add Section to Main Content (before the bottom admin bar)
       const main = document.getElementById("mainContent");
+      const bottomBar = document.getElementById("adminAddSectionBar");
       const sec = document.createElement("section");
       sec.className = "handbook-section";
       sec.id = secId;
@@ -2965,7 +2990,11 @@
           </div>
         </div>
       `;
-      main.appendChild(sec);
+      if (bottomBar && bottomBar.parentNode === main) {
+        main.insertBefore(sec, bottomBar);
+      } else {
+        main.appendChild(sec);
+      }
 
       syncSectionSelectOptions();
       refreshMoveButtonStates();
