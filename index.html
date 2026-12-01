@@ -1017,6 +1017,79 @@
       margin-left: 0;
     }
 
+
+    /* Featured & Prettier Layout for Generelle Regler */
+    #regler .card.card-generelle {
+      grid-column: 1 / -1;
+      background: linear-gradient(145deg, rgba(17, 28, 51, 0.96), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+      padding: 24px;
+    }
+    #regler .card.card-generelle:hover {
+      border-color: rgba(245, 158, 11, 0.6);
+    }
+    #regler .card.card-generelle .card-header {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    #regler .card.card-generelle .card-title {
+      font-size: 1.22rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #regler .card.card-generelle .card-intro {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    #regler .card.card-generelle ol {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 12px;
+    }
+    #regler .card.card-generelle ol > li {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.85));
+      border: 1px solid rgba(71, 85, 105, 0.55);
+      border-left: 3px solid #f59e0b;
+      border-radius: 10px;
+      padding: 13px 15px;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    #regler .card.card-generelle ol > li:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 158, 11, 0.7);
+      background: rgba(30, 41, 59, 0.92);
+    }
+    #regler .card.card-generelle ol > li::before {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+      font-size: 0.8rem;
+      min-width: 48px;
+      height: 26px;
+      border-radius: 7px;
+    }
+    #regler .card.card-generelle ol > li .rule-text {
+      color: #f1f5f9;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+    #regler .card.card-generelle ol > li .rule-text strong {
+      color: #fde68a;
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+    @media (max-width: 640px) {
+      #regler .card.card-generelle ol {
+        grid-template-columns: 1fr;
+      }
+    }
+
   </style>
 </head>
 <body class="">
@@ -1789,20 +1862,24 @@
         </div>
         <div class="callout warning" data-searchable=""><p data-editable="" data-pre-edit-text="Reglerne gælder for alle i Medical og EMS. Brydes de, følger konsekvenserne nederst.">Reglerne gælder for alle i Medical og EMS. Brydes de, følger konsekvenserne nederst.</p></div>
         <div class="cards-grid">
-          <div class="card" data-searchable="">
+          <div class="card card-generelle" data-searchable="">
             <div class="card-header">
-              <h3 class="card-title" data-editable="" data-pre-edit-text="Generelle regler">Generelle regler</h3>
-              <span class="role-pill pill-ledelse">Alle</span>
+              <div>
+                <h3 class="card-title" data-editable="" data-pre-edit-text="Generelle regler">📜 Generelle regler</h3>
+                <div class="card-sub" data-editable="" data-pre-edit-text="Grundlæggende adfærd, tavshedspligt og tjenestedisciplin for hele hospitalet">Grundlæggende adfærd, tavshedspligt og tjenestedisciplin for hele hospitalet</div>
+              </div>
+              <span class="role-pill pill-ledelse">Gælder alle</span>
             </div>
+            <p class="card-intro" data-editable="" data-pre-edit-text="Disse 8 kerneprincipper danner fundamentet for hverdagen i både Medical og EMS.">Disse 8 kerneprincipper danner fundamentet for hverdagen i både Medical og EMS.</p>
             <ol>
-              <li data-rule-num="§ 1.1"><span class="rule-text" data-editable="" data-pre-edit-text="Vær høflig og respektfuld over for patienter og kolleger.">Vær høflig og respektfuld over for patienter og kolleger.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 1.2"><span class="rule-text" data-editable="" data-pre-edit-text="Brug radioen kort og klart, og kun til tjenesten.">Brug radioen kort og klart, og kun til tjenesten.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 1.3"><span class="rule-text" data-editable="" data-pre-edit-text="Behandl alle patienter lige, uanset hvem de er.">Behandl alle patienter lige, uanset hvem de er.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 1.4"><span class="rule-text" data-editable="" data-pre-edit-text="Hold tavshed om det, du ser og hører i tjenesten.">Hold tavshed om det, du ser og hører i tjenesten.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 1.5"><span class="rule-text" data-editable="" data-pre-edit-text="Gør kun det, din rang må, og brug kun det udstyr og den medicin, du har lov til.">Gør kun det, din rang må, og brug kun det udstyr og den medicin, du har lov til.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 1.6"><span class="rule-text" data-editable="" data-pre-edit-text="Mød til tiden, og meld afbud, hvis du ikke kan komme.">Mød til tiden, og meld afbud, hvis du ikke kan komme.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 1.7"><span class="rule-text" data-editable="" data-pre-edit-text="Brug aldrig tjenestens køretøjer, udstyr eller medicin privat.">Brug aldrig tjenestens køretøjer, udstyr eller medicin privat.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 1.8"><span class="rule-text" data-editable="" data-pre-edit-text="Følg ordrer fra dine overordnede. Hvis noget er farligt, så sig det først.">Følg ordrer fra dine overordnede. Hvis noget er farligt, så sig det først.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-rule-num="§ 1.1"><span class="rule-text" data-editable="" data-pre-edit-text="Respekt &amp; tone: Vær høflig og respektfuld over for både patienter og kolleger."><strong>Respekt &amp; tone</strong>Vær høflig og respektfuld over for både patienter og kolleger.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-rule-num="§ 1.2"><span class="rule-text" data-editable="" data-pre-edit-text="Radiodisciplin: Brug radioen kort og klart, og udelukkende til tjenesten."><strong>Radiodisciplin</strong>Brug radioen kort og klart, og udelukkende til tjenesten.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-rule-num="§ 1.3"><span class="rule-text" data-editable="" data-pre-edit-text="Ligebehandling: Behandl alle patienter lige, uanset hvem de er."><strong>Ligebehandling</strong>Behandl alle patienter lige, uanset hvem de er.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-rule-num="§ 1.4"><span class="rule-text" data-editable="" data-pre-edit-text="Tavshedspligt: Hold tavshed om alt, du ser og hører i tjenesten."><strong>Tavshedspligt</strong>Hold tavshed om alt, du ser og hører i tjenesten.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-rule-num="§ 1.5"><span class="rule-text" data-editable="" data-pre-edit-text="Beføjelser &amp; udstyr: Gør kun det, din rang må, og brug kun det udstyr og den medicin, du har tilladelse til."><strong>Beføjelser &amp; udstyr</strong>Gør kun det, din rang må, og brug kun det udstyr og den medicin, du har tilladelse til.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-rule-num="§ 1.6"><span class="rule-text" data-editable="" data-pre-edit-text="Mødestabilitet: Mød til tiden, og meld afbud i god tid, hvis du ikke kan komme."><strong>Mødestabilitet</strong>Mød til tiden, og meld afbud i god tid, hvis du ikke kan komme.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-rule-num="§ 1.7"><span class="rule-text" data-editable="" data-pre-edit-text="Ingen privat brug: Brug aldrig tjenestens køretøjer, udstyr eller medicin privat."><strong>Ingen privat brug</strong>Brug aldrig tjenestens køretøjer, udstyr eller medicin privat.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-rule-num="§ 1.8"><span class="rule-text" data-editable="" data-pre-edit-text="Kommandovej &amp; sikkerhed: Følg ordrer fra dine overordnede. Hvis noget er farligt, så sig det først."><strong>Kommandovej &amp; sikkerhed</strong>Følg ordrer fra dine overordnede. Hvis noget er farligt, så sig det først.</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
             </ol>
             <div class="card-attachments"></div>
             <div class="admin-card-controls">
@@ -2697,7 +2774,11 @@
 
       const li = document.createElement("li");
       if (isReglerCard) {
-        li.innerHTML = `<span class="rule-text" data-editable contenteditable="true">Ny regel — klik for at redigere tekst...</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span>`;
+        const isGenerelle = card.classList.contains("card-generelle");
+        const defaultHtml = isGenerelle
+          ? `<strong>Ny regel</strong>Klik for at redigere regeltekst...`
+          : `Ny regel — klik for at redigere tekst...`;
+        li.innerHTML = `<span class="rule-text" data-editable contenteditable="true">${defaultHtml}</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span>`;
       } else {
         li.setAttribute("data-editable", "");
         li.setAttribute("contenteditable", "true");
