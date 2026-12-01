@@ -645,6 +645,51 @@
     .callout.warning { border-left-color: var(--warning); background: var(--warning-soft); }
     .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
     .callout.purple { border-left-color: var(--hr-purple); background: var(--hr-purple-soft); }
+    .latest-update-box {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+    .latest-update-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .latest-update-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .latest-update-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .latest-update-list {
+      padding-left: 20px;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+      margin-top: 6px;
+    }
+    .latest-update-list li {
+      margin-bottom: 5px;
+    }
+    .latest-update-list li:last-child {
+      margin-bottom: 0;
+    }
 
     /* Code / Template Blocks */
     .template-box {
@@ -985,6 +1030,18 @@
         <h3>Ingen resultater matchede din søgning</h3>
         <p style="color:var(--text-muted);margin:8px 0 14px;">Prøv et andet søgeord som f.eks. <em>journal</em>, <em>radio</em>, <em>læge</em>, <em>advokat</em> eller <em>politiet</em>.</p>
         <button class="btn btn-primary" onclick="clearSearch()">Nulstil søgning</button>
+      </div>
+
+      <!-- NYESTE OPDATERING -->
+      <div class="latest-update-box" id="nyesteOpdateringBox" data-changelog-box>
+        <div class="latest-update-header">
+          <div class="latest-update-title"><span>🆕</span> <span data-editable>Nyeste opdatering</span></div>
+          <span class="latest-update-date">Opdateret: <strong id="dateLatestUpdate" data-editable>01/12/2026</strong></span>
+        </div>
+        <p data-editable id="nyesteOpdateringText">Når der sker ændringer nogen steder, skal de skrives i nyeste opdatering os, så man kan se hvad der er tilføjet... skal stå der indtil næste gang jeg trykker opdater dato eller download index.html (datoen skal opdateres automatisk hvis der trykkes download)</p>
+        <ul class="latest-update-list" id="nyesteOpdateringLog">
+          <li data-editable>Opgave-rammedokument for HR (punkt 1–7) tilføjet under HR-afdelingen.</li>
+        </ul>
       </div>
 
       <!-- 1. FORORD -->
@@ -2196,8 +2253,8 @@ Bilag: Billede/fil af underskrevet dommerkendelse vedhæftet.</div>
   <script>
     const ADMIN_CODE = "ems123";
     const HR_CODE = "HR123";
-    const STORAGE_KEY_MAIN = "legacy_rp_beredskab_portal_main_v4";
-    const STORAGE_KEY_NAV = "legacy_rp_beredskab_portal_nav_v4";
+    const STORAGE_KEY_MAIN = "legacy_rp_beredskab_portal_main_v5";
+    const STORAGE_KEY_NAV = "legacy_rp_beredskab_portal_nav_v5";
     let activeTargetCardForMedia = null;
     let activeMediaMode = "image";
 
@@ -2274,7 +2331,11 @@ Bilag: Billede/fil af underskrevet dommerkendelse vedhæftet.</div>
     function deleteBullet(btn) {
       const li = btn.closest("li");
       if (li) {
+        const cardTitle = li.closest(".card")?.querySelector(".card-title")?.textContent?.trim() || "kort";
+        const removedText = (li.textContent || "").replace("🗑️ Slet", "").trim();
+        const shortText = removedText.length > 75 ? removedText.slice(0, 72) + "..." : removedText;
         li.remove();
+        recordChangeInLatestUpdate(`Slettet punkt i "${cardTitle}"${shortText ? `: "${shortText}"` : ""}.`);
         showToast("Punkt slettet.");
       }
     }
@@ -2534,6 +2595,7 @@ Bilag: Billede/fil af underskrevet dommerkendelse vedhæftet.</div>
       document.querySelectorAll("[data-editable]").forEach(el => {
         el.setAttribute("contenteditable", "true");
       });
+      bindLiveEditableChangeTracking();
       syncSectionSelectOptions();
       showToast("Admin-tilstand aktiveret!");
     }
@@ -2546,17 +2608,111 @@ Bilag: Billede/fil af underskrevet dommerkendelse vedhæftet.</div>
       showToast("Admin-tilstand lukket.");
     }
 
-    function setTodayDate() {
+    function getFormattedTodayDate() {
       const d = new Date();
       const dd = String(d.getDate()).padStart(2, "0");
       const mm = String(d.getMonth() + 1).padStart(2, "0");
       const yyyy = d.getFullYear();
-      const formatted = `${dd}/${mm}/${yyyy}`;
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function applyFormattedDateToAll(formatted) {
       const h = document.getElementById("dateHero");
       const s = document.getElementById("dateSidebar");
+      const lu = document.getElementById("dateLatestUpdate");
       if (h) h.textContent = formatted;
       if (s) s.textContent = formatted;
-      showToast(`Dato opdateret til ${formatted}`);
+      if (lu) lu.textContent = formatted;
+    }
+
+    let changelogSessionEntries = [];
+
+    function ensureLatestUpdateBox() {
+      let box = document.getElementById("nyesteOpdateringBox");
+      if (!box) {
+        const forordSec = document.getElementById("forord");
+        if (!forordSec) return null;
+        box = document.createElement("div");
+        box.className = "latest-update-box";
+        box.id = "nyesteOpdateringBox";
+        box.setAttribute("data-changelog-box", "");
+        box.innerHTML = `
+          <div class="latest-update-header">
+            <div class="latest-update-title"><span>🆕</span> <span data-editable>Nyeste opdatering</span></div>
+            <span class="latest-update-date">Opdateret: <strong id="dateLatestUpdate" data-editable>${getFormattedTodayDate()}</strong></span>
+          </div>
+          <p data-editable id="nyesteOpdateringText">Når der sker ændringer nogen steder, skal de skrives i nyeste opdatering os, så man kan se hvad der er tilføjet... skal stå der indtil næste gang jeg trykker opdater dato eller download index.html (datoen skal opdateres automatisk hvis der trykkes download)</p>
+          <ul class="latest-update-list" id="nyesteOpdateringLog"></ul>
+        `;
+        forordSec.parentNode.insertBefore(box, forordSec);
+      }
+      let list = box.querySelector("#nyesteOpdateringLog");
+      if (!list) {
+        list = document.createElement("ul");
+        list.className = "latest-update-list";
+        list.id = "nyesteOpdateringLog";
+        box.appendChild(list);
+      }
+      return { box, list };
+    }
+
+    function recordChangeInLatestUpdate(description) {
+      if (!description) return;
+      changelogSessionEntries.push(description);
+      const ensured = ensureLatestUpdateBox();
+      if (!ensured) return;
+      const { list } = ensured;
+      const li = document.createElement("li");
+      li.setAttribute("data-editable", "");
+      if (document.body.classList.contains("admin-mode")) {
+        li.setAttribute("contenteditable", "true");
+      }
+      li.textContent = description;
+      list.appendChild(li);
+    }
+
+    function resetLatestUpdateForCycle() {
+      const ensured = ensureLatestUpdateBox();
+      if (!ensured) return;
+      const { list } = ensured;
+      list.innerHTML = "";
+      changelogSessionEntries = [];
+    }
+
+    function setTodayDate() {
+      const formatted = getFormattedTodayDate();
+      applyFormattedDateToAll(formatted);
+      resetLatestUpdateForCycle();
+      showToast(`Dato opdateret til ${formatted} og Nyeste opdatering nulstillet til ny periode.`);
+    }
+
+    function bindLiveEditableChangeTracking() {
+      const main = document.getElementById("mainContent");
+      if (!main || main.dataset.changeTrackingBound === "true") return;
+      main.dataset.changeTrackingBound = "true";
+
+      main.addEventListener("focusin", (e) => {
+        if (!document.body.classList.contains("admin-mode")) return;
+        const target = e.target.closest("[data-editable]");
+        if (target && !target.closest("[data-changelog-box]")) {
+          target.dataset.preEditText = (target.textContent || "").trim();
+        }
+      });
+
+      main.addEventListener("focusout", (e) => {
+        if (!document.body.classList.contains("admin-mode")) return;
+        const target = e.target.closest("[data-editable]");
+        if (!target || target.closest("[data-changelog-box]")) return;
+        const beforeText = (target.dataset.preEditText || "").trim();
+        const afterText = (target.textContent || "").trim();
+        if (beforeText && afterText && beforeText !== afterText) {
+          const sec = target.closest("[data-section]");
+          const secName = sec ? (sec.dataset.sectionName || sec.querySelector(".section-title span[data-editable]")?.textContent?.trim() || "Portalen") : "Portalen";
+          const shortSnippet = afterText.length > 90 ? afterText.slice(0, 87) + "..." : afterText;
+          recordChangeInLatestUpdate(`Redigeret i ${secName}: "${shortSnippet}"`);
+          delete target.dataset.preEditText;
+        }
+      });
     }
 
     function addBulletToCard(btn) {
@@ -2572,12 +2728,17 @@ Bilag: Billede/fil af underskrevet dommerkendelse vedhæftet.</div>
       li.setAttribute("contenteditable", "true");
       li.innerHTML = `Nyt punkt — klik for at redigere tekst... <button type="button" class="del-bullet-btn" title="Slet dette punkt" contenteditable="false" onclick="deleteBullet(this)">🗑️ Slet</button>`;
       ul.appendChild(li);
+      const cardTitle = card.querySelector(".card-title")?.textContent?.trim() || "kort";
+      recordChangeInLatestUpdate(`Tilføjet nyt punkt under "${cardTitle}".`);
       li.focus();
     }
 
     function deleteCard(btn) {
       if (confirm("Er du sikker på, at du vil slette dette kort?")) {
-        btn.closest(".card").remove();
+        const card = btn.closest(".card");
+        const cardTitle = card?.querySelector(".card-title")?.textContent?.trim() || "Kort";
+        card.remove();
+        recordChangeInLatestUpdate(`Slettet kort: "${cardTitle}".`);
         showToast("Kort slettet.");
       }
     }
@@ -2616,6 +2777,8 @@ Bilag: Billede/fil af underskrevet dommerkendelse vedhæftet.</div>
       item.className = "attachment-item";
       item.innerHTML = `<button type="button" class="del-attachment-btn" onclick="deleteAttachment(this)">🗑️ Fjern</button>` + htmlContent;
       box.appendChild(item);
+      const cardTitle = activeTargetCardForMedia.querySelector(".card-title")?.textContent?.trim() || "kort";
+      recordChangeInLatestUpdate(activeMediaMode === "image" ? `Tilføjet billede på "${cardTitle}".` : `Tilføjet link på "${cardTitle}".`);
       closeModal("mediaModal");
       showToast(activeMediaMode === "image" ? "Billede tilføjet!" : "Link tilføjet!");
     }
@@ -2657,7 +2820,9 @@ Bilag: Billede/fil af underskrevet dommerkendelse vedhæftet.</div>
     function deleteAttachment(btn) {
       const item = btn.closest(".attachment-item");
       if (item) {
+        const cardTitle = item.closest(".card")?.querySelector(".card-title")?.textContent?.trim() || "kort";
         item.remove();
+        recordChangeInLatestUpdate(`Fjernet vedhæftning på "${cardTitle}".`);
         showToast("Vedhæftning fjernet.");
       }
     }
@@ -2749,6 +2914,7 @@ Bilag: Billede/fil af underskrevet dommerkendelse vedhæftet.</div>
 
       syncSectionSelectOptions();
       closeModal("addSectionModal");
+      recordChangeInLatestUpdate(`Oprettet ny sektion: "${title}".`);
       sec.scrollIntoView({ behavior: "smooth", block: "start" });
       showToast(`Sektionen "${title}" blev oprettet!`);
     }
@@ -2765,6 +2931,7 @@ Bilag: Billede/fil af underskrevet dommerkendelse vedhæftet.</div>
         }
         sec.remove();
         syncSectionSelectOptions();
+        recordChangeInLatestUpdate(`Slettet sektion: "${name}".`);
         showToast(`Sektionen "${name}" er slettet.`);
       }
     }
@@ -2816,6 +2983,8 @@ Bilag: Billede/fil af underskrevet dommerkendelse vedhæftet.</div>
       `;
       grid.appendChild(card);
       closeModal("addCardModal");
+      const secName = sec.dataset.sectionName || sec.querySelector(".section-title span[data-editable]")?.textContent?.trim() || secId;
+      recordChangeInLatestUpdate(`Tilføjet nyt kort "${title}" under ${secName}.`);
       card.scrollIntoView({ behavior: "smooth", block: "center" });
       showToast("Nyt kort tilføjet!");
     }
@@ -2832,6 +3001,9 @@ Bilag: Billede/fil af underskrevet dommerkendelse vedhæftet.</div>
     }
 
     function downloadUpdatedHtml() {
+      const formattedNow = getFormattedTodayDate();
+      applyFormattedDateToAll(formattedNow);
+      resetLatestUpdateForCycle();
       const docClone = document.documentElement.cloneNode(true);
       const bodyClone = docClone.querySelector("body");
       bodyClone.classList.remove("admin-mode");
