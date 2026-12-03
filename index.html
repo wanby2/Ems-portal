@@ -2,6 +2,9 @@
 <html lang="da"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Håndbog for Hospitalet: Medical Department og EMS Department. Trin, krav, regler og oprykning.">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a5f'/%3E%3Cpath d='M26 8h12v16h16v12H38v20H26V36H10V24h16z' fill='%2393c5fd'/%3E%3C/svg%3E">
   <title>Hospitalet — Medical &amp; EMS — Digital Håndbogsportal</title>
   <style>
     :root {
@@ -1023,6 +1026,41 @@
     body.is-searching .rank-collapsible.details-collapsed > .prove-line,
     body.admin-mode .rank-collapsible.details-collapsed > .prove-line { display: block; }
     body.is-searching .rank-toggle, body.admin-mode .rank-toggle { display: none; }
+
+    /* ===== Tilføjelser ===== */
+    body:not(.admin-mode) .prove-line.is-placeholder { display: none; }
+    .placeholder-text { color: var(--text-dim) !important; font-style: italic; }
+    body:not(.admin-mode) .latest-update-box.is-empty { display: none; }
+    .rank-toggle-all { margin: 0 0 14px; }
+    @media (hover: none) { .kbd { display: none; } }
+    @supports (height: 100dvh) {
+      .sidebar { height: 100dvh; }
+      body.admin-mode .sidebar { height: calc(100dvh - 52px); }
+    }
+
+    /* Print: lyst tema, alle trin foldet ud, uden menu og søgning */
+    @media print {
+      :root {
+        --bg: #fff; --bg-card: #fff; --bg-card-hover: #fff; --bg-elevated: #f1f5f9;
+        --border: #cbd5e1; --border-light: #cbd5e1;
+        --text: #0f172a; --text-muted: #475569; --text-dim: #64748b;
+      }
+      .sidebar, .mobile-header, .admin-bar, .search-wrap, .quick-tags, .search-status,
+      .rank-toggle, .toast, .shift-strip, .admin-add-section-bar, .no-results { display: none !important; }
+      body { background: #fff; color: #0f172a; display: block; }
+      .main { padding: 0; }
+      .hero { background: #fff !important; box-shadow: none; }
+      .hero h1, .hero-motto, .card-title, .card p, .card ul, .card ol, .section-title,
+      #regler .card ol > li .rule-text { color: #0f172a !important; }
+      .card, #regler .card.card-generelle, #regler .card ol > li, #regler .card.card-generelle ol > li {
+        background: #fff !important; box-shadow: none; break-inside: avoid;
+      }
+      .rank-collapsible.details-collapsed > .skills-label { display: block !important; }
+      .rank-collapsible.details-collapsed > ul { display: block !important; }
+      .rank-collapsible.details-collapsed > .prove-line { display: block !important; }
+      .prove-line.is-placeholder { display: none !important; }
+      .handbook-section { break-inside: auto; }
+    }
   </style>
 </head>
 <body class="">
@@ -1077,12 +1115,12 @@
           <li><a class="nav-link" href="#ems" onclick="closeSidebarMobile()"><span class="nav-icon">🚑</span> <span>EMS Department</span></a></li>
           <li><a class="nav-link" href="#regler" onclick="closeSidebarMobile()"><span class="nav-icon">⚖️</span> <span>Regelsæt</span></a></li>
           
-        <li><a class="nav-link" href="#link-folf" onclick="closeSidebarMobile()"><span class="nav-icon">📌</span> <span>Link til dokumenter</span></a></li><li><a class="nav-link" href="#medarbejder-jdvl" onclick="closeSidebarMobile()"><span class="nav-icon">📌</span> <span>Medarbejder</span></a></li></ul>
+        <li><a class="nav-link" href="#link-folf" onclick="closeSidebarMobile()"><span class="nav-icon">📄</span> <span>Link til dokumenter</span></a></li><li><a class="nav-link" href="#medarbejder-jdvl" onclick="closeSidebarMobile()"><span class="nav-icon">👥</span> <span>Medarbejder</span></a></li></ul>
       </div>
 
       <div class="sidebar-footer">
         <button type="button" class="btn btn-ghost btn-sm admin-login-btn" id="adminLoginBtn" onclick="toggleAdminFromSidebar()">🔒 Admin login</button>
-        <div class="update-pill">Opdateret d. <strong id="dateSidebar" data-editable="">01/12/2026</strong></div>
+        <div class="update-pill">Opdateret d. <strong id="dateSidebar" data-editable="">03/12/2026</strong></div>
         
       </div>
     </aside>
@@ -1097,14 +1135,14 @@
             <p class="hero-motto" data-editable="">| Et stærkt beredskab starter med et stærkt samarbejde |</p>
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
-            <span class="section-badge">Opdateret: <strong id="dateHero" data-editable="">01/12/2026</strong></span>
+            <span class="section-badge">Opdateret: <strong id="dateHero" data-editable="">03/12/2026</strong></span>
             
           </div>
         </div>
 
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" class="search-input" placeholder="Søg i hele håndbogen (f.eks. Paramedic, regler, oprykning, træning, Doctor)..." autocomplete="off" value="">
+          <input type="text" id="searchInput" class="search-input" aria-label="Søg i håndbogen" placeholder="Søg i hele håndbogen (f.eks. Paramedic, regler, oprykning, træning, Doctor)..." autocomplete="off" value="">
           <div class="search-shortcut">
             <button class="clear-search" id="clearSearchBtn" onclick="clearSearch()">Ryd</button>
             <span class="kbd">Ctrl + K</span>
@@ -1144,10 +1182,10 @@
       <div class="latest-update-box" id="nyesteOpdateringBox" data-changelog-box="">
         <div class="latest-update-header">
           <div class="latest-update-title"><span>🆕</span> <span data-editable="">Nyeste opdatering</span></div>
-          <span class="latest-update-date">Opdateret: <strong id="dateLatestUpdate" data-editable="">01/12/2026</strong></span>
+          <span class="latest-update-date">Opdateret: <strong id="dateLatestUpdate" data-editable="">03/12/2026</strong></span>
         </div>
         <p data-editable="" id="nyesteOpdateringText">Her vises de seneste ændringer i håndbogen.</p>
-        <ul class="latest-update-list" id="nyesteOpdateringLog"></ul>
+        <ul class="latest-update-list" id="nyesteOpdateringLog"><li data-editable="" data-date="03/12/2026">Tilføjet nyt kort "Udrykning &amp; Kørsel" under Regelsæt.</li></ul>
       </div>
 
       <section class="handbook-section" id="forord" data-section="" data-section-name="Forord &amp; Velkomst">
@@ -1169,14 +1207,6 @@
             <p data-editable="">Hospitalet har to afdelinger med hver sin uddannelse: <strong>Medical Department</strong> (lægerne) og <strong>EMS Department</strong> (ambulancen). Begge ledes af hospitalsdirektøren. Her kan du se, hvad hver stilling går ud på, hvad du skal kunne for at rykke op, og hvilke regler der gælder for os alle.</p>
             <p data-editable=""><strong>Velkommen til holdet. Vi glæder os til at se dig i aktion.</strong></p>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)" disabled="">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)" disabled="">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
         </div>
       </section>
@@ -1201,14 +1231,6 @@
             </div>
             <p data-editable="">Vi løser alle opgaver med professionalisme, men det betyder ikke, at man ikke kan have det sjovt undervejs.</p>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)" disabled="">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
           <div class="card" data-searchable="">
             <div class="card-header">
@@ -1216,14 +1238,6 @@
             </div>
             <p data-editable="">Nogle situationer kræver hurtige beslutninger og utraditionelle løsninger. Brug din fantasi – bare hold sikkerheden i fokus.</p>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
           <div class="card" data-searchable="">
             <div class="card-header">
@@ -1231,14 +1245,6 @@
             </div>
             <p data-editable="">Vi arbejder bedst som et hold. Hjælp hinanden, hold kommunikationen klar, og husk, at alle har hinandens ryg.</p>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
           <div class="card" data-searchable="">
             <div class="card-header">
@@ -1246,14 +1252,6 @@
             </div>
             <p data-editable="">Alle har forskellige erfaringer og idéer. Lyt, lær og vær villig til at prøve nye ting.</p>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
         <div class="card" data-searchable="">
         <div class="card-header">
@@ -1261,28 +1259,12 @@
         </div>
         <p data-editable="">Kommuniker klart, tydeligt og professionelt over radioen.</p>
         <div class="card-attachments"></div>
-        <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-          <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-          <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-          <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-          <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-        </div>
       </div><div class="card" data-searchable="">
         <div class="card-header">
           <h3 class="card-title" data-editable="">6. Husk hyggen</h3>
         </div>
         <p data-editable="">Vi skal have det sjovt sammen og skabe gode oplevelser. Det skal være hyggeligt for alle.</p>
         <div class="card-attachments"></div>
-        <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)" disabled="">➡️</button>
-          <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-          <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-          <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-          <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-        </div>
       </div></div>
       </section>
 
@@ -1345,14 +1327,6 @@
               <div class="org-note" data-editable="">Man starter nederst i sin afdeling og rykker op ét trin ad gangen.</div>
             </div>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)" disabled="">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)" disabled="">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
         </div>
       </section>
@@ -1381,19 +1355,11 @@
             </div>
             <p data-editable="">Hospitalsdirektøren er øverste leder og står over begge afdelinger. Rollen er ikke en del af nogen af de to uddannelser, men en lederstilling man når fra toppen af enten Medical eller EMS.</p>
             <ul>
-              <li data-editable=""><strong>Ansvar:</strong> Hospitalets samlede drift, økonomi og strategi. Direktøren sætter rammerne, og Chief Medical Officer og Chief of EMS leder hver deres afdeling inden for dem.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable=""><strong>Ansvar:</strong> Hospitalets samlede drift, økonomi og strategi. Direktøren sætter rammerne, og Chief Medical Officer og Chief of EMS leder hver deres afdeling inden for dem.</li>
               
               
             </ul>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)" disabled="">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)" disabled="">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
         </div>
       </section>
@@ -1413,7 +1379,7 @@
         </div>
         <div class="callout" data-searchable=""><p data-editable="">Rang 1 er den højeste, og den laveste rang er startniveauet. Du skal kunne alt på listen og bestå prøven, før du rykker op. Man kan altid det, man kunne på rangene under.</p></div>
         <div class="cards-grid">
-          <div class="card" id="med-1" data-searchable="">
+          <div class="card rank-collapsible details-collapsed" id="med-1" data-searchable="">
             <div class="card-header">
               <div>
                 <h3 class="card-title" data-editable="">1. Chief Medical Officer</h3>
@@ -1424,25 +1390,17 @@
             <p data-editable="">Øverste leder af Medical Department. Ansvarlig over for direktøren for medicinsk kvalitet og patientsikkerhed i hele hospitalet.</p>
             <div class="skills-label">Skal kunne særligt</div>
             <ul>
-              <li data-editable="">Lede hele lægeafdelingen.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Godkende nye læger og uddannelsesforløb.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Fordele ansvar og opgaver.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Håndtere alvorlige behandlingssager.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Kontrollere kvaliteten af patientbehandling.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Vejlede og uddanne Senior Doctors.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Lede hele lægeafdelingen.</li>
+              <li data-editable="">Godkende nye læger og uddannelsesforløb.</li>
+              <li data-editable="">Fordele ansvar og opgaver.</li>
+              <li data-editable="">Håndtere alvorlige behandlingssager.</li>
+              <li data-editable="">Kontrollere kvaliteten af patientbehandling.</li>
+              <li data-editable="">Vejlede og uddanne Senior Doctors.</li>
             </ul>
             <div class="prove-line" data-editable=""><strong>Prøve:</strong>&nbsp;Kommer.</div>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)" disabled="">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
-          <div class="card" id="med-2" data-searchable="">
+          <div class="card rank-collapsible details-collapsed" id="med-2" data-searchable="">
             <div class="card-header">
               <div>
                 <h3 class="card-title" data-editable="">2. Senior Doctor</h3>
@@ -1453,24 +1411,16 @@
             <p data-editable="">Speciallæge. Har fagligt ansvar inden for et speciale, tager de sværeste tilfælde og underviser yngre læger.</p>
             <div class="skills-label">Skal kunne særligt</div>
             <ul>
-              <li data-editable="">Håndtere komplicerede patientforløb.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Udføre avanceret traumebehandling.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Varetage operationer og specialbehandling.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Undervise og supervisere yngre læger.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Vurdere kritiske patienttilstande.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Håndtere komplicerede patientforløb.</li>
+              <li data-editable="">Udføre avanceret traumebehandling.</li>
+              <li data-editable="">Varetage operationer og specialbehandling.</li>
+              <li data-editable="">Undervise og supervisere yngre læger.</li>
+              <li data-editable="">Vurdere kritiske patienttilstande.</li>
             </ul>
             <div class="prove-line" data-editable=""><strong>Prøve:</strong>&nbsp;Kommer.</div>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
-          <div class="card" id="med-3" data-searchable="">
+          <div class="card rank-collapsible details-collapsed" id="med-3" data-searchable="">
             <div class="card-header">
               <div>
                 <h3 class="card-title" data-editable="">3. Emergency Doctor</h3>
@@ -1481,25 +1431,17 @@
             <p data-editable="">Akutlæge. Modtager kritisk syge og tilskadekomne, leder traumeteamet og samarbejder tæt med EMS.</p>
             <div class="skills-label">Skal kunne særligt</div>
             <ul>
-              <li data-editable="">Modtage kritisk syge og tilskadekomne patienter.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Behandle skudsår, stikskader og alvorlige traumer.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Udføre genoplivning (CPR).<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Håndtere hjertestop og vejrtrækningsproblemer.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Foretage akut stabilisering.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Samarbejde med EMS ved større ulykker.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Modtage kritisk syge og tilskadekomne patienter.</li>
+              <li data-editable="">Behandle skudsår, stikskader og alvorlige traumer.</li>
+              <li data-editable="">Udføre genoplivning (CPR).</li>
+              <li data-editable="">Håndtere hjertestop og vejrtrækningsproblemer.</li>
+              <li data-editable="">Foretage akut stabilisering.</li>
+              <li data-editable="">Samarbejde med EMS ved større ulykker.</li>
             </ul>
             <div class="prove-line" data-editable=""><strong>Prøve:</strong>&nbsp;Kommer.</div>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
-          <div class="card" id="med-4" data-searchable="">
+          <div class="card rank-collapsible details-collapsed" id="med-4" data-searchable="">
             <div class="card-header">
               <div>
                 <h3 class="card-title" data-editable="">4. Psychiatrist</h3>
@@ -1510,25 +1452,17 @@
             <p data-editable="">Læge i Psychiatry. Vurderer og behandler patienter med psykiske lidelser og akutte kriser og samarbejder tæt med akutlæger og EMS.</p>
             <div class="skills-label">Skal kunne særligt</div>
             <ul>
-              <li data-editable="">Foretage psykiatriske vurderinger og samtaler.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Håndtere akutte psykiske kriser og selvmordsrisiko.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Vurdere behov for indlæggelse og observation.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Behandle og følge op på patienter med psykofarmaka inden for hospitalets regler.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Udarbejde psykiatriske journaler og udtalelser.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Samarbejde med Emergency Doctor og EMS ved psykiatriske udkald.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Foretage psykiatriske vurderinger og samtaler.</li>
+              <li data-editable="">Håndtere akutte psykiske kriser og selvmordsrisiko.</li>
+              <li data-editable="">Vurdere behov for indlæggelse og observation.</li>
+              <li data-editable="">Behandle og følge op på patienter med psykofarmaka inden for hospitalets regler.</li>
+              <li data-editable="">Udarbejde psykiatriske journaler og udtalelser.</li>
+              <li data-editable="">Samarbejde med Emergency Doctor og EMS ved psykiatriske udkald.</li>
             </ul>
             <div class="prove-line" data-editable=""><strong>Prøve:</strong>&nbsp;Kommer.</div>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
-          <div class="card" id="med-5" data-searchable="">
+          <div class="card rank-collapsible details-collapsed" id="med-5" data-searchable="">
             <div class="card-header">
               <div>
                 <h3 class="card-title" data-editable="">5. Doctor</h3>
@@ -1539,25 +1473,17 @@
             <p data-editable="">Selvstændig læge. Diagnosticerer og behandler egne patienter og vejleder Resident Doctors.</p>
             <div class="skills-label">Skal kunne særligt</div>
             <ul>
-              <li data-editable="">Foretage selvstændige patientundersøgelser.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Stille diagnoser.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Behandle almindelige skader og sygdomme.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Sy sår og behandle mindre traumer.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Ordinere medicin inden for hospitalets regler.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Udarbejde komplette patientjournaler.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Foretage selvstændige patientundersøgelser.</li>
+              <li data-editable="">Stille diagnoser.</li>
+              <li data-editable="">Behandle almindelige skader og sygdomme.</li>
+              <li data-editable="">Sy sår og behandle mindre traumer.</li>
+              <li data-editable="">Ordinere medicin inden for hospitalets regler.</li>
+              <li data-editable="">Udarbejde komplette patientjournaler.</li>
             </ul>
             <div class="prove-line" data-editable=""><strong>Prøve:</strong>&nbsp;Kommer.</div>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
-          <div class="card" id="med-6" data-searchable="">
+          <div class="card rank-collapsible details-collapsed" id="med-6" data-searchable="">
             <div class="card-header">
               <div>
                 <h3 class="card-title" data-editable="">6. Resident Doctor</h3>
@@ -1568,25 +1494,17 @@
             <p data-editable="">Læge under uddannelse. Undersøger patienter, skriver journal og ordinerer behandling, men altid under supervision.</p>
             <div class="skills-label">Skal kunne særligt</div>
             <ul>
-              <li data-editable="">Gennemføre patientundersøgelser.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Udføre mindre behandlinger.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Assistere ved operationer.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Vurdere vitale værdier.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Arbejde under supervision af en erfaren læge.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Fremlægge behandlingsplaner for sin vejleder.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Gennemføre patientundersøgelser.</li>
+              <li data-editable="">Udføre mindre behandlinger.</li>
+              <li data-editable="">Assistere ved operationer.</li>
+              <li data-editable="">Vurdere vitale værdier.</li>
+              <li data-editable="">Arbejde under supervision af en erfaren læge.</li>
+              <li data-editable="">Fremlægge behandlingsplaner for sin vejleder.</li>
             </ul>
             <div class="prove-line" data-editable=""><strong>Prøve:</strong>&nbsp;Kommer.</div>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
-          <div class="card" id="med-7" data-searchable="">
+          <div class="card rank-collapsible details-collapsed" id="med-7" data-searchable="">
             <div class="card-header">
               <div>
                 <h3 class="card-title" data-editable="">7. Medical Student</h3>
@@ -1597,23 +1515,15 @@
             <p data-editable="">Studerende i lægeuddannelsen. Observerer og assisterer under tilsyn og træffer ingen selvstændige beslutninger.</p>
             <div class="skills-label">Skal kunne særligt</div>
             <ul>
-              <li data-editable="">Grundlæggende patientmodtagelse og kommunikation.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Måling af puls, blodtryk og temperatur.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Grundlæggende førstehjælp.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Kendskab til anatomi.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Observere og assistere læger.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Skrive simple journaler under vejledning.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-            <li data-editable="">Radiokommunikation.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li><li data-editable="">Foretage patientundersøgelser og forklare en læge, hvad du ser og vil gøre.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li></ul>
+              <li data-editable="">Grundlæggende patientmodtagelse og kommunikation.</li>
+              <li data-editable="">Måling af puls, blodtryk og temperatur.</li>
+              <li data-editable="">Grundlæggende førstehjælp.</li>
+              <li data-editable="">Kendskab til anatomi.</li>
+              <li data-editable="">Observere og assistere læger.</li>
+              <li data-editable="">Skrive simple journaler under vejledning.</li>
+            <li data-editable="">Radiokommunikation.</li><li data-editable="">Foretage patientundersøgelser og forklare en læge, hvad du ser og vil gøre.</li></ul>
             <div class="prove-line" data-editable=""><strong>Prøve:</strong>&nbsp;Kommer.</div>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)" disabled="">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
         </div>
       </section>
@@ -1633,7 +1543,7 @@
         </div>
         <div class="callout" data-searchable=""><p data-editable="">Rang 1 er den højeste, og den laveste rang er startniveauet. Du skal kunne alt på listen og bestå prøven, før du rykker op. Man kan altid det, man kunne på rangene under.</p></div>
         <div class="cards-grid">
-          <div class="card" id="ems-1" data-searchable="">
+          <div class="card rank-collapsible details-collapsed" id="ems-1" data-searchable="">
             <div class="card-header">
               <div>
                 <h3 class="card-title" data-editable="">1. Chief of EMS</h3>
@@ -1644,25 +1554,17 @@
             <p data-editable="">Øverste leder af EMS Department. Ansvarlig over for direktøren for hele ambulancetjenesten og dens beredskab.</p>
             <div class="skills-label">Skal kunne særligt</div>
             <ul>
-              <li data-editable="">Lede hele EMS-afdelingen.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Godkende uddannelsesforløb.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Udarbejde procedurer for ambulancepersonale.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Varetage personaleledelse.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Kontrollere kvaliteten af præhospital behandling.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Samarbejde med Hospital Director og CMO.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Lede hele EMS-afdelingen.</li>
+              <li data-editable="">Godkende uddannelsesforløb.</li>
+              <li data-editable="">Udarbejde procedurer for ambulancepersonale.</li>
+              <li data-editable="">Varetage personaleledelse.</li>
+              <li data-editable="">Kontrollere kvaliteten af præhospital behandling.</li>
+              <li data-editable="">Samarbejde med Hospital Director og CMO.</li>
             </ul>
             <div class="prove-line" data-editable=""><strong>Prøve:</strong>&nbsp;Kommer.</div>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)" disabled="">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
-          <div class="card" id="ems-2" data-searchable="">
+          <div class="card rank-collapsible details-collapsed" id="ems-2" data-searchable="">
             <div class="card-header">
               <div>
                 <h3 class="card-title" data-editable="">2. Lieutenant / Captain</h3>
@@ -1673,25 +1575,17 @@
             <p data-editable="">Første ledelsestrin. Leder en vagt og en station, fordeler opgaver og godkender oprykninger op til og med Senior Paramedic.</p>
             <div class="skills-label">Skal kunne særligt</div>
             <ul>
-              <li data-editable="">Lede ambulancepersonalet på vagten.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Fordele ambulanceopgaver.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Håndtere større hændelser.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Kontrollere patientjournaler.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Vejlede og uddanne personale.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Håndtere konflikter og personalesager.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Lede ambulancepersonalet på vagten.</li>
+              <li data-editable="">Fordele ambulanceopgaver.</li>
+              <li data-editable="">Håndtere større hændelser.</li>
+              <li data-editable="">Kontrollere patientjournaler.</li>
+              <li data-editable="">Vejlede og uddanne personale.</li>
+              <li data-editable="">Håndtere konflikter og personalesager.</li>
             </ul>
             <div class="prove-line" data-editable=""><strong>Prøve:</strong>&nbsp;Kommer.</div>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
-          <div class="card" id="ems-3" data-searchable="">
+          <div class="card rank-collapsible details-collapsed" id="ems-3" data-searchable="">
             <div class="card-header">
               <div>
                 <h3 class="card-title" data-editable="">3. Senior Paramedic</h3>
@@ -1702,25 +1596,17 @@
             <p data-editable="">Erfaren paramediciner. Tager de svære opgaver og er mentor for nyere kolleger.</p>
             <div class="skills-label">Skal kunne særligt</div>
             <ul>
-              <li data-editable="">Håndtere kritiske patienter.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Udføre avanceret præhospital behandling.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Varetage traumebehandling.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Assistere ved genoplivning.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Være mentor for Paramedics og EMT.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Vurdere behovet for akutlæge.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Håndtere kritiske patienter.</li>
+              <li data-editable="">Udføre avanceret præhospital behandling.</li>
+              <li data-editable="">Varetage traumebehandling.</li>
+              <li data-editable="">Assistere ved genoplivning.</li>
+              <li data-editable="">Være mentor for Paramedics og EMT.</li>
+              <li data-editable="">Vurdere behovet for akutlæge.</li>
             </ul>
             <div class="prove-line" data-editable=""><strong>Prøve:</strong>&nbsp;Kommer.</div>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
-          <div class="card" id="ems-4" data-searchable="">
+          <div class="card rank-collapsible details-collapsed" id="ems-4" data-searchable="">
             <div class="card-header">
               <div>
                 <h3 class="card-title" data-editable="">4. Paramedic</h3>
@@ -1731,25 +1617,17 @@
             <p data-editable="">Avanceret behandling på skadestedet med medicin, drop og EKG. Leder behandlingen af patienten i ambulancen.</p>
             <div class="skills-label">Skal kunne særligt</div>
             <ul>
-              <li data-editable="">Foretage selvstændig patientvurdering.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Udføre ABCDE-vurdering.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Behandle almindelige traumer.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Håndtere medicinske nødsituationer.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Administrere godkendt medicin.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Transportere og overvåge patienter.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Foretage selvstændig patientvurdering.</li>
+              <li data-editable="">Udføre ABCDE-vurdering.</li>
+              <li data-editable="">Behandle almindelige traumer.</li>
+              <li data-editable="">Håndtere medicinske nødsituationer.</li>
+              <li data-editable="">Administrere godkendt medicin.</li>
+              <li data-editable="">Transportere og overvåge patienter.</li>
             </ul>
             <div class="prove-line" data-editable=""><strong>Prøve:</strong>&nbsp;Kommer.</div>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
-          <div class="card" id="ems-5" data-searchable="">
+          <div class="card rank-collapsible details-collapsed" id="ems-5" data-searchable="">
             <div class="card-header">
               <div>
                 <h3 class="card-title" data-editable="">5. EMT</h3>
@@ -1760,25 +1638,17 @@
             <p data-editable="">Grundlæggende behandling på skadestedet: vitale målinger, ilt, blødningsstop og immobilisering. Assisterer Paramedic.</p>
             <div class="skills-label">Skal kunne særligt</div>
             <ul>
-              <li data-editable="">Udføre grundlæggende førstehjælp.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Måle vitale værdier.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Stoppe blødninger.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Udføre basal sårbehandling.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Hjælpe med stabilisering og patienttransport.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Assistere Paramedic ved behandling.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Udføre grundlæggende førstehjælp.</li>
+              <li data-editable="">Måle vitale værdier.</li>
+              <li data-editable="">Stoppe blødninger.</li>
+              <li data-editable="">Udføre basal sårbehandling.</li>
+              <li data-editable="">Hjælpe med stabilisering og patienttransport.</li>
+              <li data-editable="">Assistere Paramedic ved behandling.</li>
             </ul>
             <div class="prove-line" data-editable=""><strong>Prøve:</strong>&nbsp;Kommer.</div>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
-          <div class="card" id="ems-6" data-searchable="">
+          <div class="card rank-collapsible details-collapsed" id="ems-6" data-searchable="">
             <div class="card-header">
               <div>
                 <h3 class="card-title" data-editable="">6. EMT Trainee</h3>
@@ -1789,23 +1659,15 @@
             <p data-editable="">Elev i ambulancetjenesten. Kører med som observatør, lærer udstyret at kende og behandler ikke selvstændigt.</p>
             <div class="skills-label">Skal kunne særligt</div>
             <ul>
-              <li data-editable="">Grundlæggende førstehjælp.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Kende ambulanceudstyr.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Lære patientmodtagelse.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Lære kommunikation over radio.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Observere og assistere EMT.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-editable="">Følge sin makker under alle opgaver.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Grundlæggende førstehjælp.</li>
+              <li data-editable="">Kende ambulanceudstyr.</li>
+              <li data-editable="">Lære patientmodtagelse.</li>
+              <li data-editable="">Lære kommunikation over radio.</li>
+              <li data-editable="">Observere og assistere EMT.</li>
+              <li data-editable="">Følge sin makker under alle opgaver.</li>
             </ul>
             <div class="prove-line" data-editable=""><strong>Prøve:</strong>&nbsp;Kommer.</div>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)" disabled="">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
         </div>
       </section>
@@ -1814,7 +1676,7 @@
         <div class="section-header">
           <h2 class="section-title"><span>⚖️</span> <span data-editable="">Regelsæt</span></h2>
           <div class="section-header-right">
-            <span class="section-badge" data-editable="">5 afsnit</span>
+            <span class="section-badge" data-editable="">6 afsnit</span>
             <div class="admin-section-controls">
               <button type="button" class="btn btn-sm btn-ghost" data-move-sec="up" title="Flyt sektion op" onclick="moveSection(this, -1)">⬆️ Op</button>
               <button type="button" class="btn btn-sm btn-ghost" data-move-sec="down" title="Flyt sektion ned" onclick="moveSection(this, 1)">⬇️ Ned</button>
@@ -1835,24 +1697,16 @@
             </div>
             <p class="card-intro" data-editable="">Disse 8 kerneprincipper danner fundamentet for hverdagen i både Medical og EMS.</p>
             <ol>
-              <li data-rule-num="§ 1.1"><span class="rule-text" data-editable=""><strong>Respekt &amp; tone</strong>Vær høflig og respektfuld over for både patienter og kolleger.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 1.2"><span class="rule-text" data-editable=""><strong>Radiodisciplin</strong>Brug radioen kort og klart, og udelukkende til tjenesten.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 1.3"><span class="rule-text" data-editable=""><strong>Ligebehandling</strong>Behandl alle patienter lige, uanset hvem de er.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 1.4"><span class="rule-text" data-editable=""><strong>Tavshedspligt</strong>Hold tavshed om alt, du ser og hører i tjenesten.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 1.5"><span class="rule-text" data-editable=""><strong>Beføjelser &amp; udstyr</strong>Gør kun det, din rang må, og brug kun det udstyr og den medicin, du har tilladelse til.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 1.6"><span class="rule-text" data-editable=""><strong>Mødestabilitet</strong>Mød til tiden, og meld afbud i god tid, hvis du ikke kan komme.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 1.7"><span class="rule-text" data-editable=""><strong>Ingen privat brug</strong>Brug aldrig tjenestens køretøjer, udstyr eller medicin privat.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 1.8"><span class="rule-text" data-editable=""><strong>Kommandovej &amp; sikkerhed</strong>Følg ordrer fra dine overordnede. Hvis noget er farligt, så sig det først.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-rule-num="§ 1.1"><span class="rule-text" data-editable=""><strong>Respekt &amp; tone</strong>Vær høflig og respektfuld over for både patienter og kolleger.</span></li>
+              <li data-rule-num="§ 1.2"><span class="rule-text" data-editable=""><strong>Radiodisciplin</strong>Brug radioen kort og klart, og udelukkende til tjenesten.</span></li>
+              <li data-rule-num="§ 1.3"><span class="rule-text" data-editable=""><strong>Ligebehandling</strong>Behandl alle patienter lige, uanset hvem de er.</span></li>
+              <li data-rule-num="§ 1.4"><span class="rule-text" data-editable=""><strong>Tavshedspligt</strong>Hold tavshed om alt, du ser og hører i tjenesten.</span></li>
+              <li data-rule-num="§ 1.5"><span class="rule-text" data-editable=""><strong>Beføjelser &amp; udstyr</strong>Gør kun det, din rang må, og brug kun det udstyr og den medicin, du har tilladelse til.</span></li>
+              <li data-rule-num="§ 1.6"><span class="rule-text" data-editable=""><strong>Mødestabilitet</strong>Mød til tiden, og meld afbud i god tid, hvis du ikke kan komme.</span></li>
+              <li data-rule-num="§ 1.7"><span class="rule-text" data-editable=""><strong>Ingen privat brug</strong>Brug aldrig tjenestens køretøjer, udstyr eller medicin privat.</span></li>
+              <li data-rule-num="§ 1.8"><span class="rule-text" data-editable=""><strong>Kommandovej &amp; sikkerhed</strong>Følg ordrer fra dine overordnede. Hvis noget er farligt, så sig det først.</span></li>
             </ol>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)" disabled="">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
           <div class="card" data-searchable="">
             <div class="card-header">
@@ -1860,20 +1714,12 @@
               <span class="role-pill pill-med">Medical</span>
             </div>
             <ol>
-              <li data-rule-num="§ 2.1"><span class="rule-text" data-editable="">Skriv journal på hver patient.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 2.2"><span class="rule-text" data-editable="">Recepter og operationer må kun Doctor og højere give.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 2.3"><span class="rule-text" data-editable="">Resident Doctor og Medical Student arbejder altid under opsyn.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 2.4"><span class="rule-text" data-editable="">De mest kritiske patienter behandles først.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-rule-num="§ 2.1"><span class="rule-text" data-editable="">Skriv journal på hver patient.</span></li>
+              <li data-rule-num="§ 2.2"><span class="rule-text" data-editable="">Recepter og operationer må kun Doctor og højere give.</span></li>
+              <li data-rule-num="§ 2.3"><span class="rule-text" data-editable="">Resident Doctor og Medical Student arbejder altid under opsyn.</span></li>
+              <li data-rule-num="§ 2.4"><span class="rule-text" data-editable="">De mest kritiske patienter behandles først.</span></li>
             </ol>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
           <div class="card" data-searchable="">
             <div class="card-header">
@@ -1881,19 +1727,26 @@
               <span class="role-pill pill-spec">EMS</span>
             </div>
             <ol>
-              <li data-rule-num="§ 3.1"><span class="rule-text" data-editable="">Sikre skadestedet, før du behandler.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 3.2"><span class="rule-text" data-editable="">Kør forsvarligt, og brug udrykning kun ved rigtige udkald.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 3.3"><span class="rule-text" data-editable="">Meld status til centralen og hospitalet.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 3.4"><span class="rule-text" data-editable="">Efterlad aldrig ambulancen åben eller uden opsyn.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-            <li data-rule-num="§ 3.5"><span class="rule-text" data-editable="">Skriv journal på hver patient i EMS-delen.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li></ol><div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+              <li data-rule-num="§ 3.1"><span class="rule-text" data-editable="">Sikre skadestedet, før du behandler.</span></li>
+              <li data-rule-num="§ 3.2"><span class="rule-text" data-editable="">Kør forsvarligt, og brug udrykning kun ved rigtige udkald.</span></li>
+              <li data-rule-num="§ 3.3"><span class="rule-text" data-editable="">Meld status til centralen og hospitalet.</span></li>
+              <li data-rule-num="§ 3.4"><span class="rule-text" data-editable="">Efterlad aldrig ambulancen åben eller uden opsyn.</span></li>
+            <li data-rule-num="§ 3.5"><span class="rule-text" data-editable="">Skriv journal på hver patient i EMS-delen.</span></li></ol><div class="card-attachments"></div>
+          </div>
+          <div class="card" data-searchable="">
+            <div class="card-header">
+              <h3 class="card-title" data-editable="">Udrykning &amp; Kørsel</h3>
+              <span class="role-pill pill-spec">EMS</span>
             </div>
+            <ol>
+              <li data-rule-num="§ 4.1"><span class="rule-text" data-editable=""><strong>Sikkerhed først.</strong> Kør altid forsvarligt, selv under udrykning (Code 3). Hold tilbage ved rødt lys og uoverskuelige kryds.</span></li>
+              <li data-rule-num="§ 4.2"><span class="rule-text" data-editable=""><strong>Aktive skudzoner.</strong> Du må aldrig køre ind i et aktivt skyderi eller en bandekrig. Vent på et sikkert afstandspunkt (staging), indtil politiet melder området sikkert (Code 4).</span></li>
+              <li data-rule-num="§ 4.3"><span class="rule-text" data-editable=""><strong>Code 1</strong> – Almindelig kørsel (overhold alle færdselsregler).</span></li>
+              <li data-rule-num="§ 4.4"><span class="rule-text" data-editable=""><strong>Code 2</strong> – Hurtig respons uden sirene (kun blink ved behov i kryds).</span></li>
+              <li data-rule-num="§ 4.5"><span class="rule-text" data-editable=""><strong>Code 3</strong> – Udrykning med både blink og sirene.</span></li>
+              <li data-rule-num="§ 4.6"><span class="rule-text" data-editable=""><strong>Code 4</strong> – Situationen er under kontrol / ingen yderligere assistance nødvendig.</span></li>
+            </ol>
+            <div class="card-attachments"></div>
           </div>
           <div class="card" data-searchable="">
             <div class="card-header">
@@ -1901,20 +1754,12 @@
               <span class="role-pill pill-hr">Karriere</span>
             </div>
             <ol>
-              <li data-rule-num="§ 4.1"><span class="rule-text" data-editable="">Man rykker ét trin ad gangen.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 4.2"><span class="rule-text" data-editable="">Du skal have bestået træningen og prøven for trinnet.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 4.3"><span class="rule-text" data-editable="">En overordnet skal godkende oprykningen.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 4.4"><span class="rule-text" data-editable="">Du skal have været aktiv i en periode, ledelsen bestemmer.</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-rule-num="§ 5.1"><span class="rule-text" data-editable="">Man rykker ét trin ad gangen.</span></li>
+              <li data-rule-num="§ 5.2"><span class="rule-text" data-editable="">Du skal have bestået træningen og prøven for trinnet.</span></li>
+              <li data-rule-num="§ 5.3"><span class="rule-text" data-editable="">En overordnet skal godkende oprykningen.</span></li>
+              <li data-rule-num="§ 5.4"><span class="rule-text" data-editable="">Du skal have været aktiv i en periode, ledelsen bestemmer.</span></li>
             </ol>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
           <div class="card" data-searchable="">
             <div class="card-header">
@@ -1923,19 +1768,11 @@
             </div>
             <p data-editable="">Grove brud giver afskedigelse med det samme. Det gælder for eksempel misbrug af medicin, at svigte en patient med vilje eller at true andre.</p>
             <ol>
-              <li data-rule-num="§ 5.1"><span class="rule-text" data-editable="">Mundtlig advarsel</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 5.2"><span class="rule-text" data-editable="">Skriftlig advarsel</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 5.3"><span class="rule-text" data-editable="">Nedrykning</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-              <li data-rule-num="§ 5.4"><span class="rule-text" data-editable="">Afskedigelse</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
-            <li data-rule-num="§ 5.5"><span class="rule-text" data-editable="">Suspendering vurderes sag for sag</span><span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li></ol><div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)" disabled="">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
+              <li data-rule-num="§ 6.1"><span class="rule-text" data-editable="">Mundtlig advarsel</span></li>
+              <li data-rule-num="§ 6.2"><span class="rule-text" data-editable="">Skriftlig advarsel</span></li>
+              <li data-rule-num="§ 6.3"><span class="rule-text" data-editable="">Nedrykning</span></li>
+              <li data-rule-num="§ 6.4"><span class="rule-text" data-editable="">Afskedigelse</span></li>
+            <li data-rule-num="§ 6.5"><span class="rule-text" data-editable="">Suspendering vurderes sag for sag</span></li></ol><div class="card-attachments"></div>
           </div>
         </div>
       </section>
@@ -1945,7 +1782,7 @@
 
       <section class="handbook-section" id="link-folf" data-section="" data-section-name="Link">
         <div class="section-header">
-          <h2 class="section-title"><span>📌</span> <span data-editable="">Link til dokumenter</span></h2>
+          <h2 class="section-title"><span>📄</span> <span data-editable="">Link til dokumenter</span></h2>
           <div class="section-header-right">
             <span class="section-badge" data-editable="">Dokumenter</span>
             <div class="admin-section-controls">
@@ -1963,14 +1800,6 @@
             </div>
             <p data-editable="">Indhold tilføjes snart.</p>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)" disabled="">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
         <div class="card" data-searchable="">
           <div class="card-header">
@@ -1978,32 +1807,16 @@
           </div>
           <p data-editable="">Indhold tilføjes snart.</p>
           <div class="card-attachments"></div>
-          <div class="admin-card-controls">
-            <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-            <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-            <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-            <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-            <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-            <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-          </div>
         </div><div class="card" data-searchable="">
           <div class="card-header">
             <h3 class="card-title" data-editable="">Genstande til patienter</h3>
           </div>
           <p data-editable="">Indhold tilføjes snart.</p>
           <div class="card-attachments"></div>
-          <div class="admin-card-controls">
-            <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-            <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)" disabled="">➡️</button>
-            <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-            <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-            <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-            <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-          </div>
         </div></div>
       </section><section class="handbook-section" id="medarbejder-jdvl" data-section="" data-section-name="Medarbejder">
         <div class="section-header">
-          <h2 class="section-title"><span>📌</span> <span data-editable="">Medarbejder</span></h2>
+          <h2 class="section-title"><span>👥</span> <span data-editable="">Medarbejder</span></h2>
           <div class="section-header-right">
             <span class="section-badge" data-editable="">Medarbejdere</span>
             <div class="admin-section-controls">
@@ -2021,14 +1834,6 @@
             </div>
             <p data-editable="">Indhold tilføjes snart.</p>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)" disabled="">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)" disabled="">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
         </div>
       </section><div class="admin-add-section-bar" id="adminAddSectionBar">
@@ -2166,17 +1971,149 @@
       if (location.hash === "#admin") openAdminLogin();
       window.addEventListener("hashchange", () => { if (location.hash === "#admin") openAdminLogin(); });
       upgradeReglerStructure();
-      ensureSectionMoveControls();
-      ensureCardMoveControls();
-      ensureBulletControls();
       ensureCardAttachmentContainers();
       updateRuleNumbers();
-      refreshMoveButtonStates();
       bindSearchInput();
       setupScrollSpy();
       syncSectionSelectOptions();
       setupCollapsibleRanks();
+      markPlaceholders();
+      updateChangelogVisibility();
+      expandRankFromHash();
+      window.addEventListener("hashchange", expandRankFromHash);
     });
+
+    // ===== Indsæt som ren tekst i redigeringsfelter =====
+    document.addEventListener("paste", (e) => {
+      if (!document.body.classList.contains("admin-mode")) return;
+      if (!(e.target instanceof Element) || !e.target.closest("[data-editable]")) return;
+      e.preventDefault();
+      const text = ((e.clipboardData || window.clipboardData).getData("text/plain") || "").replace(/\s*\r?\n+\s*/g, " ");
+      document.execCommand("insertText", false, text);
+    });
+
+    // ===== Pladsholdere og tom changelog skjules for læsere =====
+    function markPlaceholders() {
+      document.querySelectorAll("#mainContent .prove-line").forEach(el => {
+        const t = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+        el.classList.toggle("is-placeholder", t === "prøve: kommer." || t === "prøve: kommer");
+      });
+      document.querySelectorAll("#mainContent .card > p[data-editable]").forEach(p => {
+        p.classList.toggle("placeholder-text", /indhold tilføjes snart/i.test(p.textContent || ""));
+      });
+    }
+
+    function updateChangelogVisibility() {
+      const box = document.getElementById("nyesteOpdateringBox");
+      if (!box) return;
+      const list = box.querySelector("#nyesteOpdateringLog");
+      box.classList.toggle("is-empty", !list || !list.children.length);
+    }
+
+    // ===== Deep links til foldede trin + fold alle ud/ind =====
+    function expandRankFromHash() {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!id || id === "admin") return;
+      const el = document.getElementById(id);
+      if (el && el.classList.contains("rank-collapsible")) {
+        setRankExpanded(el, true);
+        el.scrollIntoView({ block: "start" });
+      }
+    }
+
+    function toggleAllRanks(btn) {
+      const sec = btn.closest(".handbook-section");
+      if (!sec) return;
+      const cards = Array.from(sec.querySelectorAll(".rank-collapsible"));
+      const expand = cards.some(c => c.classList.contains("details-collapsed"));
+      cards.forEach(c => setRankExpanded(c, expand));
+      btn.querySelector(".lbl").textContent = expand ? "Fold alle trin ind" : "Fold alle trin ud";
+    }
+
+    // ===== Admin-knapper bygges først ved login =====
+    const ADMIN_CARD_CONTROLS_HTML = `
+      <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
+      <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+      <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+      <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+      <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>`;
+
+    function ensureAdminCardControls() {
+      document.querySelectorAll("#mainContent .card").forEach(card => {
+        if (card.querySelector(":scope > .admin-card-controls")) return;
+        const div = document.createElement("div");
+        div.className = "admin-card-controls";
+        div.innerHTML = ADMIN_CARD_CONTROLS_HTML;
+        card.appendChild(div);
+      });
+    }
+
+    // ===== Autosave af kladde (localStorage) =====
+    const DRAFT_KEY = "hospitalet-handbog-kladde-v1";
+    let draftTimer = null;
+    let draftWarned = false;
+
+    function stripEditorArtifacts(root) {
+      removeHighlights(root);
+      root.querySelectorAll("[contenteditable]").forEach(el => el.removeAttribute("contenteditable"));
+      root.querySelectorAll("[data-pre-edit-text]").forEach(el => el.removeAttribute("data-pre-edit-text"));
+      root.querySelectorAll(".admin-card-controls, .bullet-actions").forEach(el => el.remove());
+      root.querySelectorAll(".just-moved").forEach(el => el.classList.remove("just-moved"));
+    }
+
+    function scheduleDraftSave() {
+      clearTimeout(draftTimer);
+      draftTimer = setTimeout(saveDraft, 800);
+    }
+
+    function saveDraft() {
+      try {
+        const main = document.getElementById("mainContent").cloneNode(true);
+        stripEditorArtifacts(main);
+        const si = main.querySelector("#searchInput");
+        if (si) si.setAttribute("value", "");
+        const nav = document.getElementById("navList").cloneNode(true);
+        nav.querySelectorAll(".nav-link.active").forEach(a => a.classList.remove("active"));
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ saved: Date.now(), main: main.innerHTML, nav: nav.innerHTML }));
+      } catch (err) {
+        if (!draftWarned) {
+          draftWarned = true;
+          showToast("Kladden kunne ikke gemmes automatisk (måske for stor). Husk at downloade.");
+        }
+      }
+    }
+
+    function clearDraft() {
+      clearTimeout(draftTimer);
+      try { localStorage.removeItem(DRAFT_KEY); } catch (err) {}
+    }
+
+    function offerDraftRestore() {
+      let raw = null;
+      try { raw = localStorage.getItem(DRAFT_KEY); } catch (err) { return; }
+      if (!raw) return;
+      let d = null;
+      try { d = JSON.parse(raw); } catch (err) { clearDraft(); return; }
+      if (!d || !d.main) { clearDraft(); return; }
+      const when = new Date(d.saved).toLocaleString("da-DK");
+      const ok = confirm(`Der ligger en automatisk gemt kladde fra ${when}, som ikke er downloadet endnu.\n\nOK = gendan kladden\nAnnuller = kassér kladden og brug den nuværende side`);
+      if (!ok) { clearDraft(); return; }
+      document.getElementById("mainContent").innerHTML = d.main;
+      if (d.nav) document.getElementById("navList").innerHTML = d.nav;
+      bindSearchInput();
+      setupCollapsibleRanks();
+      markPlaceholders();
+      updateChangelogVisibility();
+      syncSectionSelectOptions();
+    }
+
+    // Søgning: ignorer skjulte admin-knapper når der matches
+    function searchableText(el) {
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll("button, .admin-card-controls, .bullet-actions").forEach(n => n.remove());
+      return clone.textContent || "";
+    }
 
 
     // ===== Foldbare trin (Medical & EMS) =====
@@ -2213,6 +2150,20 @@
           }
           setRankExpanded(card, false);
         });
+        const grid = sec.querySelector(".cards-grid");
+        if (grid && grid.querySelector(".rank-collapsible")) {
+          let all = sec.querySelector(".rank-toggle-all");
+          if (!all) {
+            all = document.createElement("button");
+            all.type = "button";
+            all.className = "rank-toggle rank-toggle-all";
+            all.setAttribute("contenteditable", "false");
+            all.setAttribute("onclick", "toggleAllRanks(this)");
+            all.innerHTML = '<span class="lbl"></span>';
+            sec.insertBefore(all, grid);
+          }
+          all.querySelector(".lbl").textContent = "Fold alle trin ud";
+        }
       });
     }
 
@@ -2479,6 +2430,7 @@
       }
 
       updateRuleNumbers();
+      scheduleDraftSave();
       showToast("Rækkefølge opdateret.");
     }
 
@@ -2620,7 +2572,7 @@
       let matchCount = 0;
 
       document.querySelectorAll("[data-searchable]").forEach(item => {
-        const text = item.textContent || "";
+        const text = searchableText(item);
         if (text.toLowerCase().includes(query.toLowerCase())) {
           item.classList.remove("hidden-by-search");
           highlightText(item, regex);
@@ -2710,8 +2662,10 @@
 
     function enterAdminMode() {
       clearSearch();
+      offerDraftRestore();
       upgradeReglerStructure();
       ensureSectionMoveControls();
+      ensureAdminCardControls();
       ensureCardMoveControls();
       ensureBulletControls();
       ensureCardAttachmentContainers();
@@ -2733,6 +2687,8 @@
         el.removeAttribute("contenteditable");
       });
       updateAdminButton();
+      markPlaceholders();
+      updateChangelogVisibility();
       showToast("Admin-tilstand lukket.");
     }
 
@@ -2800,6 +2756,8 @@
       li.dataset.date = getFormattedTodayDate();
       li.dataset.session = "1";
       list.insertBefore(li, list.firstChild);
+      updateChangelogVisibility();
+      scheduleDraftSave();
     }
 
     function resetLatestUpdateForCycle() {
@@ -2835,6 +2793,11 @@
 
     function commitEditableChange(target) {
       if (!target || target.closest("[data-changelog-box]")) return;
+      if (target.dataset.preEditText === undefined) {
+        // Nyoprettet element uden udgangspunkt: noter blot teksten, log ikke en "rettelse"
+        target.dataset.preEditText = normalizeEditableText(target);
+        return;
+      }
       const beforeText = (target.dataset.preEditText || "").trim();
       const afterText = normalizeEditableText(target);
 
@@ -2886,11 +2849,8 @@
       main.addEventListener("input", (e) => {
         if (!document.body.classList.contains("admin-mode")) return;
         const target = e.target.closest("[data-editable]");
-        if (!target || target.closest("[data-changelog-box]")) return;
-        clearTimeout(target._editDebounceTimer);
-        target._editDebounceTimer = setTimeout(() => {
-          commitEditableChange(target);
-        }, 450);
+        if (!target) return;
+        scheduleDraftSave();
       });
     }
 
@@ -3086,14 +3046,6 @@
             </div>
             <p data-editable contenteditable="true">${escapeHtml(cardBody)}</p>
             <div class="card-attachments"></div>
-            <div class="admin-card-controls">
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-            </div>
           </div>
         </div>
       `;
@@ -3169,14 +3121,6 @@
             <li><span class="rule-text" data-editable contenteditable="true">${escapeHtml(body)}</span><span class="bullet-actions" contenteditable="false"><button type="button" class="move-bullet-btn" title="Flyt regel op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt regel ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet denne regel" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
           </ol>
           <div class="card-attachments"></div>
-          <div class="admin-card-controls">
-            <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-            <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-            <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-            <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-            <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-            <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-          </div>
         `;
       } else {
         card.innerHTML = `
@@ -3185,14 +3129,6 @@
           </div>
           <p data-editable contenteditable="true">${escapeHtml(body)}</p>
           <div class="card-attachments"></div>
-          <div class="admin-card-controls">
-            <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
-            <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
-            <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
-            <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
-            <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
-            <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
-          </div>
         `;
       }
       grid.appendChild(card);
@@ -3230,7 +3166,8 @@
       docClone.querySelectorAll("[data-pre-edit-text]").forEach(el => el.removeAttribute("data-pre-edit-text"));
       docClone.querySelectorAll(".nav-link.active").forEach(el => el.classList.remove("active"));
       bodyClone.classList.remove("is-searching");
-      docClone.querySelectorAll(".rank-collapsible").forEach(el => el.classList.remove("details-collapsed"));
+      docClone.querySelectorAll(".admin-card-controls, .bullet-actions").forEach(el => el.remove());
+      docClone.querySelectorAll(".rank-collapsible").forEach(el => el.classList.add("details-collapsed"));
       docClone.querySelectorAll(".just-moved").forEach(el => el.classList.remove("just-moved"));
       const mainClone = docClone.querySelector("#mainContent");
       if (mainClone) mainClone.removeAttribute("data-change-tracking-bound");
@@ -3251,6 +3188,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      clearDraft();
       showToast(`Ny index.html downloadet (dato opdateret til ${formattedNow})!`);
     }
   </script>
