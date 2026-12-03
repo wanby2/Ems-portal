@@ -1005,31 +1005,6 @@
     }
 
 
-    /* Uddannelsessøgning */
-    .edu-finder { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; padding: 20px 22px; margin-bottom: 28px; scroll-margin-top: 24px; box-shadow: var(--shadow); }
-    .edu-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
-    .edu-intro { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px; }
-    .edu-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
-    .edu-controls .filter-tabs { margin-bottom: 0; }
-    .edu-controls .form-control { flex: 1; min-width: 220px; }
-    .edu-quick { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 12px; }
-    .edu-count { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px; }
-    .edu-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-    .edu-item { background: #0b1120; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
-    .edu-item:hover { border-color: var(--border-light); }
-    .edu-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .edu-item-title { font-weight: 700; font-size: 1rem; color: #f8fafc; }
-    .edu-item-sub { font-size: 0.8rem; color: var(--text-muted); }
-    .edu-item-desc { font-size: 0.86rem; color: #cbd5e1; }
-    .edu-skills { list-style: disc; padding-left: 18px; font-size: 0.86rem; color: #cbd5e1; }
-    .edu-skills li { margin-bottom: 3px; }
-    .edu-more { font-size: 0.78rem; color: var(--text-dim); }
-    .edu-prove { font-size: 0.82rem; color: #a7f3d0; }
-    .edu-item .btn { align-self: flex-start; margin-top: 4px; text-decoration: none; }
-    .edu-empty { grid-column: 1 / -1; text-align: center; padding: 26px 12px; color: var(--text-muted); border: 1px dashed var(--border-light); border-radius: var(--radius); }
-    mark.edu-hl { background: var(--highlight); color: var(--highlight-text); padding: 1px 3px; border-radius: 3px; font-weight: 700; }
-    .card.flash-target { animation: eduFlash 1.4s ease; }
-    @keyframes eduFlash { 0% { box-shadow: 0 0 0 0 rgba(59,130,246,0.7); border-color: var(--primary); } 100% { box-shadow: 0 0 0 14px rgba(59,130,246,0); } }
 
     .admin-login-btn { width: 100%; justify-content: center; }
     /* Foldbare trin */
@@ -1094,7 +1069,6 @@
 
         <div class="nav-label">Sektioner i håndbogen</div>
         <ul class="nav-list" id="navList">
-          <li><a class="nav-link" href="#uddannelsessoeg" onclick="closeSidebarMobile()"><span class="nav-icon">🎓</span> <span>Find uddannelse</span></a></li>
           <li><a class="nav-link" href="#forord" onclick="closeSidebarMobile()"><span class="nav-icon">👋</span> <span>Forord &amp; Velkomst</span></a></li>
           <li><a class="nav-link" href="#forventninger" onclick="closeSidebarMobile()"><span class="nav-icon">⭐</span> <span>Forventninger</span></a></li>
           <li><a class="nav-link" href="#oversigt" onclick="closeSidebarMobile()"><span class="nav-icon">🗺️</span> <span>Organisationsdiagram</span></a></li>
@@ -1155,37 +1129,9 @@
 
       <div class="shift-strip">
         <div class="strip-card"><div class="strip-icon">🏛️</div><div><div class="strip-label">Afdelinger</div><div class="strip-val" data-editable="">Medical + EMS</div></div></div>
-        <div class="strip-card"><div class="strip-icon">📊</div><div><div class="strip-label">Trin</div><div class="strip-val" data-editable="">6 i hver afdeling</div></div></div>
+        <div class="strip-card"><div class="strip-icon">📊</div><div><div class="strip-label">Trin</div><div class="strip-val" data-editable="">Medical 7 · EMS 6</div></div></div>
         <div class="strip-card"><div class="strip-icon">⬆️</div><div><div class="strip-label">Oprykning</div><div class="strip-val" data-editable="">Ét trin ad gangen</div></div></div>
         <div class="strip-card"><div class="strip-icon">⚠️</div><div><div class="strip-label">Konsekvenser</div><div class="strip-val" data-editable="">Advarsel → afskedigelse</div></div></div>
-      </div>
-
-      <!-- UDDANNELSESSØGNING -->
-      <div class="edu-finder" id="uddannelsessoeg">
-        <div class="edu-head">
-          <h2 class="section-title"><span>🎓</span> <span>Find uddannelse</span></h2>
-          <span class="section-badge">Trin &amp; færdigheder</span>
-        </div>
-        <p class="edu-intro">Søg på et trin (f.eks. <em>Paramedic</em>) eller en færdighed (f.eks. <em>CPR</em>, <em>radio</em>, <em>traume</em>) og se, hvad der kræves i Medical og EMS.</p>
-        <div class="edu-controls">
-          <div class="filter-tabs" id="eduDeptTabs">
-            <button type="button" class="filter-tab active" data-dept="all" onclick="setEduDept('all')">Alle</button>
-            <button type="button" class="filter-tab" data-dept="medical" onclick="setEduDept('medical')">🩺 Medical</button>
-            <button type="button" class="filter-tab" data-dept="ems" onclick="setEduDept('ems')">🚑 EMS</button>
-          </div>
-          <input type="text" id="eduSearchInput" class="form-control" placeholder="Søg trin eller færdighed..." autocomplete="off" value="">
-        </div>
-        <div class="edu-quick">
-          <span class="quick-tags-label">Prøv:</span>
-          <button type="button" class="tag-btn" onclick="eduQuick('Startniveau')">Startniveau</button>
-          <button type="button" class="tag-btn" onclick="eduQuick('Traume')">Traume</button>
-          <button type="button" class="tag-btn" onclick="eduQuick('Genoplivning')">Genoplivning</button>
-          <button type="button" class="tag-btn" onclick="eduQuick('Radio')">Radio</button>
-          <button type="button" class="tag-btn" onclick="eduQuick('Medicin')">Medicin</button>
-          <button type="button" class="tag-btn" onclick="eduQuick('Mentor')">Mentor</button>
-        </div>
-        <div class="edu-count" id="eduCount"></div>
-        <div class="edu-results" id="eduResults"></div>
       </div>
 
       <div class="no-results" id="noResults">
@@ -1344,7 +1290,7 @@
         <div class="section-header">
           <h2 class="section-title"><span>🗺️</span> <span data-editable="">Organisationsdiagram</span></h2>
           <div class="section-header-right">
-            <span class="section-badge" data-editable="">1 direktør · 2 afdelinger · 12 stillinger</span>
+            <span class="section-badge" data-editable="">1 direktør · 2 afdelinger · 13 stillinger</span>
             <div class="admin-section-controls">
               <button type="button" class="btn btn-sm btn-ghost" data-move-sec="up" title="Flyt sektion op" onclick="moveSection(this, -1)">⬆️ Op</button>
               <button type="button" class="btn btn-sm btn-ghost" data-move-sec="down" title="Flyt sektion ned" onclick="moveSection(this, 1)">⬇️ Ned</button>
@@ -1355,7 +1301,7 @@
         </div>
         <div class="cards-grid single">
           <div class="card" data-searchable="">
-            <p data-editable="">Hospitalet har to uddannelsesveje under én direktør: <strong>Medical</strong> med 6 trin og <strong>EMS</strong> med 6 trin. Højeste rang står øverst, startniveauet nederst.</p>
+            <p data-editable="">Hospitalet har to uddannelsesveje under én direktør: <strong>Medical</strong> med 7 trin og <strong>EMS</strong> med 6 trin. Højeste rang står øverst, startniveauet nederst.</p>
             <div class="org-chart">
               <div class="org-top">
                 <div class="org-node-top"><strong data-editable="">Hospital Director</strong><span data-editable="">Hospitalsdirektør · øverste leder</span></div>
@@ -1364,13 +1310,15 @@
               <div class="org-fork"></div>
               <div class="org-cols">
           <div class="org-col">
-            <div class="org-dept med"><strong data-editable="">Medical Department</strong><span data-editable="">Læger · 6 trin</span></div>
+            <div class="org-dept med"><strong data-editable="">Medical Department</strong><span data-editable="">Læger · 7 trin</span></div>
             <div class="org-link"></div>
             <div class="org-rank top"><b data-editable="">Chief Medical Officer</b> <small data-editable="">· Medicinsk chef</small></div>
             <div class="org-link"></div>
             <div class="org-rank"><b data-editable="">Senior Doctor</b> <small data-editable="">· Speciallæge</small></div>
             <div class="org-link"></div>
             <div class="org-rank"><b data-editable="">Emergency Doctor</b> <small data-editable="">· Akutlæge</small></div>
+            <div class="org-link"></div>
+            <div class="org-rank"><b data-editable="">Psychiatrist</b> <small data-editable="">· Psykiater</small></div>
             <div class="org-link"></div>
             <div class="org-rank"><b data-editable="">Doctor</b> <small data-editable="">· Læge</small></div>
             <div class="org-link"></div>
@@ -1454,7 +1402,7 @@
         <div class="section-header">
           <h2 class="section-title"><span>🩺</span> <span data-editable="">Medical Department — lægeuddannelsen</span></h2>
           <div class="section-header-right">
-            <span class="section-badge" data-editable="">6 trin</span>
+            <span class="section-badge" data-editable="">7 trin</span>
             <div class="admin-section-controls">
               <button type="button" class="btn btn-sm btn-ghost" data-move-sec="up" title="Flyt sektion op" onclick="moveSection(this, -1)">⬆️ Op</button>
               <button type="button" class="btn btn-sm btn-ghost" data-move-sec="down" title="Flyt sektion ned" onclick="moveSection(this, 1)">⬇️ Ned</button>
@@ -1554,10 +1502,39 @@
           <div class="card" id="med-4" data-searchable="">
             <div class="card-header">
               <div>
-                <h3 class="card-title" data-editable="">4. Doctor</h3>
-                <div class="card-sub" data-editable="">Læge · Færdiguddannet læge</div>
+                <h3 class="card-title" data-editable="">4. Psychiatrist</h3>
+                <div class="card-sub" data-editable="">Psykiater · Psychiatry</div>
               </div>
               <span class="role-pill pill-med">Rang 4</span>
+            </div>
+            <p data-editable="">Læge i Psychiatry. Vurderer og behandler patienter med psykiske lidelser og akutte kriser og samarbejder tæt med akutlæger og EMS.</p>
+            <div class="skills-label">Skal kunne særligt</div>
+            <ul>
+              <li data-editable="">Foretage psykiatriske vurderinger og samtaler.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Håndtere akutte psykiske kriser og selvmordsrisiko.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Vurdere behov for indlæggelse og observation.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Behandle og følge op på patienter med psykofarmaka inden for hospitalets regler.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Udarbejde psykiatriske journaler og udtalelser.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+              <li data-editable="">Samarbejde med Emergency Doctor og EMS ved psykiatriske udkald.<span class="bullet-actions"><button type="button" class="move-bullet-btn" title="Flyt punkt op" onclick="moveBullet(this, -1)">↑</button><button type="button" class="move-bullet-btn" title="Flyt punkt ned" onclick="moveBullet(this, 1)">↓</button><button type="button" class="del-bullet-btn" title="Slet dette punkt" onclick="deleteBullet(this)">🗑️ Slet</button></span></li>
+            </ul>
+            <div class="prove-line" data-editable=""><strong>Prøve:</strong>&nbsp;Kommer.</div>
+            <div class="card-attachments"></div>
+            <div class="admin-card-controls">
+              <button type="button" class="btn btn-sm btn-ghost" data-move-card="up" title="Flyt kort frem / op" onclick="moveCard(this, -1)">⬅️</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-move-card="down" title="Flyt kort tilbage / ned" onclick="moveCard(this, 1)">➡️</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'image')">🖼️ + Billede</button>
+              <button class="btn btn-sm btn-ghost" onclick="openMediaModal(this, 'link')">🔗 + Link</button>
+              <button class="btn btn-sm btn-ghost" onclick="addBulletToCard(this)">+ Punkt</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
+            </div>
+          </div>
+          <div class="card" id="med-5" data-searchable="">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" data-editable="">5. Doctor</h3>
+                <div class="card-sub" data-editable="">Læge · Færdiguddannet læge</div>
+              </div>
+              <span class="role-pill pill-med">Rang 5</span>
             </div>
             <p data-editable="">Selvstændig læge. Diagnosticerer og behandler egne patienter og vejleder Resident Doctors.</p>
             <div class="skills-label">Skal kunne særligt</div>
@@ -1580,13 +1557,13 @@
               <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
             </div>
           </div>
-          <div class="card" id="med-5" data-searchable="">
+          <div class="card" id="med-6" data-searchable="">
             <div class="card-header">
               <div>
-                <h3 class="card-title" data-editable="">5. Resident Doctor</h3>
+                <h3 class="card-title" data-editable="">6. Resident Doctor</h3>
                 <div class="card-sub" data-editable="">Yngre læge</div>
               </div>
-              <span class="role-pill pill-med">Rang 5</span>
+              <span class="role-pill pill-med">Rang 6</span>
             </div>
             <p data-editable="">Læge under uddannelse. Undersøger patienter, skriver journal og ordinerer behandling, men altid under supervision.</p>
             <div class="skills-label">Skal kunne særligt</div>
@@ -1609,13 +1586,13 @@
               <button class="btn btn-sm btn-danger" onclick="deleteCard(this)">Slet kort</button>
             </div>
           </div>
-          <div class="card" id="med-6" data-searchable="">
+          <div class="card" id="med-7" data-searchable="">
             <div class="card-header">
               <div>
-                <h3 class="card-title" data-editable="">6. Medical Student</h3>
+                <h3 class="card-title" data-editable="">7. Medical Student</h3>
                 <div class="card-sub" data-editable="">Lægestuderende · Startniveau</div>
               </div>
-              <span class="role-pill pill-med">Rang 6</span>
+              <span class="role-pill pill-med">Rang 7</span>
             </div>
             <p data-editable="">Studerende i lægeuddannelsen. Observerer og assisterer under tilsyn og træffer ingen selvstændige beslutninger.</p>
             <div class="skills-label">Skal kunne særligt</div>
@@ -2199,133 +2176,7 @@
       setupScrollSpy();
       syncSectionSelectOptions();
       setupCollapsibleRanks();
-      initEducationFinder();
     });
-
-
-    // ===== Uddannelsessøgning =====
-    let eduDept = "all";
-
-    function collectEduRanks() {
-      const out = [];
-      [["medical", "Medical"], ["ems", "EMS"]].forEach(([secId, label]) => {
-        const sec = document.getElementById(secId);
-        if (!sec) return;
-        sec.querySelectorAll(".cards-grid > .card").forEach((card, idx) => {
-          const title = (card.querySelector(".card-title")?.textContent || "").trim();
-          if (!title) return;
-          if (!card.id) card.id = `${secId}-kort-${idx + 1}`;
-          const skills = Array.from(card.querySelectorAll("ul > li")).map(li => {
-            const c = li.cloneNode(true);
-            c.querySelectorAll(".bullet-actions, button").forEach(x => x.remove());
-            return c.textContent.replace(/\s+/g, " ").trim();
-          }).filter(Boolean);
-          out.push({
-            dept: secId,
-            label,
-            id: card.id,
-            title,
-            sub: (card.querySelector(".card-sub")?.textContent || "").trim(),
-            desc: (card.querySelector(":scope > p")?.textContent || "").trim(),
-            skills,
-            prove: (card.querySelector(".prove-line")?.textContent || "").replace(/\s+/g, " ").trim()
-          });
-        });
-      });
-      return out;
-    }
-
-    function eduHighlight(text, tokens) {
-      if (!tokens.length) return escapeHtml(text);
-      const re = new RegExp("(" + tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
-      return text.split(re).map((part, i) => i % 2 ? `<mark class="edu-hl">${escapeHtml(part)}</mark>` : escapeHtml(part)).join("");
-    }
-
-    function renderEducationFinder() {
-      const box = document.getElementById("eduResults");
-      const countEl = document.getElementById("eduCount");
-      const input = document.getElementById("eduSearchInput");
-      if (!box || !input) return;
-      const tokens = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      const ranks = collectEduRanks().filter(r => eduDept === "all" || r.dept === eduDept);
-
-      const results = [];
-      ranks.forEach(r => {
-        const head = `${r.title} ${r.sub} ${r.desc} ${r.label}`.toLowerCase();
-        const full = `${head} ${r.skills.join(" ")} ${r.prove}`.toLowerCase();
-        if (tokens.length && !tokens.every(t => full.includes(t))) return;
-        const headMatch = tokens.length > 0 && tokens.every(t => head.includes(t));
-        let skills = r.skills;
-        if (tokens.length && !headMatch) {
-          const matching = r.skills.filter(sk => tokens.some(t => sk.toLowerCase().includes(t)));
-          if (matching.length) skills = matching;
-        }
-        results.push({ r, skills, hidden: r.skills.length - skills.length });
-      });
-
-      countEl.textContent = tokens.length
-        ? `${results.length} ${results.length === 1 ? "trin" : "trin"} matcher "${input.value.trim()}"`
-        : `Viser alle ${results.length} trin${eduDept === "all" ? "" : " i " + (eduDept === "medical" ? "Medical" : "EMS")}`;
-
-      if (!results.length) {
-        box.innerHTML = `<div class="edu-empty">Ingen trin matchede din søgning. Prøv et andet ord, f.eks. <em>Doctor</em>, <em>EMT</em> eller <em>radio</em>.</div>`;
-        return;
-      }
-
-      box.innerHTML = results.map(({ r, skills, hidden }) => {
-        const pillClass = r.dept === "medical" ? "pill-med" : "pill-spec";
-        const lis = skills.map(sk => `<li>${eduHighlight(sk, tokens)}</li>`).join("");
-        const more = hidden > 0 ? `<div class="edu-more">+ ${hidden} flere færdigheder på trinnet</div>` : "";
-        return `<div class="edu-item">
-          <div class="edu-item-top">
-            <div>
-              <div class="edu-item-title">${eduHighlight(r.title, tokens)}</div>
-              <div class="edu-item-sub">${eduHighlight(r.sub, tokens)}</div>
-            </div>
-            <span class="role-pill ${pillClass}">${r.label}</span>
-          </div>
-          <div class="edu-item-desc">${eduHighlight(r.desc, tokens)}</div>
-          <div class="skills-label">Skal kunne særligt</div>
-          <ul class="edu-skills">${lis}</ul>
-          ${more}
-          ${r.prove ? `<div class="edu-prove">${eduHighlight(r.prove, tokens)}</div>` : ""}
-          <a class="btn btn-sm btn-ghost" href="#${r.id}" onclick="goToRank('${r.id}', event)">Gå til trinnet ↓</a>
-        </div>`;
-      }).join("");
-    }
-
-    function setEduDept(dept) {
-      eduDept = dept;
-      document.querySelectorAll("#eduDeptTabs .filter-tab").forEach(b => b.classList.toggle("active", b.dataset.dept === dept));
-      renderEducationFinder();
-    }
-
-    function eduQuick(term) {
-      const input = document.getElementById("eduSearchInput");
-      input.value = term;
-      renderEducationFinder();
-    }
-
-    function goToRank(id, ev) {
-      if (ev) ev.preventDefault();
-      clearSearch();
-      const el = document.getElementById(id);
-      if (!el) return;
-      if (el.classList.contains("rank-collapsible")) setRankExpanded(el, true);
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-      el.classList.remove("flash-target");
-      void el.offsetWidth;
-      el.classList.add("flash-target");
-    }
-
-    function initEducationFinder() {
-      const input = document.getElementById("eduSearchInput");
-      if (input) {
-        input.addEventListener("input", renderEducationFinder);
-        input.addEventListener("focus", renderEducationFinder);
-      }
-      renderEducationFinder();
-    }
 
 
     // ===== Foldbare trin (Medical & EMS) =====
@@ -3378,7 +3229,6 @@
       docClone.querySelectorAll("[contenteditable]").forEach(el => el.removeAttribute("contenteditable"));
       docClone.querySelectorAll("[data-pre-edit-text]").forEach(el => el.removeAttribute("data-pre-edit-text"));
       docClone.querySelectorAll(".nav-link.active").forEach(el => el.classList.remove("active"));
-      docClone.querySelectorAll(".flash-target").forEach(el => el.classList.remove("flash-target"));
       bodyClone.classList.remove("is-searching");
       docClone.querySelectorAll(".rank-collapsible").forEach(el => el.classList.remove("details-collapsed"));
       docClone.querySelectorAll(".just-moved").forEach(el => el.classList.remove("just-moved"));
@@ -3388,9 +3238,6 @@
       const toast = docClone.querySelector("#toast");
       if (toast) toast.classList.remove("show");
       const admBtn = docClone.querySelector("#adminLoginBtn"); if (admBtn) admBtn.textContent = "🔒 Admin login";
-      const eduRes = docClone.querySelector("#eduResults"); if (eduRes) eduRes.innerHTML = "";
-      const eduCnt = docClone.querySelector("#eduCount"); if (eduCnt) eduCnt.textContent = "";
-      const eduIn = docClone.querySelector("#eduSearchInput"); if (eduIn) eduIn.setAttribute("value", "");
       const searchInput = docClone.querySelector("#searchInput");
       if (searchInput) searchInput.setAttribute("value", "");
 
