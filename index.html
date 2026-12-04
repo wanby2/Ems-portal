@@ -4,7 +4,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Håndbog for Hospitalet: Medical Department og EMS Department. Trin, krav, regler og oprykning.">
   <meta name="theme-color" content="#0b1120">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a5f'/%3E%3Cpath d='M26 8h12v16h16v12H38v20H26V36H10V24h16z' fill='%2393c5fd'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231e3a5f'/%3E%3Cpath%20d='M26%206h12v16.5l14.3-8.2%206%2010.4L44%2033l14.3%208.3-6%2010.4L38%2043.5V60H26V43.5l-14.3%208.2-6-10.4L20%2033%205.7%2024.7l6-10.4L26%2022.5V6z'%20fill='%2393c5fd'%20stroke='%23fff'%20stroke-width='2'/%3E%3Cpath%20d='M32%2014v36M27%2021c0-3%2010-3%2010%200s-10%205-10%209%2010%205%2010%209-10%204-10%207'%20stroke='%230f172a'%20stroke-width='3'%20stroke-linecap='round'%20fill='none'/%3E%3C/svg%3E">
   <title>Hospitalet — Medical &amp; EMS — Digital Håndbogsportal</title>
   <style>
     :root {
@@ -16,7 +16,7 @@
       --border-light: #334155;
       --text: #f1f5f9;
       --text-muted: #94a3b8;
-      --text-dim: #64748b;
+      --text-dim: #8494ab;
       --primary: #3b82f6;
       --primary-hover: #2563eb;
       --primary-soft: rgba(59, 130, 246, 0.14);
@@ -27,8 +27,6 @@
       --warning-soft: rgba(245, 158, 11, 0.14);
       --success: #10b981;
       --success-soft: rgba(16, 185, 129, 0.14);
-      --hr-purple: #a855f7;
-      --hr-purple-soft: rgba(168, 85, 247, 0.15);
       --highlight: #fde047;
       --highlight-text: #0f172a;
       --sidebar-w: 280px;
@@ -98,12 +96,8 @@
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-purple { background: #7e22ce; color: #fff; }
-    .btn-purple:hover { background: #6b21a8; }
     .btn-dark { background: rgba(15, 23, 42, 0.85); color: #fff; border-color: rgba(255,255,255,0.2); }
     .btn-dark:hover { background: #0f172a; }
-    .btn-success { background: #059669; color: #fff; }
-    .btn-success:hover { background: #047857; }
     .btn-danger { background: #dc2626; color: #fff; }
     .btn-danger:hover { background: #b91c1c; }
     .btn-ghost {
@@ -165,7 +159,7 @@
     .brand-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
 
     .nav-label {
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -592,8 +586,6 @@
       font-size: 0.92rem;
     }
     .callout.warning { border-left-color: var(--warning); background: var(--warning-soft); }
-    .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
-    .callout.purple { border-left-color: var(--hr-purple); background: var(--hr-purple-soft); }
     .latest-update-box {
       background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.08));
       border: 1px solid rgba(96, 165, 250, 0.35);
@@ -772,9 +764,10 @@
         left: -300px;
         top: 0;
         height: 100vh;
-        transition: left 0.22s ease;
+        visibility: hidden;
+        transition: left 0.22s ease, visibility 0s linear 0.22s;
       }
-      .sidebar.open { left: 0; }
+      .sidebar.open { left: 0; visibility: visible; transition: left 0.22s ease, visibility 0s; }
       .main { padding: 18px 16px 56px; }
       .hero { padding: 20px; }
       .hero h1 { font-size: 1.4rem; }
@@ -1011,7 +1004,7 @@
 
     .admin-login-btn { width: 100%; justify-content: center; }
     /* Foldbare trin */
-    #medical .cards-grid, #ems .cards-grid { align-items: start; }
+    #medical .cards-grid, #ems .cards-grid, #videregaaende .cards-grid { align-items: start; }
     .rank-toggle { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 2px; padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: var(--bg-elevated); color: #93c5fd; font-size: 0.84rem; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
     .rank-toggle:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
     .rank-toggle .chev { display: inline-block; transition: transform 0.2s ease; }
@@ -1043,7 +1036,7 @@
       :root {
         --bg: #fff; --bg-card: #fff; --bg-card-hover: #fff; --bg-elevated: #f1f5f9;
         --border: #cbd5e1; --border-light: #cbd5e1;
-        --text: #0f172a; --text-muted: #475569; --text-dim: #64748b;
+        --text: #0f172a; --text-muted: #475569; --text-dim: #8494ab;
       }
       .sidebar, .mobile-header, .admin-bar, .search-wrap, .quick-tags, .search-status,
       .rank-toggle, .toast, .shift-strip, .admin-add-section-bar, .no-results { display: none !important; }
@@ -1061,6 +1054,29 @@
       .prove-line.is-placeholder { display: none !important; }
       .handbook-section { break-inside: auto; }
     }
+
+    /* ===== Rettelser 04.12.2026 ===== */
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.6); z-index: 40; }
+    .sidebar-overlay.open { display: block; }
+    @media (min-width: 961px) { .sidebar-overlay.open { display: none; } }
+    .to-top {
+      position: fixed; right: 22px; bottom: 22px; width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid var(--border-light); background: var(--bg-elevated); color: var(--text);
+      font-size: 1.1rem; cursor: pointer; box-shadow: var(--shadow); z-index: 900;
+      opacity: 0; pointer-events: none; transform: translateY(8px); transition: all 0.2s ease;
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .to-top:hover { background: var(--primary); border-color: var(--primary); }
+    .card ol + p { margin-top: 12px; }
+    /* tomme pladsholdere skjules for læsere (vises stadig i admin) */
+    body:not(.admin-mode) .card.is-placeholder-card,
+    body:not(.admin-mode) .handbook-section.is-empty-section,
+    body:not(.admin-mode) li.is-empty-nav { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+    @media print { .to-top, .sidebar-overlay { display: none !important; } }
   </style>
 </head>
 <body class="">
@@ -1089,6 +1105,8 @@
     <span style="width:64px"></span>
   </div>
 
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebarMobile()"></div>
+
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div>
@@ -1113,14 +1131,15 @@
           <li><a class="nav-link" href="#direktoer" onclick="closeSidebarMobile()"><span class="nav-icon">🏛️</span> <span>Hospital Director</span></a></li>
           <li><a class="nav-link" href="#medical" onclick="closeSidebarMobile()"><span class="nav-icon">🩺</span> <span>Medical Department</span></a></li>
           <li><a class="nav-link" href="#ems" onclick="closeSidebarMobile()"><span class="nav-icon">🚑</span> <span>EMS Department</span></a></li>
+          <li><a class="nav-link" href="#videregaaende" onclick="closeSidebarMobile()"><span class="nav-icon">🎓</span> <span>Videregående uddannelser</span></a></li>
           <li><a class="nav-link" href="#regler" onclick="closeSidebarMobile()"><span class="nav-icon">⚖️</span> <span>Regelsæt</span></a></li><li><a class="nav-link" href="#radiokoder" onclick="closeSidebarMobile()"><span class="nav-icon">📻</span> <span>Radiokoder &amp; Callsigns</span></a></li>
           
-        <li><a class="nav-link" href="#link-folf" onclick="closeSidebarMobile()"><span class="nav-icon">📄</span> <span>Link til dokumenter</span></a></li><li><a class="nav-link" href="#medarbejder-jdvl" onclick="closeSidebarMobile()"><span class="nav-icon">👥</span> <span>Medarbejder</span></a></li></ul>
+        <li><a class="nav-link" href="#dokumenter" onclick="closeSidebarMobile()"><span class="nav-icon">📄</span> <span>Link til dokumenter</span></a></li><li><a class="nav-link" href="#medarbejdere" onclick="closeSidebarMobile()"><span class="nav-icon">👥</span> <span>Medarbejder</span></a></li></ul>
       </div>
 
       <div class="sidebar-footer">
         <button type="button" class="btn btn-ghost btn-sm admin-login-btn" id="adminLoginBtn" onclick="toggleAdminFromSidebar()">🔒 Admin login</button>
-        <div class="update-pill">Opdateret d. <strong id="dateSidebar" data-editable="">04/12/2026</strong></div>
+        <div class="update-pill">Opdateret d. <strong id="dateSidebar" data-editable="">04.12.2026</strong></div>
         
       </div>
     </aside>
@@ -1135,7 +1154,7 @@
             <p class="hero-motto" data-editable="">| Et stærkt beredskab starter med et stærkt samarbejde |</p>
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
-            <span class="section-badge">Opdateret: <strong id="dateHero" data-editable="">04/12/2026</strong></span>
+            <span class="section-badge">Opdateret: <strong id="dateHero" data-editable="">04.12.2026</strong></span>
             
           </div>
         </div>
@@ -1167,9 +1186,9 @@
 
       <div class="shift-strip">
         <div class="strip-card"><div class="strip-icon">🏛️</div><div><div class="strip-label">Afdelinger</div><div class="strip-val" data-editable="">Medical + EMS</div></div></div>
-        <div class="strip-card"><div class="strip-icon">📊</div><div><div class="strip-label">Trin</div><div class="strip-val" data-editable="">Medical 7 · EMS 6</div></div></div>
+        <div class="strip-card"><div class="strip-icon">📊</div><div><div class="strip-label">Trin</div><div class="strip-val" id="stripTrin" data-editable="">Medical 7 · EMS 6</div></div></div>
         <div class="strip-card"><div class="strip-icon">⬆️</div><div><div class="strip-label">Oprykning</div><div class="strip-val" data-editable="">Ét trin ad gangen</div></div></div>
-        <div class="strip-card"><div class="strip-icon">⚠️</div><div><div class="strip-label">Konsekvenser</div><div class="strip-val" data-editable="">Advarsel → afskedigelse</div></div></div>
+        <div class="strip-card"><div class="strip-icon">⚠️</div><div><div class="strip-label">Konsekvenser</div><div class="strip-val" data-editable="">Advarsel → nedrykning → afskedigelse</div></div></div>
       </div>
 
             <div class="callout warning" id="betaling" data-searchable="">
@@ -1186,10 +1205,10 @@
       <div class="latest-update-box" id="nyesteOpdateringBox" data-changelog-box="">
         <div class="latest-update-header">
           <div class="latest-update-title"><span>🆕</span> <span data-editable="">Nyeste opdatering</span></div>
-          <span class="latest-update-date">Opdateret: <strong id="dateLatestUpdate" data-editable="">04/12/2026</strong></span>
+          <span class="latest-update-date">Opdateret: <strong id="dateLatestUpdate" data-editable="">04.12.2026</strong></span>
         </div>
         <p data-editable="" id="nyesteOpdateringText">Her vises de seneste ændringer i håndbogen.</p>
-        <ul class="latest-update-list" id="nyesteOpdateringLog"><li data-editable="" data-date="04/12/2026">Opdateret de 11 generelle regler (§ 1.1–1.11), herunder ugentligt aktivitetskrav og radiopligt (§ 1.6) samt betalingspligt og lønbudget (§ 1.10).</li><li data-editable="" data-date="03/12/2026">Tilføjet øverst: husk at tage betaling og tjekke sundhedsforsikring ved hver behandling.</li><li data-editable="" data-date="03/12/2026">Tilføjet sektionen "Radiokoder &amp; Callsigns", opdateret prøvekrav for alle rangtrin samt tilføjet § 1.9 (Våbenforbud) og § 1.10 (RMA).</li><li data-editable="" data-date="03/12/2026">Tilføjet nyt kort "Udrykning &amp; Kørsel" under Regelsæt.</li></ul>
+        <ul class="latest-update-list" id="nyesteOpdateringLog"><li data-editable="" data-date="04.12.2026">Ny sektion "Videregående uddannelser" med Psychiatrist, Diver, Air-HEMS og TEMS. Psychiatrist er flyttet ud af Medical-stigen, som nu har 6 trin.</li><li data-editable="" data-date="04.12.2026">Callsigns opdateret (Psychiatrist og Senior Paramedic er nu med), udrykningskoderne Code 1–4 står først under Udrykning &amp; Kørsel, radioeksemplet til hospitalet bruger Code 3, godkendelse af oprykning er præciseret, og politiet får ved nægtet betaling kun besked om selve betalingen. Aktivitetskravet er sat til 6 timer om ugen, oprykning kræver mindst 14 dages aktivitet, og der er regler for Medical Student og EMT Trainee. Hospital Director er præciseret.</li><li data-editable="" data-date="04.12.2026">Fjernet reglen om afvisning af behandling (RMA) og skærpet forventningerne, oprykningsreglerne, tavshedspligten, aktivitetskravet, betalingsreglen og sanktionerne.</li><li data-editable="" data-date="04.12.2026">Opdateret de generelle regler, herunder ugentligt aktivitetskrav og radiopligt samt betalingspligt og lønbudget.</li><li data-editable="" data-date="03.12.2026">Tilføjet øverst: husk at tage betaling og tjekke sundhedsforsikring ved hver behandling.</li><li data-editable="" data-date="03.12.2026">Tilføjet sektionen "Radiokoder &amp; Callsigns", opdateret prøvekrav for alle rangtrin samt tilføjet våbenforbud.</li><li data-editable="" data-date="03.12.2026">Tilføjet nyt kort "Udrykning &amp; Kørsel" under Regelsæt.</li></ul>
       </div>
 
       <section class="handbook-section" id="forord" data-section="" data-section-name="Forord &amp; Velkomst">
@@ -1219,7 +1238,7 @@
         <div class="section-header">
           <h2 class="section-title"><span>⭐</span> <span data-editable="">Forventninger til dig som ansat</span></h2>
           <div class="section-header-right">
-            <span class="section-badge" data-editable="">6 punkter</span>
+            <span class="section-badge" data-editable="">7 punkter</span>
             <div class="admin-section-controls">
               <button type="button" class="btn btn-sm btn-ghost" data-move-sec="up" title="Flyt sektion op" onclick="moveSection(this, -1)">⬆️ Op</button>
               <button type="button" class="btn btn-sm btn-ghost" data-move-sec="down" title="Flyt sektion ned" onclick="moveSection(this, 1)">⬇️ Ned</button>
@@ -1233,43 +1252,52 @@
             <div class="card-header">
               <h3 class="card-title" data-editable="">1. Tag opgaven seriøst – men husk smilet</h3>
             </div>
-            <p data-editable="">Vi løser alle opgaver med professionalisme, men det betyder ikke, at man ikke kan have det sjovt undervejs.</p>
+            <p data-editable="">Vi løser alle opgaver med høj faglighed og respekt for situationen. Ved kritiske traumer, kriser og klager er alvoren altid i fokus – men i hverdagen mellem udkald er der plads til et smil.</p>
             <div class="card-attachments"></div>
           </div>
           <div class="card" data-searchable="">
             <div class="card-header">
-              <h3 class="card-title" data-editable="">2. Tænk kreativt</h3>
+              <h3 class="card-title" data-editable="">2. Tænk kreativt og løsningsorienteret</h3>
             </div>
-            <p data-editable="">Nogle situationer kræver hurtige beslutninger og utraditionelle løsninger. Brug din fantasi – bare hold sikkerheden i fokus.</p>
+            <p data-editable="">Ingen hændelser er ens. Brug din dømmekraft og tilpas din tilgang til patienten og skadestedet – så længe sikkerheden og de faglige rammer altid overholdes.</p>
             <div class="card-attachments"></div>
           </div>
           <div class="card" data-searchable="">
             <div class="card-header">
-              <h3 class="card-title" data-editable="">3. Samarbejd og støt dine kolleger</h3>
+              <h3 class="card-title" data-editable="">3. Samarbejd og løft i flok</h3>
             </div>
-            <p data-editable="">Vi arbejder bedst som et hold. Hjælp hinanden, hold kommunikationen klar, og husk, at alle har hinandens ryg.</p>
+            <p data-editable="">Fordel opgaverne tydeligt ved travlhed, støt nye kolleger og elever, og tag imod konstruktiv feedback med åbent sind. Vi dækker hinanden af og sikrer gode overleveringer mellem vagter.</p>
             <div class="card-attachments"></div>
           </div>
           <div class="card" data-searchable="">
             <div class="card-header">
-              <h3 class="card-title" data-editable="">4. Vær åben og nysgerrig</h3>
+              <h3 class="card-title" data-editable="">4. Vær åben, nysgerrig og lærevillig</h3>
             </div>
-            <p data-editable="">Alle har forskellige erfaringer og idéer. Lyt, lær og vær villig til at prøve nye ting.</p>
+            <p data-editable="">Spørg hellere en gang for meget end en gang for lidt, hvis du er i tvivl om en behandling eller procedure. Deltag aktivt i træning, og del din viden med resten af holdet.</p>
             <div class="card-attachments"></div>
           </div>
-        <div class="card" data-searchable="">
-        <div class="card-header">
-          <h3 class="card-title" data-editable="">5. Radiokommunikation</h3>
+          <div class="card" data-searchable="">
+            <div class="card-header">
+              <h3 class="card-title" data-editable="">5. Skarp og disciplineret radiokommunikation</h3>
+            </div>
+            <p data-editable="">Nævn altid eget callsign og modtager, hold meldingerne korte og præcise, og hold hovedkanalen fri for unødig snak – særligt under udrykning og større hændelser.</p>
+            <div class="card-attachments"></div>
+          </div>
+          <div class="card" data-searchable="">
+            <div class="card-header">
+              <h3 class="card-title" data-editable="">6. Grundig journalføring &amp; overlevering</h3>
+            </div>
+            <p data-editable="">Skriv altid en retvisende og letlæselig journal på behandlede patienter, og giv en klar mundtlig overlevering ved vagtskifte eller overdragelse mellem EMS og skadestuen.</p>
+            <div class="card-attachments"></div>
+          </div>
+          <div class="card" data-searchable="">
+            <div class="card-header">
+              <h3 class="card-title" data-editable="">7. Bidrag til et godt arbejdsmiljø</h3>
+            </div>
+            <p data-editable="">Vi skal have det rart og trygt sammen på vagt. Tag godt imod alle, skab gode oplevelser for både borgere og kolleger, og gå forrest med god energi.</p>
+            <div class="card-attachments"></div>
+          </div>
         </div>
-        <p data-editable="">Kommuniker klart, tydeligt og professionelt over radioen.</p>
-        <div class="card-attachments"></div>
-      </div><div class="card" data-searchable="">
-        <div class="card-header">
-          <h3 class="card-title" data-editable="">6. Husk hyggen</h3>
-        </div>
-        <p data-editable="">Vi skal have det sjovt sammen og skabe gode oplevelser. Det skal være hyggeligt for alle.</p>
-        <div class="card-attachments"></div>
-      </div></div>
       </section>
 
       <section class="handbook-section" id="oversigt" data-section="" data-section-name="Organisationsdiagram">
@@ -1287,7 +1315,7 @@
         </div>
         <div class="cards-grid single">
           <div class="card" data-searchable="">
-            <p data-editable="">Hospitalet har to uddannelsesveje under én direktør: <strong>Medical</strong> med 7 trin og <strong>EMS</strong> med 6 trin. Højeste rang står øverst, startniveauet nederst.</p>
+            <p data-editable="">Hospitalet har to uddannelsesveje under én direktør: <strong>Medical</strong> med <span data-rank-last="medical">7</span> trin og <strong>EMS</strong> med <span data-rank-last="ems">6</span> trin. Højeste rang står øverst, startniveauet nederst.</p>
             <div class="org-chart">
               <div class="org-top">
                 <div class="org-node-top"><strong data-editable="">Hospital Director</strong><span data-editable="">Hospitalsdirektør · øverste leder</span></div>
@@ -1296,15 +1324,13 @@
               <div class="org-fork"></div>
               <div class="org-cols">
           <div class="org-col">
-            <div class="org-dept med"><strong data-editable="">Medical Department</strong><span data-editable="">Læger · 7 trin</span></div>
+            <div class="org-dept med"><strong data-editable="">Medical Department</strong><span data-editable="">Læger · <span data-rank-last="medical">7</span> trin</span></div>
             <div class="org-link"></div>
             <div class="org-rank top"><b data-editable="">Chief Medical Officer</b> <small data-editable="">· Medicinsk chef</small></div>
             <div class="org-link"></div>
             <div class="org-rank"><b data-editable="">Senior Doctor</b> <small data-editable="">· Speciallæge</small></div>
             <div class="org-link"></div>
             <div class="org-rank"><b data-editable="">Emergency Doctor</b> <small data-editable="">· Akutlæge</small></div>
-            <div class="org-link"></div>
-            <div class="org-rank"><b data-editable="">Psychiatrist</b> <small data-editable="">· Psykiater</small></div>
             <div class="org-link"></div>
             <div class="org-rank"><b data-editable="">Doctor</b> <small data-editable="">· Læge</small></div>
             <div class="org-link"></div>
@@ -1313,7 +1339,7 @@
             <div class="org-rank"><b data-editable="">Medical Student</b> <small data-editable="">· Lægestuderende</small></div>
           </div>
           <div class="org-col">
-            <div class="org-dept ems"><strong data-editable="">EMS Department</strong><span data-editable="">Ambulance · 6 trin</span></div>
+            <div class="org-dept ems"><strong data-editable="">EMS Department</strong><span data-editable="">Ambulance · <span data-rank-last="ems">6</span> trin</span></div>
             <div class="org-link"></div>
             <div class="org-rank top"><b data-editable="">Chief of EMS</b> <small data-editable="">· Ambulancechef</small></div>
             <div class="org-link"></div>
@@ -1328,7 +1354,7 @@
             <div class="org-rank"><b data-editable="">EMT Trainee</b> <small data-editable="">· Ambulanceelev</small></div>
           </div>
               </div>
-              <div class="org-note" data-editable="">Man starter nederst i sin afdeling og rykker op ét trin ad gangen.</div>
+              <div class="org-note" data-editable="">Man starter nederst i sin afdeling og rykker op ét trin ad gangen. Hospital Director udnævnes særskilt fra toppen af Medical eller EMS.</div>
             </div>
             <div class="card-attachments"></div>
           </div>
@@ -1357,11 +1383,9 @@
               </div>
               <span class="role-pill pill-ledelse">Ledelsen</span>
             </div>
-            <p data-editable="">Hospitalsdirektøren er øverste leder og står over begge afdelinger. Rollen er ikke en del af nogen af de to uddannelser, men en lederstilling man når fra toppen af enten Medical eller EMS.</p>
+            <p data-editable="">Hospital Director er hospitalets øverste leder og har det overordnede ansvar for hospitalets drift og afdelinger. Rollen er ikke en del af nogen af de to uddannelser, men en særskilt lederstilling man udnævnes til fra toppen af enten Medical eller EMS.</p>
             <ul>
-              <li data-editable=""><strong>Ansvar:</strong> Hospitalets samlede drift, økonomi og strategi. Direktøren sætter rammerne, og Chief Medical Officer og Chief of EMS leder hver deres afdeling inden for dem.</li>
-              
-              
+              <li data-editable=""><strong>Ansvar:</strong> Hospitalets samlede drift, økonomi, rekruttering og strategi. Direktøren sætter rammerne, mens Chief Medical Officer og Chief of EMS leder hver deres afdeling inden for dem.</li>
             </ul>
             <div class="card-attachments"></div>
           </div>
@@ -1381,7 +1405,7 @@
             </div>
           </div>
         </div>
-        <div class="callout" data-searchable=""><p data-editable="">Rang 1 er den højeste, og den laveste rang er startniveauet. Du skal kunne alt på listen og bestå prøven, før du rykker op. Man kan altid det, man kunne på rangene under.</p></div>
+        <div class="callout" data-searchable=""><p data-editable="">Rang 1 er den højeste, og Rang <span data-rank-last="medical">7</span> er startniveauet. Du skal mestre alle punkter på dit nuværende trin og bestå prøven, før du rykker op. Du bevarer altid alle kompetencer fra trinene under dit eget. <em>Videregående uddannelser, fx Psychiatrist, tages oven på dit trin og står i sektionen Videregående uddannelser.</em></p></div>
         <div class="cards-grid">
           <div class="card rank-collapsible details-collapsed" id="med-1" data-searchable="">
             <div class="card-header">
@@ -1437,33 +1461,12 @@
             <ul>
               <li data-editable="">Modtage kritisk syge og tilskadekomne patienter.</li>
               <li data-editable="">Behandle skudsår, stikskader og alvorlige traumer.</li>
-              <li data-editable="">Udføre genoplivning (CPR).</li>
+              <li data-editable="">Udføre avanceret genoplivning (HLR) og lede teamet ved hjertestop.</li>
               <li data-editable="">Håndtere hjertestop og vejrtrækningsproblemer.</li>
               <li data-editable="">Foretage akut stabilisering.</li>
               <li data-editable="">Samarbejde med EMS ved større ulykker.</li>
             </ul>
             <div class="prove-line" data-editable=""><strong>Prøve:</strong> Akut traumemodtagelse under tidspres, stabilisering af kritisk tilskadekommen (skudsår/stikskader), genoplivning (HLR) og ledelse af traumeteamet ved overlevering fra EMS.</div>
-            <div class="card-attachments"></div>
-          </div>
-          <div class="card rank-collapsible details-collapsed" id="med-4" data-searchable="">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title" data-editable="">4. Psychiatrist</h3>
-                <div class="card-sub" data-editable="">Psykiater · Psychiatry</div>
-              </div>
-              <span class="role-pill pill-med">Rang 4</span>
-            </div>
-            <p data-editable="">Læge i Psychiatry. Vurderer og behandler patienter med psykiske lidelser og akutte kriser og samarbejder tæt med akutlæger og EMS.</p>
-            <div class="skills-label">Skal kunne særligt</div>
-            <ul>
-              <li data-editable="">Foretage psykiatriske vurderinger og samtaler.</li>
-              <li data-editable="">Håndtere akutte psykiske kriser og selvmordsrisiko.</li>
-              <li data-editable="">Vurdere behov for indlæggelse og observation.</li>
-              <li data-editable="">Behandle og følge op på patienter med psykofarmaka inden for hospitalets regler.</li>
-              <li data-editable="">Udarbejde psykiatriske journaler og udtalelser.</li>
-              <li data-editable="">Samarbejde med Emergency Doctor og EMS ved psykiatriske udkald.</li>
-            </ul>
-            <div class="prove-line" data-editable=""><strong>Prøve:</strong> Gennemførelse af en fuld psykiatrisk samtale og risikovurdering (selvmordsrisiko/akut psykose), vurdering af indlæggelsesbehov samt udfærdigelse af psykiatrisk erklæring.</div>
             <div class="card-attachments"></div>
           </div>
           <div class="card rank-collapsible details-collapsed" id="med-5" data-searchable="">
@@ -1545,7 +1548,7 @@
             </div>
           </div>
         </div>
-        <div class="callout" data-searchable=""><p data-editable="">Rang 1 er den højeste, og den laveste rang er startniveauet. Du skal kunne alt på listen og bestå prøven, før du rykker op. Man kan altid det, man kunne på rangene under.</p></div>
+        <div class="callout" data-searchable=""><p data-editable="">Rang 1 er den højeste, og Rang <span data-rank-last="ems">6</span> er startniveauet. Du skal mestre alle punkter på dit nuværende trin og bestå prøven, før du rykker op. Du bevarer altid alle kompetencer fra trinene under dit eget.</p></div>
         <div class="cards-grid">
           <div class="card rank-collapsible details-collapsed" id="ems-1" data-searchable="">
             <div class="card-header">
@@ -1576,7 +1579,7 @@
               </div>
               <span class="role-pill pill-spec">Rang 2</span>
             </div>
-            <p data-editable="">Første ledelsestrin. Leder en vagt og en station, fordeler opgaver og godkender oprykninger op til og med Senior Paramedic.</p>
+            <p data-editable="">Første ledelsestrin. Leder en vagt og en station, fordeler opgaver og kan indstille samt godkende oprykninger op til og med Senior Paramedic efter aftale med Chief of EMS.</p>
             <div class="skills-label">Skal kunne særligt</div>
             <ul>
               <li data-editable="">Lede ambulancepersonalet på vagten.</li>
@@ -1676,6 +1679,112 @@
         </div>
       </section>
 
+      <section class="handbook-section" id="videregaaende" data-section="" data-section-name="Videregående uddannelser">
+        <div class="section-header">
+          <h2 class="section-title"><span>🎓</span> <span data-editable="">Videregående uddannelser</span></h2>
+          <div class="section-header-right">
+            <span class="section-badge" data-editable="">4 uddannelser</span>
+            <div class="admin-section-controls">
+              <button type="button" class="btn btn-sm btn-ghost" data-move-sec="up" title="Flyt sektion op" onclick="moveSection(this, -1)">⬆️ Op</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-move-sec="down" title="Flyt sektion ned" onclick="moveSection(this, 1)">⬇️ Ned</button>
+              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('videregaaende')">+ Kort</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
+            </div>
+          </div>
+        </div>
+        <div class="callout" data-searchable=""><p data-editable="">Videregående uddannelser tages oven på dit trin og erstatter det ikke. Du beholder din rang. Du skal opfylde adgangskravet, bestå uddannelsens prøve og have godkendelse fra din afdelingsledelse.</p></div>
+        <div class="cards-grid">
+          <div class="card rank-collapsible details-collapsed" id="vu-psykiater" data-searchable="">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" data-editable="">Psychiatrist</h3>
+                <div class="card-sub" data-editable="">Psykiater · Psykiatri</div>
+              </div>
+              <span class="role-pill pill-hr">Specialisering</span>
+            </div>
+            <p data-editable="">Læge i psykiatri. Vurderer og behandler patienter med psykiske lidelser og akutte kriser og samarbejder tæt med akutlæger og EMS.</p>
+            <p data-editable=""><strong>Adgang:</strong> Doctor eller højere i Medical.</p>
+            <div class="skills-label">Skal kunne særligt</div>
+            <ul>
+              <li data-editable="">Foretage psykiatriske vurderinger og samtaler.</li>
+              <li data-editable="">Håndtere akutte psykiske kriser og selvmordsrisiko.</li>
+              <li data-editable="">Vurdere behov for indlæggelse og observation.</li>
+              <li data-editable="">Behandle og følge op på patienter med psykofarmaka inden for hospitalets regler.</li>
+              <li data-editable="">Udarbejde psykiatriske journaler og udtalelser.</li>
+              <li data-editable="">Samarbejde med Emergency Doctor og EMS ved psykiatriske udkald.</li>
+            </ul>
+            <div class="prove-line" data-editable=""><strong>Prøve:</strong> Gennemførelse af en fuld psykiatrisk samtale og risikovurdering (selvmordsrisiko/akut psykose), vurdering af indlæggelsesbehov samt udfærdigelse af psykiatrisk erklæring.</div>
+            <div class="card-attachments"></div>
+          </div>
+          <div class="card rank-collapsible details-collapsed" id="vu-diver" data-searchable="">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" data-editable="">Diver</h3>
+                <div class="card-sub" data-editable="">Dykker · Redningsdykker</div>
+              </div>
+              <span class="role-pill pill-spec">Specialisering</span>
+            </div>
+            <p data-editable="">Redningsdykker. Udfører søgning og redning i vand og yder førstehjælp til druknede og forulykkede ved og under vandoverfladen.</p>
+            <p data-editable=""><strong>Adgang:</strong> EMT eller højere i EMS.</p>
+            <div class="skills-label">Skal kunne særligt</div>
+            <ul>
+              <li data-editable="">Bruge dykkerudstyr sikkert og kende grænserne for dyb og tid.</li>
+              <li data-editable="">Dykke altid i par og holde kontakt med overfladen over radio.</li>
+              <li data-editable="">Gennemføre søgning efter personer og genstande i vand.</li>
+              <li data-editable="">Bringe en bevidstløs person sikkert til land.</li>
+              <li data-editable="">Give førstehjælp og genoplivning (HLR) efter drukneulykker.</li>
+              <li data-editable="">Samarbejde med politi og ambulance på skadestedet.</li>
+            </ul>
+            <div class="prove-line" data-editable=""><strong>Prøve:</strong> Praktisk dykkerprøve med sikker brug af udstyr, søgning i vand, redning af en &quot;druknet&quot; person til land og påbegyndt genoplivning (HLR).</div>
+            <div class="card-attachments"></div>
+          </div>
+          <div class="card rank-collapsible details-collapsed" id="vu-hems" data-searchable="">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" data-editable="">Air-HEMS</h3>
+                <div class="card-sub" data-editable="">Luftambulance · Helicopter Emergency Medical Service</div>
+              </div>
+              <span class="role-pill pill-spec">Specialisering</span>
+            </div>
+            <p data-editable="">Besætning på lægehelikopteren Air-1. Rykker ud til alvorlige ulykker og flyver kritiske patienter hurtigt til Pillbox ER.</p>
+            <p data-editable=""><strong>Adgang:</strong> Paramedic eller højere i EMS, eller Doctor eller højere i Medical.</p>
+            <div class="skills-label">Skal kunne særligt</div>
+            <ul>
+              <li data-editable="">Kende sikkerhedsreglerne omkring helikopter, rotor og landing.</li>
+              <li data-editable="">Vurdere og sikre en landingsplads sammen med politi og ambulance.</li>
+              <li data-editable="">Behandle og overvåge kritiske patienter under flyvning.</li>
+              <li data-editable="">Samarbejde tæt med piloten og resten af besætningen.</li>
+              <li data-editable="">Kommunikere klart over radio som Air-1.</li>
+              <li data-editable="">Triagere og prioritere ved større hændelser.</li>
+            </ul>
+            <div class="prove-line" data-editable=""><strong>Prøve:</strong> Praktisk øvelse med sikker ind- og udstigning, sikring af landingsplads, behandling og overvågning af en kritisk patient under transport samt klar indmelding til Pillbox ER.</div>
+            <div class="card-attachments"></div>
+          </div>
+          <div class="card rank-collapsible details-collapsed" id="vu-tems" data-searchable="">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" data-editable="">TEMS</h3>
+                <div class="card-sub" data-editable="">Taktisk EMS · Tactical Emergency Medical Support</div>
+              </div>
+              <span class="role-pill pill-spec">Specialisering</span>
+            </div>
+            <p data-editable="">Taktisk medicinsk støtte. Arbejder tæt sammen med politiet ved farlige hændelser og behandler sårede, når politiet har meldt området sikkert.</p>
+            <p data-editable=""><strong>Adgang:</strong> Paramedic eller højere i EMS, eller Doctor eller højere i Medical.</p>
+            <div class="skills-label">Skal kunne særligt</div>
+            <ul>
+              <li data-editable="">Arbejde under politiets ledelse og vente på et sikkert afstandspunkt (staging).</li>
+              <li data-editable="">Gå først ind, når politiet har meldt området sikkert (Code 4).</li>
+              <li data-editable="">Stoppe livstruende blødninger hurtigt og triagere flere sårede.</li>
+              <li data-editable="">Evakuere sårede til et sikkert sted og overdrage dem til ambulancen.</li>
+              <li data-editable="">Kommunikere kort og præcist med politiets indsatsleder.</li>
+              <li data-editable="">Overholde våbenforbuddet – TEMS bærer aldrig våben.</li>
+            </ul>
+            <div class="prove-line" data-editable=""><strong>Prøve:</strong> Praktisk øvelse med koordinering med politiet fra et staging-punkt, triage af flere sårede, blødningsstop og evakuering til sikkert punkt samt klar rapportering.</div>
+            <div class="card-attachments"></div>
+          </div>
+        </div>
+      </section>
+
       <section class="handbook-section" id="regler" data-section="" data-section-name="Regelsæt">
         <div class="section-header">
           <h2 class="section-title"><span>⚖️</span> <span data-editable="">Regelsæt</span></h2>
@@ -1699,19 +1808,18 @@
               </div>
               <span class="role-pill pill-ledelse">Gælder alle</span>
             </div>
-            <p class="card-intro" data-editable="">Disse 11 kerneprincipper danner fundamentet for hverdagen i både Medical og EMS.</p>
+            <p class="card-intro" data-editable="">Disse 10 kerneprincipper danner fundamentet for hverdagen i både Medical og EMS.</p>
             <ol>
               <li data-rule-num="§ 1.1"><span class="rule-text" data-editable=""><strong>Respekt &amp; Professionel Tone</strong>Optræd altid høfligt, roligt og respektfuldt over for både patienter, samarbejdspartnere og kolleger – også i pressede eller ophedede situationer.</span></li>
               <li data-rule-num="§ 1.2"><span class="rule-text" data-editable=""><strong>Radiodisciplin</strong>Hold radioen kort, præcis og professionel. Brug udelukkende tjenesteradioen til opkald, statusmeldinger og koordinering – undgå unødig snak på hovedkanalen.</span></li>
               <li data-rule-num="§ 1.3"><span class="rule-text" data-editable=""><strong>Neutralitet &amp; Ligebehandling</strong>Sundhedsvæsenet er 100 % neutralt. Vi behandler alle borgere lige og med samme omhu, uanset baggrund, tilhørsforhold eller konflikt i byen.</span></li>
-              <li data-rule-num="§ 1.4"><span class="rule-text" data-editable=""><strong>Tavshedspligt</strong>Alle oplysninger om patienter, skader og behandlinger er strengt fortrolige. Videregiv aldrig oplysninger til udenforstående eller politiet, medmindre der foreligger en gyldig dommerkendelse eller akut fare for liv.</span></li>
+              <li data-rule-num="§ 1.4"><span class="rule-text" data-editable=""><strong>Tavshedspligt &amp; Samarbejde med Politi</strong>Alle oplysninger om patienter, skader og journaler er strengt fortrolige og må aldrig videregives uden en gyldig dommerkendelse eller akut fare for liv. På et skadested må du dog altid koordinere sikkerhed, adgangsforhold og antal sårede med politiet.</span></li>
               <li data-rule-num="§ 1.5"><span class="rule-text" data-editable=""><strong>Beføjelser, Uniform &amp; Udstyr</strong>Bær altid korrekt reglementeret uniform i tjenesten. Udfør kun behandlinger og udlever kun medicin eller udstyr, som din nuværende rang og uddannelse giver tilladelse til.</span></li>
-              <li data-rule-num="§ 1.6"><span class="rule-text" data-editable=""><strong>Aktivitetskrav &amp; Radiopligt</strong>Der gælder et fast minimumskrav til ugentlig tjenestetid, og ved fravær skal der gives besked i god tid. Når du er på vagt, skal du altid være koblet på tjenesteradioen.</span></li>
+              <li data-rule-num="§ 1.6"><span class="rule-text" data-editable=""><strong>Aktivitetskrav, Fravær &amp; Radiopligt</strong>Alle ansatte skal være aktive mindst 6 timer om ugen. Ved fravær i mere end 4 sammenhængende dage skal du give besked til din nærmeste leder, og fravær på ubestemt tid er ikke tilladt. Manglende overholdelse kan medføre afskedigelse. Når du er på vagt, skal du altid være koblet på tjenesteradioen.</span></li>
               <li data-rule-num="§ 1.7"><span class="rule-text" data-editable=""><strong>Tjenestekøretøjer &amp; Ejendom</strong>Brug aldrig hospitalets køretøjer, udstyr eller medicin til private ærinder. Efterlad altid ambulancer og akutbiler tankede, klargjorte og aflåste på hospitalet.</span></li>
               <li data-rule-num="§ 1.8"><span class="rule-text" data-editable=""><strong>Egen Sikkerhed &amp; Kommandovej</strong>Følg altid anvisninger fra dine overordnede. Din egen sikkerhed kommer dog altid først – træk dig øjeblikkeligt tilbage og tilkald politiet ved trusler, vold eller aktive skyderier.</span></li>
               <li data-rule-num="§ 1.9"><span class="rule-text" data-editable=""><strong>Strengt Våbenforbud</strong>Det er strengt forbudt at bære skydevåben, knive, slagvåben eller strømpistoler i tjenesten – herunder også personlige våben under uniformen.</span></li>
-              <li data-rule-num="§ 1.10"><span class="rule-text" data-editable=""><strong>Betaling &amp; Hospitalets Økonomi</strong>Husk altid at opkræve betaling for behandling og udleveret medicin. Indtægterne går direkte til hospitalets budget og personalets lønninger – er kassen tom, udbetales der ingen løn.</span></li>
-              <li data-rule-num="§ 1.11"><span class="rule-text" data-editable=""><strong>Afvisning af behandling (RMA)</strong>Ved mindre skader, hvor borgeren er ved fuld bevidsthed, skal der tilbydes behandling på stedet mod underskrift på en RMA-erklæring, så borgeren ikke tvinges ind på hospitalet.</span></li>
+              <li data-rule-num="§ 1.10"><span class="rule-text" data-editable=""><strong>Betaling &amp; Hospitalets Økonomi</strong>Tjek altid patientens sundhedsforsikring og opkræv betaling for behandling og udleveret medicin. Livreddende førstehjælp gives altid først; nægter en borger efterfølgende at betale, dokumenteres det i journalen, og politiet kan tilkaldes. Politiet får kun oplyst, at betalingen er nægtet – aldrig medicinske oplysninger (jf. tavshedspligten). Indtægterne går direkte til hospitalets budget og personalets lønninger.</span></li>
             </ol>
             <div class="card-attachments"></div>
           </div>
@@ -1746,12 +1854,12 @@
               <span class="role-pill pill-spec">EMS</span>
             </div>
             <ol>
-              <li data-rule-num="§ 4.1"><span class="rule-text" data-editable=""><strong>Sikkerhed først.</strong> Kør altid forsvarligt, selv under udrykning (Code 3). Hold tilbage ved rødt lys og uoverskuelige kryds.</span></li>
-              <li data-rule-num="§ 4.2"><span class="rule-text" data-editable=""><strong>Aktive skudzoner.</strong> Du må aldrig køre ind i et aktivt skyderi eller en bandekrig. Vent på et sikkert afstandspunkt (staging), indtil politiet melder området sikkert (Code 4).</span></li>
               <li data-rule-num="§ 4.3"><span class="rule-text" data-editable=""><strong>Code 1</strong> – Almindelig kørsel (overhold alle færdselsregler).</span></li>
               <li data-rule-num="§ 4.4"><span class="rule-text" data-editable=""><strong>Code 2</strong> – Hurtig respons uden sirene (kun blink ved behov i kryds).</span></li>
               <li data-rule-num="§ 4.5"><span class="rule-text" data-editable=""><strong>Code 3</strong> – Udrykning med både blink og sirene.</span></li>
               <li data-rule-num="§ 4.6"><span class="rule-text" data-editable=""><strong>Code 4</strong> – Situationen er under kontrol / ingen yderligere assistance nødvendig.</span></li>
+              <li data-rule-num="§ 4.1"><span class="rule-text" data-editable=""><strong>Sikkerhed først.</strong> Kør altid forsvarligt, selv under udrykning (Code 3). Hold tilbage ved rødt lys og uoverskuelige kryds.</span></li>
+              <li data-rule-num="§ 4.2"><span class="rule-text" data-editable=""><strong>Aktive skudzoner.</strong> Du må aldrig køre ind i et aktivt skyderi eller en bandekrig. Vent på et sikkert afstandspunkt (staging), indtil politiet melder området sikkert (Code 4).</span></li>
             </ol>
             <div class="card-attachments"></div>
           </div>
@@ -1761,10 +1869,11 @@
               <span class="role-pill pill-hr">Karriere</span>
             </div>
             <ol>
-              <li data-rule-num="§ 5.1"><span class="rule-text" data-editable="">Man rykker ét trin ad gangen.</span></li>
-              <li data-rule-num="§ 5.2"><span class="rule-text" data-editable="">Du skal have bestået træningen og prøven for trinnet.</span></li>
-              <li data-rule-num="§ 5.3"><span class="rule-text" data-editable="">En overordnet skal godkende oprykningen.</span></li>
-              <li data-rule-num="§ 5.4"><span class="rule-text" data-editable="">Du skal have været aktiv i en periode, ledelsen bestemmer.</span></li>
+              <li data-rule-num="§ 5.1"><span class="rule-text" data-editable=""><strong>Ét trin ad gangen:</strong> Man rykker altid ét rangtrin op ad gangen inden for sin afdeling.</span></li>
+              <li data-rule-num="§ 5.2"><span class="rule-text" data-editable=""><strong>Træning &amp; prøve:</strong> Du skal have gennemført træningen og bestået den praktiske/teoretiske prøve for det næste trin.</span></li>
+              <li data-rule-num="§ 5.3"><span class="rule-text" data-editable=""><strong>Anmodning &amp; indstilling:</strong> Når du opfylder kravene, kontakter du din afdelingsledelse eller vagtleder for at booke din oprykningsprøve.</span></li>
+              <li data-rule-num="§ 5.4"><span class="rule-text" data-editable=""><strong>Aktivitet &amp; anciennitet:</strong> Du skal have vist stabil aktivitet, god journalføring og modenhed i mindst 14 dage, før du kommer i betragtning til oprykning. Så bygger oprykning på stabil indsats og ikke kun enkelte gode dage.</span></li>
+              <li data-rule-num="§ 5.5"><span class="rule-text" data-editable=""><strong>Ledelsesgodkendelse:</strong> Oprykningen er først gyldig, når den er godkendt og registreret. I Medical godkender CMO. I EMS er Lieutenant / Captain bemyndiget til at godkende oprykninger op til og med Senior Paramedic efter aftale med Chief of EMS, og oprykning til Lieutenant / Captain godkendes af Chief of EMS. CMO og Chief of EMS udnævnes af Hospital Director.</span></li>
             </ol>
             <div class="card-attachments"></div>
           </div>
@@ -1773,13 +1882,16 @@
               <h3 class="card-title" data-editable="">Konsekvenser</h3>
               <span class="role-pill pill-alert">Sanktioner</span>
             </div>
-            <p data-editable="">Grove brud giver afskedigelse med det samme. Det gælder for eksempel misbrug af medicin, at svigte en patient med vilje eller at true andre.</p>
+            <p data-editable="">Sanktioner afhænger af sagens alvor og eventuelle tidligere advarsler. Grove brud medfører øjeblikkelig afskedigelse.</p>
             <ol>
-              <li data-rule-num="§ 6.1"><span class="rule-text" data-editable="">Mundtlig advarsel</span></li>
-              <li data-rule-num="§ 6.2"><span class="rule-text" data-editable="">Skriftlig advarsel</span></li>
-              <li data-rule-num="§ 6.3"><span class="rule-text" data-editable="">Nedrykning</span></li>
-              <li data-rule-num="§ 6.4"><span class="rule-text" data-editable="">Afskedigelse</span></li>
-            <li data-rule-num="§ 6.5"><span class="rule-text" data-editable="">Suspendering vurderes sag for sag</span></li></ol><div class="card-attachments"></div>
+              <li data-rule-num="§ 6.1"><span class="rule-text" data-editable=""><strong>Mundtlig advarsel:</strong> Ved mindre førstegangsfejl (f.eks. mangelfuld radiodisciplin, glemt journal eller mindre uniformsfejl).</span></li>
+              <li data-rule-num="§ 6.2"><span class="rule-text" data-editable=""><strong>Skriftlig advarsel:</strong> Ved gentagne mindre brud eller alvorligere fejl (f.eks. manglende betaling/forsikringstjek eller uanmeldt fravær).</span></li>
+              <li data-rule-num="§ 6.3"><span class="rule-text" data-editable=""><strong>Nedrykning:</strong> Ved manglende efterlevelse af kravene til dit nuværende rangtrin eller gentagne skriftlige advarsler.</span></li>
+              <li data-rule-num="§ 6.4"><span class="rule-text" data-editable=""><strong>Afskedigelse:</strong> Øjeblikkeligt ved grove brud (f.eks. våben i tjenesten, brud på tavshedspligt, tyveri/misbrug af medicin, korruption eller bevidst svigt af patient).</span></li>
+              <li data-rule-num="§ 6.5"><span class="rule-text" data-editable=""><strong>Suspendering:</strong> Kan anvendes midlertidigt under undersøgelse af alvorlige klager eller hændelser og vurderes sag for sag.</span></li>
+            </ol>
+            <p data-editable=""><strong>Medical Student og EMT Trainee:</strong> De står allerede på nederste trin og kan derfor ikke rykkes ned. I stedet kan de få en mundtlig påtale eller en skriftlig advarsel, og ved gentagne problemer afsluttes uddannelsesforløbet, eller de afskediges.</p>
+            <div class="card-attachments"></div>
           </div>
         </div>
       </section>
@@ -1808,7 +1920,7 @@
             </div>
             <ul>
               <li data-editable=""><strong>100-serien (Ledelse):</strong> 100 Hospital Director · 101 Chief Medical Officer · 102 Chief of EMS</li>
-              <li data-editable=""><strong>200-serien (Speciallæger &amp; Vagtledere):</strong> Senior Doctor · Lieutenant / Captain</li>
+              <li data-editable=""><strong>200-serien (Speciallæger, vagtledere &amp; erfarne paramedicinere):</strong> Senior Doctor · Lieutenant / Captain · Senior Paramedic</li>
               <li data-editable=""><strong>300-serien (Læger &amp; Paramedicinere):</strong> Emergency Doctor · Doctor · Paramedic</li>
               <li data-editable=""><strong>400-serien (Yngre læger &amp; Behandlere):</strong> Resident Doctor · EMT</li>
               <li data-editable=""><strong>500-serien (Elever &amp; Studerende):</strong> Medical Student · EMT Trainee</li>
@@ -1824,13 +1936,13 @@
             <ul>
               <li data-editable=""><strong>Udrykning:</strong> "Rescue 1 til Central, vi rykker ud Code 3 til [lokation]."</li>
               <li data-editable=""><strong>Ankomst:</strong> "Rescue 1 er på stedet ved [lokation], påbegynder behandling."</li>
-              <li data-editable=""><strong>Indmelding til hospitalet:</strong> "Rescue 1 til Pillbox ER, vi er på vej ind Code 2 med en kritisk patient – [skade], stabiliseret. ETA 2 minutter."</li>
+              <li data-editable=""><strong>Indmelding til hospitalet:</strong> "Rescue 1 til Pillbox ER, vi er på vej ind Code 3 med en kritisk patient – [skade], stabiliseret. ETA 2 minutter."</li>
               <li data-editable=""><strong>Ledig igen:</strong> "Rescue 1 er klar på hospitalet og tilgængelig for nye opkald."</li>
             </ul>
             <div class="card-attachments"></div>
           </div>
         </div>
-      </section><section class="handbook-section" id="link-folf" data-section="" data-section-name="Link">
+      </section><section class="handbook-section" id="dokumenter" data-section="" data-section-name="Link">
         <div class="section-header">
           <h2 class="section-title"><span>📄</span> <span data-editable="">Link til dokumenter</span></h2>
           <div class="section-header-right">
@@ -1838,7 +1950,7 @@
             <div class="admin-section-controls">
               <button type="button" class="btn btn-sm btn-ghost" data-move-sec="up" title="Flyt sektion op" onclick="moveSection(this, -1)">⬆️ Op</button>
               <button type="button" class="btn btn-sm btn-ghost" data-move-sec="down" title="Flyt sektion ned" onclick="moveSection(this, 1)">⬇️ Ned</button>
-              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('link-folf')">+ Kort</button>
+              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('dokumenter')">+ Kort</button>
               <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
             </div>
           </div>
@@ -1846,7 +1958,7 @@
         <div class="cards-grid">
           <div class="card" data-searchable="">
             <div class="card-header">
-              <h3 class="card-title" data-editable="">Medicin Listen</h3>
+              <h3 class="card-title" data-editable="">Medicinlisten</h3>
             </div>
             <p data-editable="">Indhold tilføjes snart.</p>
             <div class="card-attachments"></div>
@@ -1864,7 +1976,7 @@
           <p data-editable="">Indhold tilføjes snart.</p>
           <div class="card-attachments"></div>
         </div></div>
-      </section><section class="handbook-section" id="medarbejder-jdvl" data-section="" data-section-name="Medarbejder">
+      </section><section class="handbook-section" id="medarbejdere" data-section="" data-section-name="Medarbejder">
         <div class="section-header">
           <h2 class="section-title"><span>👥</span> <span data-editable="">Medarbejder</span></h2>
           <div class="section-header-right">
@@ -1872,7 +1984,7 @@
             <div class="admin-section-controls">
               <button type="button" class="btn btn-sm btn-ghost" data-move-sec="up" title="Flyt sektion op" onclick="moveSection(this, -1)">⬆️ Op</button>
               <button type="button" class="btn btn-sm btn-ghost" data-move-sec="down" title="Flyt sektion ned" onclick="moveSection(this, 1)" disabled="">⬇️ Ned</button>
-              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('medarbejder-jdvl')">+ Kort</button>
+              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('medarbejdere')">+ Kort</button>
               <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
             </div>
           </div>
@@ -1948,7 +2060,7 @@
       <h3>➕ Tilføj nyt kort / regel til håndbogen</h3>
       <div class="form-group">
         <label for="newCardSection">Vælg sektion</label>
-        <select id="newCardSection" class="form-control"><option value="forord">Forord — Velkommen til hospitalet!</option><option value="forventninger">Forventninger til dig som ansat</option><option value="oversigt">Organisationsdiagram</option><option value="direktoer">Hospital Director</option><option value="medical">Medical Department — lægeuddannelsen</option><option value="ems">EMS Department — ambulanceuddannelsen</option><option value="regler">Regelsæt</option><option value="radiokoder">Radiokoder &amp; Callsigns</option><option value="link-folf">Link til dokumenter</option><option value="medarbejder-jdvl">Medarbejder</option></select>
+        <select id="newCardSection" class="form-control"><option value="forord">Forord — Velkommen til hospitalet!</option><option value="forventninger">Forventninger til dig som ansat</option><option value="oversigt">Organisationsdiagram</option><option value="direktoer">Hospital Director</option><option value="medical">Medical Department — lægeuddannelsen</option><option value="ems">EMS Department — ambulanceuddannelsen</option><option value="videregaaende">Videregående uddannelser</option><option value="regler">Regelsæt</option><option value="radiokoder">Radiokoder &amp; Callsigns</option><option value="dokumenter">Link til dokumenter</option><option value="medarbejdere">Medarbejder</option></select>
       </div>
       <div class="form-group">
         <label for="newCardTitle">Overskrift</label>
@@ -2009,6 +2121,8 @@
     <img id="lightboxImg" src="" alt="Forstørret billede">
   </div>
 
+  <button type="button" class="to-top" id="toTop" aria-label="Tilbage til toppen" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
   <div class="toast" id="toast">Admin-tilstand aktiveret!</div>
 
   
@@ -2051,6 +2165,18 @@
       document.querySelectorAll("#mainContent .card > p[data-editable]").forEach(p => {
         p.classList.toggle("placeholder-text", /indhold tilføjes snart/i.test(p.textContent || ""));
       });
+      document.querySelectorAll("#mainContent .cards-grid > .card").forEach(card => {
+        const isPh = !!card.querySelector(":scope > p.placeholder-text") &&
+                     !card.querySelector("li, .attachment-item");
+        card.classList.toggle("is-placeholder-card", isPh);
+      });
+      document.querySelectorAll("#mainContent > [data-section]").forEach(sec => {
+        const cards = Array.from(sec.querySelectorAll(".cards-grid > .card"));
+        const empty = cards.length > 0 && cards.every(c => c.classList.contains("is-placeholder-card"));
+        sec.classList.toggle("is-empty-section", empty);
+        const a = document.querySelector(`#navList a[href="#${sec.id}"]`);
+        if (a && a.parentElement) a.parentElement.classList.toggle("is-empty-nav", empty);
+      });
     }
 
     function updateChangelogVisibility() {
@@ -2077,7 +2203,7 @@
       const cards = Array.from(sec.querySelectorAll(".rank-collapsible"));
       const expand = cards.some(c => c.classList.contains("details-collapsed"));
       cards.forEach(c => setRankExpanded(c, expand));
-      btn.querySelector(".lbl").textContent = expand ? "Fold alle trin ind" : "Fold alle trin ud";
+      btn.querySelector(".lbl").textContent = `Fold alle ${sec.id === "videregaaende" ? "uddannelser" : "trin"} ${expand ? "ind" : "ud"}`;
     }
 
     // ===== Admin-knapper bygges først ved login =====
@@ -2172,7 +2298,8 @@
       const btn = card.querySelector(":scope > .rank-toggle");
       if (btn) {
         btn.setAttribute("aria-expanded", expanded ? "true" : "false");
-        btn.querySelector(".lbl").textContent = expanded ? "Skjul krav til trinnet" : "Se krav til trinnet";
+        const w = card.closest("#videregaaende") ? "uddannelsen" : "trinnet";
+        btn.querySelector(".lbl").textContent = `${expanded ? "Skjul" : "Se"} krav til ${w}`;
       }
     }
 
@@ -2182,7 +2309,7 @@
     }
 
     function setupCollapsibleRanks() {
-      ["medical", "ems"].forEach(secId => {
+      ["medical", "ems", "videregaaende"].forEach(secId => {
         const sec = document.getElementById(secId);
         if (!sec) return;
         sec.querySelectorAll(".cards-grid > .card").forEach(card => {
@@ -2212,7 +2339,7 @@
             all.innerHTML = '<span class="lbl"></span>';
             sec.insertBefore(all, grid);
           }
-          all.querySelector(".lbl").textContent = "Fold alle trin ud";
+          all.querySelector(".lbl").textContent = secId === "videregaaende" ? "Fold alle uddannelser ud" : "Fold alle trin ud";
         }
       });
     }
@@ -2344,7 +2471,65 @@
     }
 
     // Auto-number rules in #regler (§ 1.1, § 1.2 ... per rule card)
+    // Tæller trin/punkter/afsnit automatisk, så overskrifter og mærkater aldrig kommer ud af trit
+    function updateCounts() {
+      const cardsOf = id => Array.from(document.querySelectorAll(`#${id} .cards-grid > .card`));
+      const setBadge = (id, txt) => {
+        const b = document.querySelector(`#${id} .section-badge[data-editable]`);
+        if (b && b.textContent !== txt) b.textContent = txt;
+      };
+      const numberTitles = (id, withPill) => {
+        cardsOf(id).forEach((card, i) => {
+          const t = card.querySelector(".card-title");
+          if (t) {
+            const clean = (t.textContent || "").replace(/^\s*\d+\.\s*/, "");
+            const next = `${i + 1}. ${clean}`;
+            if (t.textContent !== next) t.textContent = next;
+          }
+          if (withPill) {
+            const pill = card.querySelector(".role-pill");
+            if (pill) pill.textContent = `Rang ${i + 1}`;
+          }
+        });
+      };
+      if (document.getElementById("medical")) {
+        const m = cardsOf("medical").length, e = cardsOf("ems").length;
+        numberTitles("medical", true);
+        numberTitles("ems", true);
+        setBadge("medical", `${m} trin`);
+        setBadge("ems", `${e} trin`);
+        document.querySelectorAll("[data-rank-last]").forEach(el => {
+          const n = String(cardsOf(el.dataset.rankLast).length);
+          if (el.textContent !== n) el.textContent = n;
+        });
+        document.querySelectorAll("[data-rank-of]").forEach(el => {
+          const c = document.getElementById(el.dataset.rankOf);
+          if (!c) return;
+          const n = String(Array.from(c.parentElement.querySelectorAll(":scope > .card")).indexOf(c) + 1);
+          if (el.textContent !== n) el.textContent = n;
+        });
+        const strip = document.getElementById("stripTrin");
+        if (strip) strip.textContent = `Medical ${m} · EMS ${e}`;
+        setBadge("oversigt", `1 direktør · 2 afdelinger · ${m + e} stillinger`);
+      }
+      if (document.getElementById("videregaaende")) setBadge("videregaaende", `${cardsOf("videregaaende").length} uddannelser`);
+      if (document.getElementById("forventninger")) {
+        numberTitles("forventninger", false);
+        setBadge("forventninger", `${cardsOf("forventninger").length} punkter`);
+      }
+      if (document.getElementById("regler")) {
+        setBadge("regler", `${cardsOf("regler").length} afsnit`);
+        const gen = document.querySelector("#regler .card-generelle");
+        if (gen) {
+          const n = gen.querySelectorAll("ol > li").length;
+          const intro = gen.querySelector(".card-intro");
+          if (intro) intro.textContent = intro.textContent.replace(/Disse \d+ kerneprincipper/, `Disse ${n} kerneprincipper`);
+        }
+      }
+    }
+
     function updateRuleNumbers() {
+      updateCounts();
       const reglerSec = document.getElementById("regler");
       if (!reglerSec) return;
       const cards = Array.from(reglerSec.querySelectorAll(".cards-grid > .card"));
@@ -2515,10 +2700,12 @@
 
     // Sidebar Mobile
     function toggleSidebar() {
-      document.getElementById("sidebar").classList.toggle("open");
+      const open = document.getElementById("sidebar").classList.toggle("open");
+      document.getElementById("sidebarOverlay").classList.toggle("open", open);
     }
     function closeSidebarMobile() {
       document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
     }
 
     // Search & Highlighting
@@ -2617,13 +2804,14 @@
       }
 
       clearBtn.classList.add("visible");
-      const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const regex = new RegExp(escaped, "gi");
+      const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+      const regex = new RegExp(terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "gi");
       let matchCount = 0;
 
       document.querySelectorAll("[data-searchable]").forEach(item => {
         const text = searchableText(item);
-        if (text.toLowerCase().includes(query.toLowerCase())) {
+        const lowerText = text.toLowerCase();
+        if (terms.every(t => lowerText.includes(t))) {
           item.classList.remove("hidden-by-search");
           highlightText(item, regex);
           matchCount++;
@@ -2633,7 +2821,6 @@
       });
 
       document.querySelectorAll("[data-section]").forEach(sec => {
-        if (sec.dataset.hrProtected === "true") return;
         const visibleItems = sec.querySelectorAll("[data-searchable]:not(.hidden-by-search)");
         if (visibleItems.length === 0) {
           sec.classList.add("hidden-by-search");
@@ -2654,7 +2841,7 @@
         const sections = document.querySelectorAll(".handbook-section");
         let current = "";
         sections.forEach(sec => {
-          if (!sec.classList.contains("hidden-by-search")) {
+          if (!sec.classList.contains("hidden-by-search") && sec.offsetParent !== null) {
             const top = sec.offsetTop - 130;
             if (window.scrollY >= top) current = sec.id;
           }
@@ -2663,6 +2850,8 @@
           l.classList.toggle("active", l.getAttribute("href") === `#${current}`);
         });
       };
+      const topBtn = document.getElementById("toTop");
+      window.addEventListener("scroll", () => { if (topBtn) topBtn.classList.toggle("show", window.scrollY > 600); }, { passive: true });
       window.addEventListener("scroll", update, { passive: true });
       update();
     }
@@ -2747,7 +2936,7 @@
       const dd = String(d.getDate()).padStart(2, "0");
       const mm = String(d.getMonth() + 1).padStart(2, "0");
       const yyyy = d.getFullYear();
-      return `${dd}/${mm}/${yyyy}`;
+      return `${dd}.${mm}.${yyyy}`;
     }
 
     function applyFormattedDateToAll(formatted) {
@@ -2864,14 +3053,6 @@
         }
       }
 
-      if (afterText && beforeText !== afterText) {
-        const sec = target.closest("[data-section]");
-        const secName = sec
-          ? (sec.dataset.sectionName || sec.querySelector(".section-title span[data-editable]")?.textContent?.trim() || "Portalen")
-          : "Portalen";
-        const shortSnippet = afterText.length > 90 ? afterText.slice(0, 87) + "..." : afterText;
-        recordChangeInLatestUpdate(`Redigeret i ${secName}: "${shortSnippet}"`);
-      }
       target.dataset.preEditText = afterText;
     }
 
@@ -3210,7 +3391,6 @@
       const docClone = document.documentElement.cloneNode(true);
       const bodyClone = docClone.querySelector("body");
       bodyClone.classList.remove("admin-mode");
-      bodyClone.classList.remove("hr-unlocked");
       removeHighlights(docClone);
       docClone.querySelectorAll("[contenteditable]").forEach(el => el.removeAttribute("contenteditable"));
       docClone.querySelectorAll("[data-pre-edit-text]").forEach(el => el.removeAttribute("data-pre-edit-text"));
