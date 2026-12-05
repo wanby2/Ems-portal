@@ -1159,7 +1159,7 @@
           <li><a class="nav-link" href="#videregaaende" onclick="closeSidebarMobile()"><span class="nav-icon">🎓</span> <span>Videregående uddannelser</span></a></li>
           <li><a class="nav-link" href="#regler" onclick="closeSidebarMobile()"><span class="nav-icon">⚖️</span> <span>Regelsæt</span></a></li><li><a class="nav-link" href="#radiokoder" onclick="closeSidebarMobile()"><span class="nav-icon">📻</span> <span>Radiokoder &amp; Callsigns</span></a></li>
           
-        <li class=""><a class="nav-link" href="#dokumenter" onclick="closeSidebarMobile()"><span class="nav-icon">📄</span> <span>Link til dokumenter</span></a></li><li><a class="nav-link" href="#journal-template-w6c6" onclick="closeSidebarMobile()"><span class="nav-icon">📝</span> <span>Journal template</span></a></li></ul>
+        <li class=""><a class="nav-link" href="#dokumenter" onclick="closeSidebarMobile()"><span class="nav-icon">📄</span> <span>Link til dokumenter</span></a></li><li><a class="nav-link" href="#journal-template-w6c6" onclick="closeSidebarMobile()"><span class="nav-icon">📝</span> <span>Journal template</span></a></li><li><a class="nav-link" href="#tjeklister" onclick="closeSidebarMobile()"><span class="nav-icon">✅</span> <span>Tjeklister</span></a></li></ul>
       </div>
 
       <div class="sidebar-footer">
@@ -1233,7 +1233,7 @@
           <span class="latest-update-date">Opdateret: <strong id="dateLatestUpdate" data-editable="">05.12.2026</strong></span>
         </div>
         <p data-editable="" id="nyesteOpdateringText">Her vises de seneste ændringer i håndbogen.</p>
-        <ul class="latest-update-list" id="nyesteOpdateringLog"><li data-editable="" data-date="05.12.2026">Tilføjet nyt kort "Nyt punkt" under Journal template.</li><li data-editable="" data-date="05.12.2026">Oprettet ny sektion: "Journal template".</li><li data-editable="" data-date="05.12.2026">Tilføjet nyt punkt under "📜 Generelle regler".</li><li data-editable="" data-date="05.12.2026">Tilføjet nyt punkt under "Standard Radiomeldinger".</li><li data-editable="" data-date="05.12.2026">Slettet punkt i "📜 Generelle regler": "Ny regelIndhold tilføjes snart.".</li><li data-editable="" data-date="05.12.2026">Tilføjet nyt punkt under "📜 Generelle regler".</li><li data-editable="" data-date="05.12.2026">Slettet sektion: "Medarbejder".</li><li data-editable="" data-date="05.12.2026">Tilføjet nyt kort "Telefon Liste" under Link til dokumenter.</li><li data-editable="" data-date="05.12.2026">Slettet kort: "8. test".</li><li data-editable="" data-date="05.12.2026">Slettet punkt i "📜 Generelle regler": "testNy regelKlik for at redigere regeltekst...".</li></ul>
+        <ul class="latest-update-list" id="nyesteOpdateringLog"><li data-editable="" data-date="05.12.2026">Ny sektion "Tjeklister" med uddannelsestjekliste til Medical og EMT, som kan kopieres.</li><li data-editable="" data-date="05.12.2026">Tilføjet nyt kort "Nyt punkt" under Journal template.</li><li data-editable="" data-date="05.12.2026">Oprettet ny sektion: "Journal template".</li><li data-editable="" data-date="05.12.2026">Tilføjet nyt punkt under "📜 Generelle regler".</li><li data-editable="" data-date="05.12.2026">Tilføjet nyt punkt under "Standard Radiomeldinger".</li><li data-editable="" data-date="05.12.2026">Slettet punkt i "📜 Generelle regler": "Ny regelIndhold tilføjes snart.".</li><li data-editable="" data-date="05.12.2026">Tilføjet nyt punkt under "📜 Generelle regler".</li><li data-editable="" data-date="05.12.2026">Slettet sektion: "Medarbejder".</li><li data-editable="" data-date="05.12.2026">Tilføjet nyt kort "Telefon Liste" under Link til dokumenter.</li><li data-editable="" data-date="05.12.2026">Slettet kort: "8. test".</li><li data-editable="" data-date="05.12.2026">Slettet punkt i "📜 Generelle regler": "testNy regelKlik for at redigere regeltekst...".</li></ul>
       </div>
 
       <section class="handbook-section" id="forord" data-section="" data-section-name="Forord — Velkommen til hospitalet!">
@@ -2014,7 +2014,7 @@
             <span class="section-badge" data-editable="">Ny sektion</span>
             <div class="admin-section-controls">
               <button type="button" class="btn btn-sm btn-ghost" data-move-sec="up" title="Flyt sektion op" onclick="moveSection(this, -1)">⬆️ Op</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-move-sec="down" title="Flyt sektion ned" onclick="moveSection(this, 1)" disabled="">⬇️ Ned</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-move-sec="down" title="Flyt sektion ned" onclick="moveSection(this, 1)">⬇️ Ned</button>
               <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('journal-template-w6c6')">+ Kort</button>
               <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
             </div>
@@ -2066,6 +2066,102 @@
 ✍️ Underskrift
 // EMT (navn + rang):
 // Læge (navn + rang): </pre>
+            <button type="button" class="btn btn-primary btn-sm copy-btn" onclick="copyTemplate(this)">📋 Kopiér skabelon</button>
+            <div class="card-attachments"></div>
+          </div>
+        </div>
+      </section><section class="handbook-section" id="tjeklister" data-section="" data-section-name="Tjeklister">
+        <div class="section-header">
+          <h2 class="section-title"><span>✅</span> <span data-editable="">Tjeklister</span></h2>
+          <div class="section-header-right">
+            <span class="section-badge" data-editable="">Uddannelse</span>
+            <div class="admin-section-controls">
+              <button type="button" class="btn btn-sm btn-ghost" data-move-sec="up" title="Flyt sektion op" onclick="moveSection(this, -1)">⬆️ Op</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-move-sec="down" title="Flyt sektion ned" onclick="moveSection(this, 1)" disabled="">⬇️ Ned</button>
+              <button class="btn btn-sm btn-ghost" onclick="openAddCardModal('tjeklister')">+ Kort</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
+            </div>
+          </div>
+        </div>
+        <div class="cards-grid">
+          <div class="card" data-searchable="">
+            <div class="card-header">
+              <h3 class="card-title" data-editable="">🩺 Medical uddannelsestjekliste</h3>
+              <span class="role-pill pill-med">Skabelon</span>
+            </div>
+            <pre class="template-block" data-editable="">🩺 MEDICAL UDDANNELSESTJEKLISTE
+
+👤 Elev: @Elev
+🎓 Instruktør: @Instruktør
+📅 Dato:
+
+📚 Teori:
+- Anatomi: ☐
+- M-ABCDE: ☐
+- Patientundersøgelse: ☐
+- Traumer: ☐
+- Medicinforståelse: ☐
+- Journalføring: ☐
+
+🏥 Praktik:
+- Patientmodtagelse: ☐
+- Sårbehandling: ☐
+- Knoglebrud: ☐
+- Akutte patienter: ☐
+- Assistere ved operation: ☐
+
+📝 Afslutning:
+- Teoriprøve bestået: ☐
+- Praktisk prøve bestået: ☐
+- Godkendt af instruktør: ☐
+
+💬 Kommentar:
+- Skriv feedback her.
+
+✍️ Underskrift
+// Instruktør:
+// Elev:</pre>
+            <button type="button" class="btn btn-primary btn-sm copy-btn" onclick="copyTemplate(this)">📋 Kopiér skabelon</button>
+            <div class="card-attachments"></div>
+          </div>
+          <div class="card" data-searchable="">
+            <div class="card-header">
+              <h3 class="card-title" data-editable="">🚑 EMT uddannelsestjekliste</h3>
+              <span class="role-pill pill-spec">Skabelon</span>
+            </div>
+            <pre class="template-block" data-editable="">🚑 EMT UDDANNELSESTJEKLISTE
+
+👤 Elev: @Elev
+🎓 Instruktør: @Instruktør
+📅 Dato:
+
+📚 Teori:
+- M-ABCDE: ☐
+- Puls og blodtryk: ☐
+- Førstehjælp og HLR: ☐
+- Traumer: ☐
+- Medicinforståelse: ☐
+- Radiokommunikation: ☐
+- Journalføring: ☐
+
+🚑 Praktik:
+- Ambulancens udstyr: ☐
+- Patientundersøgelse: ☐
+- Stabilisering af patient: ☐
+- Patienttransport: ☐
+- Akutte situationer: ☐
+
+📝 Afslutning:
+- Teoriprøve bestået: ☐
+- Praktisk prøve bestået: ☐
+- Godkendt af instruktør: ☐
+
+💬 Kommentar:
+- Skriv feedback her.
+
+✍️ Underskrift
+// Instruktør:
+// Elev:</pre>
             <button type="button" class="btn btn-primary btn-sm copy-btn" onclick="copyTemplate(this)">📋 Kopiér skabelon</button>
             <div class="card-attachments"></div>
           </div>
@@ -2132,7 +2228,7 @@
       <h3>➕ Tilføj nyt kort / regel til håndbogen</h3>
       <div class="form-group">
         <label for="newCardSection">Vælg sektion</label>
-        <select id="newCardSection" class="form-control"><option value="forord">Forord — Velkommen til hospitalet!</option><option value="forventninger">Forventninger til dig som ansat</option><option value="oversigt">Organisationsdiagram</option><option value="direktoer">Hospital Director</option><option value="medical">Medical Department — lægeuddannelsen</option><option value="ems">EMS Department — ambulanceuddannelsen</option><option value="videregaaende">Videregående uddannelser</option><option value="regler">Regelsæt</option><option value="radiokoder">Radiokoder &amp; Callsigns</option><option value="dokumenter">Link til dokumenter</option><option value="journal-template-w6c6">Journal template</option></select>
+        <select id="newCardSection" class="form-control"><option value="forord">Forord — Velkommen til hospitalet!</option><option value="forventninger">Forventninger til dig som ansat</option><option value="oversigt">Organisationsdiagram</option><option value="direktoer">Hospital Director</option><option value="medical">Medical Department — lægeuddannelsen</option><option value="ems">EMS Department — ambulanceuddannelsen</option><option value="videregaaende">Videregående uddannelser</option><option value="regler">Regelsæt</option><option value="radiokoder">Radiokoder &amp; Callsigns</option><option value="dokumenter">Link til dokumenter</option><option value="journal-template-w6c6">Journal template</option><option value="tjeklister">Tjeklister</option></select>
       </div>
       <div class="form-group">
         <label for="newCardTitle">Overskrift</label>
