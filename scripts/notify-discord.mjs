@@ -44,6 +44,10 @@ function toLines(inner) {
     .replace(/<button\b[\s\S]*?<\/button>/g, "")
     .replace(/<img\b[^>]*\bsrc="([^"]*)"[^>]*>/g, (_, src) =>
       `\n[billede ${createHash("sha1").update(src).digest("hex").slice(0, 8)}]\n`)
+    .replace(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (_, href, txt) => {
+      const label = txt.replace(/<[^>]+>/g, "").replace(/[🔗↗]/gu, "").trim() || href;
+      return `[${label}](${decode(href).replace(/\)/g, "%29")})`; // klikbart link i Discord
+    })
     .replace(/<br\s*\/?>/g, "\n")
     .replace(/<h3\b[^>]*>/g, "\n**__")
     .replace(/<\/h3>/g, "__**\n")
