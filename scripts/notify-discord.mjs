@@ -50,6 +50,9 @@ function toLines(inner) {
       const label = txt.replace(/<[^>]+>/g, "").replace(/[🔗↗]/gu, "").trim() || href;
       return `[${label}](${decode(href).replace(/\)/g, "%29")})`; // klikbart link i Discord
     })
+    .replace(/<span class="role-pill[^"]*">([\s\S]*?)<\/span>/g, "\n§§PILL§§$1\n")
+    .replace(/<div class="card-sub"[^>]*>([\s\S]*?)<\/div>/g, "\n§§SUB§§$1\n")
+    .replace(/<div class="skills-label">([\s\S]*?)<\/div>/g, "\n§§LBL§§$1\n")
     .replace(/<br\s*\/?>/g, "\n")
     .replace(/<h3\b[^>]*>/g, "\n**__")
     .replace(/<\/h3>/g, "__**\n")
@@ -74,9 +77,11 @@ function parseSections(html) {
     const id = (m[1].match(/\bid="([^"]+)"/) || [])[1];
     if (!id) continue;
     const t = m[2].match(/<h2 class="section-title">([\s\S]*?)<\/h2>/);
-    const title = t ? toLines(t[1]).join(" ").replace(/^\S+\s/, "") || id : id; // fjern emoji-ikon
+    const raw = t ? toLines(t[1]).join(" ") : id;
+    const icon = (raw.match(/^(\S+)\s/) || [])[1] || "📌";
+    const title = raw.replace(/^\S+\s/, "") || id; // ikon og navn adskilles
     const lines = toLines(m[2]);
-    out.set(id, { title, lines, body: lines.slice(2) }); // linje 1 = overskrift, 2 = mærkat
+    out.set(id, { title, icon, lines, body: lines.slice(2) }); // linje 1 = overskrift, 2 = mærkat
   }
   return out;
 }
@@ -92,21 +97,100 @@ function diffLines(oldL, newL) {
 
 const clip = (s, n = 180) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
-// Del linjerne op i stykker under Discords grænse (4096 tegn i en embed-beskrivelse)
-function chunkLines(lines, max = 3800) {
-  const chunks = [];
-  let cur = "";
-  for (const raw of lines) {
-    const l = clip(raw, 1000);
-    const sep = !cur ? "" : l.startsWith("**__") ? "\n\n" : "\n"; // luft før hvert nyt kort
-    if (cur && cur.length + sep.length + l.length > max) {
-      chunks.push(cur);
-      cur = "";
-      cur += l;
-    } else cur += sep + l;
+// ---------- Pænt Discord-layout ----------
+const PILL = "§§PILL§§", SUB = "§§SUB§§", LBL = "§§LBL§§";
+const SECTION_COLORS = {
+  regler: 0xf59e0b, medical: 0x3b82f6, ems: 0x10b981, videregaaende: 0xa855f7,
+  direktoer: 0xeab308, forord: 0x6883a3, forventninger: 0x6883a3, oversigt: 0x6883a3,
+  radiokoder: 0x06b6d4, dokumenter: 0x64748b, medarbejdere: 0x64748b,
+};
+const colorFor = (id) => SECTION_COLORS[id] ?? 0x3b82f6;
+
+// Én linje → { text, rule }
+function fmtLine(raw) {
+  if (raw.startsWith(SUB)) return { text: "*" + raw.slice(SUB.length) + "*" };
+  if (raw.startsWith(LBL)) return { text: "▫️ *" + raw.slice(LBL.length) + "*" };
+  const m = raw.match(/^(§ \d+\.\d+) (.*)$/);
+  if (m) {
+    const st = m[2].match(/^\*\*(.+?)\*\*\s*(.*)$/);
+    const text = st
+      ? `\`${m[1]}\` **${st[1]}**` + (st[2] ? "\n" + st[2] : "")
+      : `\`${m[1]}\` ${m[2]}`;
+    return { text, rule: true };
   }
-  if (cur) chunks.push(cur);
-  return chunks;
+  if (raw.startsWith("**Prøve:**")) return { text: "✅ " + raw };
+  return { text: raw };
+}
+
+// Del en sektions linjer op i en intro + kort (et kort = en overskrift med tilhørende linjer)
+function splitGroups(lines, isMarked) {
+  const intro = [], groups = [];
+  let cur = null, hasMarks = false;
+  for (const raw of lines) {
+    const mk = isMarked(raw);
+    if (raw.startsWith("**__")) {
+      cur = { title: raw.replace(/^\*\*__|__\*\*$/g, ""), pill: "", entries: [] };
+      groups.push(cur);
+      continue;
+    }
+    if (cur && raw.startsWith(PILL)) { cur.pill = raw.slice(PILL.length); continue; }
+    if (raw.startsWith(PILL)) continue;
+    const e = fmtLine(raw);
+    if (mk) { e.text = "🔸 " + e.text; hasMarks = true; }
+    (cur ? cur.entries : intro).push(e);
+  }
+  return { intro, groups, hasMarks };
+}
+
+// Et kort → ét eller flere felter (Discord tillader max 1024 tegn pr. felt)
+function toFields(g) {
+  const name0 = clip(g.title + (g.pill ? "  ·  " + g.pill : ""), 250);
+  const fields = [];
+  let cur = "", prev = null;
+  const flush = () => { if (cur) fields.push({ name: fields.length ? "↳ fortsat" : name0, value: cur }); cur = ""; prev = null; };
+  for (const e of g.entries) {
+    const t = clip(e.text, 1000);
+    const sep = !cur ? "" : e.rule && prev && prev.rule ? "\n\n" : "\n";
+    if (cur && cur.length + sep.length + t.length > 1020) { flush(); cur = t; } else cur += sep + t;
+    prev = e;
+  }
+  flush();
+  if (!fields.length) fields.push({ name: name0, value: "​" });
+  return fields;
+}
+
+function buildEmbeds({ id, icon, sectionTitle, title, lines, added, note, url }) {
+  const addedCount = new Map();
+  for (const l of added) addedCount.set(l, (addedCount.get(l) || 0) + 1);
+  const isMarked = (raw) => {
+    const c = addedCount.get(raw) || 0;
+    if (c > 0) { addedCount.set(raw, c - 1); return true; }
+    return false;
+  };
+  const { intro, groups, hasMarks } = splitGroups(lines, isMarked);
+  const description = clip(intro.map((e) => e.text).join("\n"), 3500);
+  const fields = groups.flatMap(toFields);
+
+  // Pak felter i beskeder (max 24 felter og ca. 5400 tegn pr. besked)
+  const packs = [{ fields: [], size: title.length + description.length }];
+  for (const f of fields) {
+    const sz = f.name.length + f.value.length;
+    let cur = packs[packs.length - 1];
+    if (cur.fields.length >= 24 || cur.size + sz > 5400) { cur = { fields: [], size: 0 }; packs.push(cur); }
+    cur.fields.push(f);
+    cur.size += sz;
+  }
+  const footerText = note + (hasMarks ? "  ·  🔸 = nyt eller ændret" : "");
+  return packs.map((pk, i) => ({
+    author: i === 0 ? { name: "Hospitalet · Håndbog" } : undefined,
+    title: i === 0 ? title : `${icon} ${sectionTitle} (fortsat ${i + 1}/${packs.length})`,
+    description: i === 0 && description ? description : undefined,
+    url: i === 0 ? url : undefined,
+    color: colorFor(id),
+    fields: pk.fields.length ? pk.fields : undefined,
+    footer: i === packs.length - 1 ? { text: footerText } : undefined,
+    timestamp: i === packs.length - 1 ? new Date().toISOString() : undefined,
+  }));
 }
 
 const secretName = (id) => "WEBHOOK_" + id.toUpperCase().replace(/[^A-Z0-9]/g, "_");
@@ -182,9 +266,9 @@ const newS = parseSections(newHtml);
 let sent = 0;
 for (const id of new Set([...oldS.keys(), ...newS.keys()])) {
   const o = oldS.get(id), n = newS.get(id);
-  let title, note, lines;
+  let title, note, lines, added = [];
   if (!o) {
-    title = `🆕 Ny sektion: ${n.title}`;
+    title = `🆕 Ny sektion: ${n.icon} ${n.title}`;
     note = "Ny sektion";
     lines = n.body;
   } else if (!n) {
@@ -192,9 +276,11 @@ for (const id of new Set([...oldS.keys(), ...newS.keys()])) {
     note = "Sektion fjernet";
     lines = [];
   } else {
-    const { added, removed } = diffLines(o.lines, n.lines);
+    const d = diffLines(o.lines, n.lines);
+    added = d.added;
+    const removed = d.removed;
     if (!added.length && !removed.length) continue; // uændret → ingen besked
-    title = `📝 ${n.title} er opdateret`;
+    title = `${n.icon} ${n.title} er opdateret`;
     note = `Ændret: ➕ ${added.length} · ➖ ${removed.length}`;
     lines = n.body;
   }
@@ -205,15 +291,16 @@ for (const id of new Set([...oldS.keys(), ...newS.keys()])) {
     continue;
   }
 
-  const chunks = lines.length ? chunkLines(lines) : [""];
-  const embeds = chunks.map((desc, i) => ({
-    title: chunks.length > 1 && i > 0 ? `${n ? n.title : o.title} (fortsat ${i + 1}/${chunks.length})` : title,
-    description: desc || undefined,
-    color: 0x3b82f6,
-    url: i === 0 && SITE_URL ? `${SITE_URL}#${id}` : undefined,
-    footer: i === chunks.length - 1 ? { text: note } : undefined,
-    timestamp: i === chunks.length - 1 ? new Date().toISOString() : undefined,
-  }));
+  const embeds = buildEmbeds({
+    id,
+    icon: (n || o).icon,
+    sectionTitle: (n || o).title,
+    title,
+    lines,
+    added,
+    note,
+    url: SITE_URL ? `${SITE_URL}#${id}` : undefined,
+  });
   const newIds = await sendEmbeds(id, url, embeds);
   // Først når de nye er sendt, slettes de gamle (så kanalen aldrig står tom ved fejl)
   const oldIds = state[id] || [];
@@ -247,7 +334,7 @@ function parseChangelog(html) {
     } else {
       await sendEmbeds("nyeste", url, [{
         title: "🆕 Nyeste opdatering",
-        description: clip(added.map((l) => `• ${clip(l, 400)}`).join("\n"), 4000),
+        description: clip(added.map((l) => "▸ " + clip(l, 400).replace(/^(\d{2}\.\d{2}\.\d{4}) – /, "**$1** – ")).join("\n\n"), 4000),
         color: 0x10b981,
         url: SITE_URL || undefined,
         timestamp: new Date().toISOString(),
