@@ -1105,7 +1105,7 @@
         <button type="button" class="btn btn-dark" onclick="openAddSectionModal()">📁 + Ny sektion</button>
         <button class="btn btn-dark" onclick="openAddCardModal()">➕ Nyt kort / regel</button>
         <button class="btn btn-dark" onclick="setTodayDate()">📅 Opdater dato</button>
-        <button class="btn btn-primary" id="saveGithubBtn" onclick="saveToGithub()" disabled="">💾 Gem på GitHub</button>
+        <button class="btn btn-primary" id="saveGithubBtn" onclick="saveToGithub()">💾 Gem på GitHub</button>
         <button class="btn btn-primary" onclick="downloadUpdatedHtml()">⬇️ Download index.html</button>
         <button class="btn btn-dark" onclick="forgetGithubToken()" title="Fjern gemt GitHub-token fra denne browser">🔑 Nulstil token</button>
         <button class="btn btn-dark" onclick="openWebhookModal()">🔔 Discord-webhooks</button>
@@ -3425,6 +3425,7 @@
       const searchInput = docClone.querySelector("#searchInput");
       if (searchInput) searchInput.setAttribute("value", "");
 
+      docClone.querySelectorAll("#saveGithubBtn, #webhookSaveBtn").forEach(b => b.removeAttribute("disabled"));
       const whList = docClone.querySelector("#webhookList"); if (whList) whList.replaceChildren();
       const whMsg = docClone.querySelector("#webhookMsg"); if (whMsg) { whMsg.textContent = ""; whMsg.className = "wh-msg"; }
       return { htmlStr: "<!DOCTYPE html>\n" + docClone.outerHTML, formattedNow };
@@ -3485,7 +3486,6 @@
         "X-GitHub-Api-Version": "2022-11-28"
       };
       const btn = document.getElementById("saveGithubBtn");
-      if (btn) btn.disabled = true;
       const authFail = () => {
         try { localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
         alert("GitHub afviste tokenet (forkert, udløbet eller uden skriveadgang til Ems-portal). Tokenet er fjernet – tryk på 'Gem på GitHub' igen og indsæt et nyt.");
@@ -3493,6 +3493,7 @@
 
       try {
         const { htmlStr, formattedNow } = buildCleanHtml();
+        if (btn) btn.disabled = true; // låses først nu, så låsen ikke kommer med i den gemte fil
 
         const getRes = await fetch(`${api}?ref=${GH.branch}`, { headers, cache: "no-store" });
         if ([401, 403, 404].includes(getRes.status)) { authFail(); return; }
