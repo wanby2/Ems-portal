@@ -1090,6 +1090,15 @@
     .wh-msg.err { background: var(--danger-soft); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
     .wh-msg.ok { background: var(--success-soft); color: #a7f3d0; border: 1px solid rgba(16,185,129,0.3); }
     @media (max-width: 640px) { .wh-row { grid-template-columns: 1fr; } }
+
+    /* ===== Skabeloner (bevarer linjeskift, med Kopiér-knap) ===== */
+    .template-block {
+      white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 0.92rem; line-height: 1.65;
+      background: #0b1120; border: 1px solid var(--border-light); border-left: 3px solid var(--primary);
+      border-radius: var(--radius-sm); padding: 14px 16px; margin: 6px 0 12px; color: #e2e8f0;
+    }
+    .copy-btn { margin-top: 2px; }
+    @media print { .copy-btn { display: none !important; } .template-block { background: #fff !important; color: #0f172a !important; } }
   </style>
 </head>
 <body class="">
@@ -2011,21 +2020,55 @@
             </div>
           </div>
         </div>
-        <div class="cards-grid">
+        <div class="cards-grid single">
           <div class="card" data-searchable="">
             <div class="card-header">
-              <h3 class="card-title" data-editable="">📝 PATIENTJOURNAL</h3>
+              <h3 class="card-title" data-editable="">Patientjournal – fælles skabelon</h3>
+              <span class="role-pill pill-med">Skabelon</span>
             </div>
-            <p data-editable="">📝 PATIENTJOURNAL&nbsp;<br><br>📅 Dato / tid:&nbsp;<br>👤 Patient navn:&nbsp;<br>🚑 Ankomst:&nbsp;<br>🛡️ Forsikring tjekket: Ja / Nej&nbsp; &nbsp; &nbsp;<br>💳 Betaling: Taget / Nægtet&nbsp;<br><br>📋 Hændelsesbeskrivelse: - Kort beskrivelse af ulykke / henvendelsesårsag - Sted:&nbsp;<br><br>🔍 Observationer: - Hvad ses, både objektivt og evt. målinger - Bevidsthed: - Puls / blodtryk / iltmætning / temp: - Synlige skader:&nbsp;<br><br>💉 Behandling:&nbsp;<br><br>🚑 Præhospital: - Givet på stedet / under transport (ilt, blødningsstop, medicin + mængde, HLR m.m.): - Overleveret til (navn + rang):&nbsp;<br><br>🩺 Hospital: - Undersøgelse / sårrensning / syning / operation: - Medicin ordineret (navn + mængde):&nbsp;<br><br>➡️ Videre forløb: - Udskrevet / indlagt / henvist (til: ____) - Opfølgning / aftale: 🧾 Endelig diagnose / aktionsdiagnose:&nbsp;<br><br>📝 Bemærkninger:&nbsp;<br><br>✍️ Underskrift&nbsp;<br>// EMT (navn + rang):&nbsp;<br>// Læge (navn + rang):</p>
+            <p data-editable="">Bruges af både EMT og Medical. EMT udfylder Præhospital, Medical udfylder Hospital. Tryk på Kopiér, og indsæt i journalen.</p>
+            <pre class="template-block" data-editable="">📝 PATIENTJOURNAL
+
+📅 Dato / tid:
+👤 Patient navn:
+🪪 Alder / køn:
+🚑 Ankomst: Med EMS (Rescue __) / Selv mødt op
+🛡️ Forsikring tjekket: Ja / Nej     💳 Betaling: Taget / Nægtet
+
+📋 Hændelsesbeskrivelse:
+- Kort beskrivelse af ulykke / henvendelsesårsag
+- Sted:
+
+🔍 Observationer:
+- Hvad ses, både objektivt og evt. målinger
+- Bevidsthed:
+- Puls / blodtryk / iltmætning / temp:
+- Synlige skader:
+
+💉 Behandling:
+🚑 Præhospital:
+- Givet på stedet / under transport (ilt, blødningsstop, medicin + mængde, HLR m.m.):
+- Overleveret til (navn + rang):
+
+🩺 Hospital:
+- Undersøgelse / sårrensning / syning / operation:
+- Medicin ordineret (navn + mængde):
+
+➡️ Videre forløb:
+- Udskrevet / indlagt / henvist (til: ____)
+- Opfølgning / aftale:
+
+🧾 Endelig diagnose / aktionsdiagnose:
+
+📝 Bemærkninger:
+
+✍️ Underskrift
+// EMT (navn + rang):
+// Læge (navn + rang):</pre>
+            <button type="button" class="btn btn-primary btn-sm copy-btn" onclick="copyTemplate(this)">📋 Kopiér skabelon</button>
             <div class="card-attachments"></div>
           </div>
-        <div class="card" data-searchable="">
-          <div class="card-header">
-            <h3 class="card-title" data-editable="">Nyt punkt</h3>
-          </div>
-          <p data-editable=""><br></p>
-          <div class="card-attachments"></div>
-        </div></div>
+        </div>
       </section><div class="admin-add-section-bar" id="adminAddSectionBar">
         <button type="button" class="btn btn-primary" onclick="openAddSectionModal()">📁 + Opret ny sektion i håndbogen</button>
         <button type="button" class="btn btn-ghost" onclick="openAddCardModal()">➕ Tilføj nyt kort til eksisterende sektion</button>
@@ -2097,6 +2140,9 @@
       <div class="form-group">
         <label for="newCardBody">Indhold / Beskrivelse</label>
         <textarea id="newCardBody" class="form-control" placeholder="Skriv teksten til kortet her..."></textarea>
+      </div>
+      <div class="form-group">
+        <label style="display:flex;gap:8px;align-items:center;cursor:pointer;"><input type="checkbox" id="newCardTemplate"> Skabelon (bevarer linjeskift og får en Kopiér-knap)</label>
       </div>
       <div class="modal-actions">
         <button class="btn btn-ghost" onclick="closeModal('addCardModal')">Annuller</button>
@@ -2196,6 +2242,7 @@
     document.addEventListener("paste", (e) => {
       if (!document.body.classList.contains("admin-mode")) return;
       if (!(e.target instanceof Element) || !e.target.closest("[data-editable]")) return;
+      if (e.target.closest(".template-block")) return; // behold linjeskift i skabeloner
       e.preventDefault();
       const text = ((e.clipboardData || window.clipboardData).getData("text/plain") || "").replace(/\s*\r?\n+\s*/g, " ");
       document.execCommand("insertText", false, text);
@@ -2957,7 +3004,7 @@
       refreshMoveButtonStates();
       document.body.classList.add("admin-mode");
       document.querySelectorAll("[data-editable]").forEach(el => {
-        el.setAttribute("contenteditable", "true");
+        el.setAttribute("contenteditable", el.classList.contains("template-block") ? "plaintext-only" : "true");
       });
       bindLiveEditableChangeTracking();
       syncSectionSelectOptions();
@@ -3367,6 +3414,7 @@
       }
       document.getElementById("newCardTitle").value = "";
       document.getElementById("newCardBody").value = "";
+      document.getElementById("newCardTemplate").checked = false;
       document.getElementById("addCardModal").classList.add("open");
       setTimeout(() => document.getElementById("newCardTitle").focus(), 60);
     }
@@ -3387,7 +3435,18 @@
       const card = document.createElement("div");
       card.className = "card";
       card.setAttribute("data-searchable", "");
-      if (isRegler) {
+      const isTemplate = !isRegler && document.getElementById("newCardTemplate").checked;
+      if (isTemplate) {
+        card.innerHTML = `
+          <div class="card-header">
+            <h3 class="card-title" data-editable contenteditable="true">${escapeHtml(title)}</h3>
+            <span class="role-pill pill-med">Skabelon</span>
+          </div>
+          <pre class="template-block" data-editable contenteditable="plaintext-only">${escapeHtml(body)}</pre>
+          <button type="button" class="btn btn-primary btn-sm copy-btn" onclick="copyTemplate(this)">📋 Kopiér skabelon</button>
+          <div class="card-attachments"></div>
+        `;
+      } else if (isRegler) {
         card.innerHTML = `
           <div class="card-header">
             <h3 class="card-title" data-editable contenteditable="true">${escapeHtml(title)}</h3>
@@ -3740,6 +3799,24 @@
       } catch (e) {
         whMessage("Kunne ikke slette: " + e.message, "err");
       }
+    }
+
+    // ===== Skabeloner: kopiér til udklipsholder =====
+    async function copyTemplate(btn) {
+      const card = btn.closest(".card");
+      const block = card && card.querySelector(".template-block");
+      if (!block) return;
+      const text = block.innerText.replace(/\u00a0/g, " ").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        ta.remove();
+      }
+      showToast("Skabelon kopieret – indsæt den i journalen.");
     }
   </script>
 
