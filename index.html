@@ -1092,7 +1092,7 @@
         <button type="button" class="btn btn-dark" onclick="openAddSectionModal()">📁 + Ny sektion</button>
         <button class="btn btn-dark" onclick="openAddCardModal()">➕ Nyt kort / regel</button>
         <button class="btn btn-dark" onclick="setTodayDate()">📅 Opdater dato</button>
-        <button class="btn btn-primary" id="saveGithubBtn" onclick="saveToGithub()">💾 Gem på GitHub</button>
+        <button class="btn btn-primary" id="saveGithubBtn" onclick="saveToGithub()" disabled="">💾 Gem på GitHub</button>
         <button class="btn btn-primary" onclick="downloadUpdatedHtml()">⬇️ Download index.html</button>
         <button class="btn btn-dark" onclick="forgetGithubToken()" title="Fjern gemt GitHub-token fra denne browser">🔑 Nulstil token</button>
         <button class="btn btn-danger" onclick="exitAdminMode()">Luk Admin</button>
@@ -2107,9 +2107,9 @@
     <img id="lightboxImg" src="" alt="Forstørret billede">
   </div>
 
-  <button type="button" class="to-top show" id="toTop" aria-label="Tilbage til toppen" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <button type="button" class="to-top" id="toTop" aria-label="Tilbage til toppen" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
-  <div class="toast" id="toast">Dato opdateret til 05.12.2026.</div>
+  <div class="toast" id="toast">Admin-tilstand aktiveret!</div>
 
   
   <script>
