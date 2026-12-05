@@ -2,11 +2,13 @@
 // Uændrede sektioner får ingen besked. Webhook for en sektion hentes fra GitHub-secret
 // WEBHOOK_<SEKTIONS-ID> (fx WEBHOOK_REGLER, WEBHOOK_MEDICAL). Mangler den, springes sektionen over.
 // WEBHOOK_DEFAULT bruges som fald-tilbage (valgfri). WEBHOOK_NYESTE bruges til "Nyeste opdatering".
+// Sektionsbeskeder ERSTATTER den forrige besked for samme sektion (den gamle slettes).
+// "Nyeste opdatering" slettes aldrig – den er en løbende historik.
 //
 // Lokal test:  DRY_RUN=1 OLD_FILE=gammel.html HTML_FILE=ny.html node scripts/notify-discord.mjs
 
 import { execSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const FILE = process.env.HTML_FILE || "index.html";
@@ -110,8 +112,9 @@ function chunkLines(lines, max = 3800) {
 const secretName = (id) => "WEBHOOK_" + id.toUpperCase().replace(/[^A-Z0-9]/g, "_");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Sender en besked og returnerer Discords svar (med besked-id, så den kan slettes senere)
 async function post(url, body, retry = true) {
-  const res = await fetch(url, {
+  const res = await fetch(url + (url.includes("?") ? "&" : "?") + "wait=true", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -122,19 +125,50 @@ async function post(url, body, retry = true) {
     return post(url, body, false);
   }
   if (!res.ok) throw new Error(`Discord svarede ${res.status}: ${await res.text()}`);
+  return res.json().catch(() => ({}));
 }
 
+// Sletter tidligere beskeder fra samme webhook. Fejl ignoreres (fx hvis en besked allerede er slettet).
+async function deleteMessages(label, url, ids) {
+  const base = url.split("?")[0];
+  for (const mid of ids) {
+    if (DRY) { console.log(`[${label}] DRY RUN: ville slette besked ${mid}`); continue; }
+    try {
+      let res = await fetch(`${base}/messages/${mid}`, { method: "DELETE" });
+      if (res.status === 429) {
+        const j = await res.json().catch(() => ({}));
+        await sleep(Math.ceil((j.retry_after || 1) * 1000) + 200);
+        res = await fetch(`${base}/messages/${mid}`, { method: "DELETE" });
+      }
+      if (!res.ok && res.status !== 404) console.log(`[${label}] kunne ikke slette ${mid} (${res.status}).`);
+    } catch (e) {
+      console.log(`[${label}] kunne ikke slette ${mid}: ${e.message}`);
+    }
+    await sleep(300);
+  }
+}
+
+// Returnerer id'erne på de sendte beskeder
 async function sendEmbeds(label, url, embeds) {
+  const ids = [];
   for (let i = 0; i < embeds.length; i++) {
     const body = { username: "Håndbogen", embeds: [embeds[i]] };
     if (DRY) console.log(`[${label}] DRY RUN (${i + 1}/${embeds.length}) →`, JSON.stringify(body, null, 2));
     else {
-      await post(url, body);
+      const msg = await post(url, body);
+      if (msg.id) ids.push(msg.id);
       if (i < embeds.length - 1) await sleep(1100); // undgå Discords rate limit
     }
   }
   console.log(`[${label}] ${embeds.length} besked(er) sendt.`);
+  return ids;
 }
+
+// Husker hvilke beskeder der sidst blev sendt pr. sektion (gemmes i repoet af workflowet)
+const STATE_FILE = process.env.STATE_FILE || ".discord-state.json";
+let state = {};
+try { state = JSON.parse(readFileSync(STATE_FILE, "utf8")); } catch { state = {}; }
+const saveState = () => { if (!DRY) writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + "\n"); };
 
 const oldHtml = loadOld();
 if (oldHtml === null) {
@@ -180,7 +214,12 @@ for (const id of new Set([...oldS.keys(), ...newS.keys()])) {
     footer: i === chunks.length - 1 ? { text: note } : undefined,
     timestamp: i === chunks.length - 1 ? new Date().toISOString() : undefined,
   }));
-  await sendEmbeds(id, url, embeds);
+  const newIds = await sendEmbeds(id, url, embeds);
+  // Først når de nye er sendt, slettes de gamle (så kanalen aldrig står tom ved fejl)
+  const oldIds = state[id] || [];
+  if (oldIds.length) await deleteMessages(id, url, oldIds);
+  state[id] = newIds;
+  saveState();
   sent++;
 }
 
