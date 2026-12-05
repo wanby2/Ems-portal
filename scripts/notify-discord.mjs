@@ -5,13 +5,6 @@
 // Sektionsbeskeder ERSTATTER den forrige besked for samme sektion (den gamle slettes).
 // "Nyeste opdatering" slettes aldrig – den er en løbende historik.
 //
-// Forum-understøttelse:
-// - Hvis en webhook peger på en forum-kanal, opretter scriptet automatisk en forumpost (thread_name)
-//   og gemmer thread_id i .discord-state.json, så fremtidige opdateringer sendes i samme tråd
-//   (og gamle beskeder i tråden slettes pænt uden at slette selve tråden).
-// - Du kan også angive et fast tråd-id via secret THREAD_<SEKTIONS-ID> (fx THREAD_REGLER, THREAD_NYESTE)
-//   eller WEBHOOK_... med ?thread_id=... i URL'en.
-//
 // Lokal test:  DRY_RUN=1 OLD_FILE=gammel.html HTML_FILE=ny.html node scripts/notify-discord.mjs
 
 import { execSync } from "node:child_process";
@@ -225,87 +218,36 @@ function buildEmbeds({ id, icon, sectionTitle, title, lines, added, note, url })
   }));
 }
 
-const normKey = (id) => id.toUpperCase().replace(/[^A-Z0-9]/g, "_");
-const secretName = (id) => "WEBHOOK_" + normKey(id);
-const threadSecretName = (id) => "THREAD_" + normKey(id);
+const secretName = (id) => "WEBHOOK_" + id.toUpperCase().replace(/[^A-Z0-9]/g, "_");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// Udtræk evt. eksisterende thread_id fra webhook-URL'en
-function parseWebhookUrl(rawUrl) {
-  const u = new URL(rawUrl);
-  const urlThreadId = u.searchParams.get("thread_id") || "";
-  u.searchParams.delete("thread_id");
-  u.searchParams.delete("wait");
-  return { baseUrl: u.toString(), urlThreadId };
-}
-
-// Normaliserer state-indgang (bagudkompatibel med gamle string[]-arrays i .discord-state.json)
-function getStateEntry(raw) {
-  if (Array.isArray(raw)) return { ids: raw, threadId: "" };
-  if (raw && typeof raw === "object") return { ids: raw.ids || [], threadId: raw.threadId || "" };
-  return { ids: [], threadId: "" };
-}
-
-// Sender en besked til Discord. Hvis kanalen er et forum (kode 220001) og der mangler thread_id,
-// prøver funktionen automatisk igen med thread_name for at oprette en forumpost.
-async function post(baseUrl, body, { threadId = "", threadName = "", retry = true } = {}) {
-  const u = new URL(baseUrl);
-  u.searchParams.set("wait", "true");
-  if (threadId) u.searchParams.set("thread_id", threadId);
-
-  const payload = { ...body };
-  if (!threadId && threadName) {
-    payload.thread_name = clip(threadName, 100);
-  }
-
-  const res = await fetch(u.toString(), {
+// Sender en besked og returnerer Discords svar (med besked-id, så den kan slettes senere)
+async function post(url, body, retry = true) {
+  const res = await fetch(url + (url.includes("?") ? "&" : "?") + "wait=true", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(body),
   });
-
   if (res.status === 429 && retry) {
     const j = await res.json().catch(() => ({}));
     await sleep(Math.ceil((j.retry_after || 1) * 1000) + 200);
-    return post(baseUrl, body, { threadId, threadName, retry: false });
+    return post(url, body, false);
   }
-
-  if (!res.ok) {
-    const txt = await res.text();
-    // Hvis webhooken peger på en forumkanal, kræver Discord thread_name eller thread_id (kode 220001)
-    if (res.status === 400 && txt.includes("220001") && !threadId && !threadName && retry) {
-      const fallbackName = body.embeds?.[0]?.title || "Opdatering";
-      return post(baseUrl, body, { threadName: fallbackName, retry: false });
-    }
-    throw new Error(`Discord svarede ${res.status}: ${txt}`);
-  }
-
+  if (!res.ok) throw new Error(`Discord svarede ${res.status}: ${await res.text()}`);
   return res.json().catch(() => ({}));
 }
 
-// Sletter tidligere beskeder fra samme webhook (understøtter også beskeder inde i forumtråde).
-async function deleteMessages(label, rawUrl, ids, threadId = "") {
-  const { baseUrl, urlThreadId } = parseWebhookUrl(rawUrl);
-  const activeThread = threadId || urlThreadId;
-
+// Sletter tidligere beskeder fra samme webhook. Fejl ignoreres (fx hvis en besked allerede er slettet).
+async function deleteMessages(label, url, ids) {
+  const base = url.split("?")[0];
   for (const mid of ids) {
-    // I en forumtråd er startbeskedens id lig med selve tråd-id'et.
-    // Sletter vi startbeskeden, slettes hele tråden – så den springer vi over og genbruger tråden.
-    if (activeThread && mid === activeThread) continue;
-
-    if (DRY) {
-      console.log(`[${label}] DRY RUN: ville slette besked ${mid}${activeThread ? ` i tråd ${activeThread}` : ""}`);
-      continue;
-    }
+    if (DRY) { console.log(`[${label}] DRY RUN: ville slette besked ${mid}`); continue; }
     try {
-      const u = new URL(`${baseUrl}/messages/${mid}`);
-      if (activeThread) u.searchParams.set("thread_id", activeThread);
-
-      let res = await fetch(u.toString(), { method: "DELETE" });
+      let res = await fetch(`${base}/messages/${mid}`, { method: "DELETE" });
       if (res.status === 429) {
         const j = await res.json().catch(() => ({}));
         await sleep(Math.ceil((j.retry_after || 1) * 1000) + 200);
-        res = await fetch(u.toString(), { method: "DELETE" });
+        res = await fetch(`${base}/messages/${mid}`, { method: "DELETE" });
       }
       if (!res.ok && res.status !== 404) console.log(`[${label}] kunne ikke slette ${mid} (${res.status}).`);
     } catch (e) {
@@ -315,47 +257,23 @@ async function deleteMessages(label, rawUrl, ids, threadId = "") {
   }
 }
 
-// Returnerer { ids, threadId } for de sendte beskeder
-async function sendEmbeds(label, rawUrl, embeds, { threadId = "", threadName = "" } = {}) {
-  const { baseUrl, urlThreadId } = parseWebhookUrl(rawUrl);
-  let activeThread = threadId || urlThreadId;
+// Returnerer id'erne på de sendte beskeder
+async function sendEmbeds(label, url, embeds) {
   const ids = [];
-
   for (let i = 0; i < embeds.length; i++) {
     const body = { username: "Håndbogen", embeds: [embeds[i]] };
-    if (DRY) {
-      const preview = {
-        ...body,
-        ...(activeThread ? { thread_id: activeThread } : threadName ? { thread_name: clip(threadName, 100) } : {}),
-      };
-      console.log(`[${label}] DRY RUN (${i + 1}/${embeds.length}) →`, JSON.stringify(preview, null, 2));
-    } else {
-      let msg;
-      try {
-        msg = await post(baseUrl, body, { threadId: activeThread, threadName });
-      } catch (err) {
-        // Hvis en gemt forumtråd er blevet slettet/arkiveret i Discord, oprettes en ny tråd automatisk
-        if (activeThread && (err.message.includes("10003") || err.message.includes("50083") || err.message.includes("404"))) {
-          console.log(`[${label}] gemt tråd ${activeThread} findes ikke længere – opretter ny tråd.`);
-          activeThread = "";
-          msg = await post(baseUrl, body, { threadName: threadName || embeds[0]?.title || label });
-        } else {
-          throw err;
-        }
-      }
+    if (DRY) console.log(`[${label}] DRY RUN (${i + 1}/${embeds.length}) →`, JSON.stringify(body, null, 2));
+    else {
+      const msg = await post(url, body);
       if (msg.id) ids.push(msg.id);
-      // Ved oprettelse af en ny forumtråd returnerer Discord tråd-id'et i msg.channel_id
-      if (!activeThread && msg.channel_id && msg.id === msg.channel_id) {
-        activeThread = msg.channel_id;
-      }
       if (i < embeds.length - 1) await sleep(1100); // undgå Discords rate limit
     }
   }
-  console.log(`[${label}] ${embeds.length} besked(er) sendt${activeThread ? ` (tråd ${activeThread})` : ""}.`);
-  return { ids, threadId: activeThread };
+  console.log(`[${label}] ${embeds.length} besked(er) sendt.`);
+  return ids;
 }
 
-// Husker hvilke beskeder og tråde der sidst blev brugt pr. sektion (gemmes i repoet af workflowet)
+// Husker hvilke beskeder der sidst blev sendt pr. sektion (gemmes i repoet af workflowet)
 const STATE_FILE = process.env.STATE_FILE || ".discord-state.json";
 let state = {};
 try { state = JSON.parse(readFileSync(STATE_FILE, "utf8")); } catch { state = {}; }
@@ -398,10 +316,6 @@ for (const id of new Set([...oldS.keys(), ...newS.keys()])) {
     continue;
   }
 
-  const prev = getStateEntry(state[id]);
-  const configuredThread = secrets[threadSecretName(id)] || secrets.THREAD_DEFAULT || prev.threadId;
-  const sectionLabel = `${(n || o).icon} ${(n || o).title}`;
-
   const embeds = buildEmbeds({
     id,
     icon: (n || o).icon,
@@ -412,15 +326,11 @@ for (const id of new Set([...oldS.keys(), ...newS.keys()])) {
     note,
     url: SITE_URL ? `${SITE_URL}#${id}` : undefined,
   });
-
-  const { ids: newIds, threadId: activeThread } = await sendEmbeds(id, url, embeds, {
-    threadId: configuredThread,
-    threadName: sectionLabel,
-  });
-
-  // Først når de nye er sendt, slettes de gamle (så kanalen/tråden aldrig står tom ved fejl)
-  if (prev.ids.length) await deleteMessages(id, url, prev.ids, activeThread);
-  state[id] = activeThread ? { ids: newIds, threadId: activeThread } : newIds;
+  const newIds = await sendEmbeds(id, url, embeds);
+  // Først når de nye er sendt, slettes de gamle (så kanalen aldrig står tom ved fejl)
+  const oldIds = state[id] || [];
+  if (oldIds.length) await deleteMessages(id, url, oldIds);
+  state[id] = newIds;
   saveState();
   sent++;
 }
@@ -447,22 +357,13 @@ function parseChangelog(html) {
     if (!url) {
       console.log("[nyeste] nye logposter, men ingen webhook (WEBHOOK_NYESTE) – springes over.");
     } else {
-      const prev = getStateEntry(state.nyeste);
-      const configuredThread = secrets.THREAD_NYESTE || secrets.THREAD_DEFAULT || prev.threadId;
-      const { threadId: activeThread } = await sendEmbeds("nyeste", url, [{
+      await sendEmbeds("nyeste", url, [{
         title: "🆕 Nyeste opdatering",
         description: clip(added.map((l) => "▸ " + clip(l, 400).replace(/^(\d{2}\.\d{2}\.\d{4}) – /, "**$1** – ")).join("\n\n"), 4000),
         color: 0x10b981,
         url: SITE_URL || undefined,
         timestamp: new Date().toISOString(),
-      }], {
-        threadId: configuredThread,
-        threadName: "🆕 Nyeste opdatering",
-      });
-      if (activeThread) {
-        state.nyeste = { ids: [], threadId: activeThread };
-        saveState();
-      }
+      }]);
       sent++;
     }
   }
