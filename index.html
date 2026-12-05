@@ -1092,7 +1092,9 @@
         <button type="button" class="btn btn-dark" onclick="openAddSectionModal()">📁 + Ny sektion</button>
         <button class="btn btn-dark" onclick="openAddCardModal()">➕ Nyt kort / regel</button>
         <button class="btn btn-dark" onclick="setTodayDate()">📅 Opdater dato</button>
+        <button class="btn btn-primary" id="saveGithubBtn" onclick="saveToGithub()">💾 Gem på GitHub</button>
         <button class="btn btn-primary" onclick="downloadUpdatedHtml()">⬇️ Download index.html</button>
+        <button class="btn btn-dark" onclick="forgetGithubToken()" title="Fjern gemt GitHub-token fra denne browser">🔑 Nulstil token</button>
         <button class="btn btn-danger" onclick="exitAdminMode()">Luk Admin</button>
       </div>
     </div>
@@ -3364,7 +3366,7 @@
       });
     }
 
-    function downloadUpdatedHtml() {
+    function buildCleanHtml() {
       flushAllEditableChanges();
       updateRuleNumbers();
       refreshMoveButtonStates();
@@ -3392,7 +3394,11 @@
       const searchInput = docClone.querySelector("#searchInput");
       if (searchInput) searchInput.setAttribute("value", "");
 
-      const htmlStr = "<!DOCTYPE html>\n" + docClone.outerHTML;
+      return { htmlStr: "<!DOCTYPE html>\n" + docClone.outerHTML, formattedNow };
+    }
+
+    function downloadUpdatedHtml() {
+      const { htmlStr, formattedNow } = buildCleanHtml();
       const blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -3404,6 +3410,86 @@
       URL.revokeObjectURL(url);
       clearDraft();
       showToast(`Ny index.html downloadet (dato opdateret til ${formattedNow})!`);
+    }
+
+    // ===== Gem direkte på GitHub (ingen download/upload nødvendig) =====
+    // Token gemmes KUN i denne browsers localStorage – aldrig i filen (repoet er offentligt).
+    const GH = { owner: "wanby2", repo: "Ems-portal", path: "index.html", branch: "main" };
+    const GH_TOKEN_KEY = "hospitalet-github-token";
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      }
+      return btoa(bin);
+    }
+
+    function forgetGithubToken() {
+      try { localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
+      showToast("GitHub-token fjernet fra denne browser.");
+    }
+
+    async function saveToGithub() {
+      let token = "";
+      try { token = localStorage.getItem(GH_TOKEN_KEY) || ""; } catch (e) {}
+      if (!token) {
+        token = (prompt(
+          "Indsæt dit GitHub-token.\n\n" +
+          "Det gemmes kun i denne browser og kommer aldrig ind i filen.\n" +
+          "Opret det på GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens. " +
+          "Vælg kun repoet Ems-portal og giv 'Contents: Read and write'."
+        ) || "").trim();
+        if (!token) return;
+      }
+
+      const api = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
+      const headers = {
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      };
+      const btn = document.getElementById("saveGithubBtn");
+      if (btn) btn.disabled = true;
+      const authFail = () => {
+        try { localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
+        alert("GitHub afviste tokenet (forkert, udløbet eller uden skriveadgang til Ems-portal). Tokenet er fjernet – tryk på 'Gem på GitHub' igen og indsæt et nyt.");
+      };
+
+      try {
+        const { htmlStr, formattedNow } = buildCleanHtml();
+
+        const getRes = await fetch(`${api}?ref=${GH.branch}`, { headers, cache: "no-store" });
+        if ([401, 403, 404].includes(getRes.status)) { authFail(); return; }
+        if (!getRes.ok) throw new Error("Kunne ikke læse filen på GitHub (" + getRes.status + ").");
+        const { sha } = await getRes.json();
+
+        const putRes = await fetch(api, {
+          method: "PUT",
+          headers: Object.assign({ "Content-Type": "application/json" }, headers),
+          body: JSON.stringify({
+            message: `Opdater håndbogen (${formattedNow})`,
+            content: utf8ToBase64(htmlStr),
+            sha: sha,
+            branch: GH.branch
+          })
+        });
+        if ([401, 403, 404].includes(putRes.status)) { authFail(); return; }
+        if (putRes.status === 409 || putRes.status === 422) {
+          alert("Filen på GitHub er blevet ændret af en anden, siden du åbnede siden. Genindlæs siden, og lav dine rettelser igen, så du ikke overskriver andres arbejde.");
+          return;
+        }
+        if (!putRes.ok) throw new Error("GitHub svarede " + putRes.status + ": " + (await putRes.text()).slice(0, 200));
+
+        try { localStorage.setItem(GH_TOKEN_KEY, token); } catch (e) {}
+        clearDraft();
+        showToast("Gemt på GitHub! Siden er opdateret om cirka et minut.");
+      } catch (err) {
+        alert("Kunne ikke gemme på GitHub: " + err.message + "\n\nBrug i stedet 'Download index.html' som backup.");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
   </script>
 
