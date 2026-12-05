@@ -1142,6 +1142,18 @@
     @media print {
       .tts-btn { display: none !important; }
     }
+
+    /* Oplæsning: stemmevalg */
+    .strip-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
+    .tts-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-light); font-size: 0.82rem; color: var(--text-muted); }
+    .tts-panel[hidden] { display: none; }
+    .tts-panel label { font-weight: 600; color: #cbd5e1; }
+    .tts-panel select { width: auto; max-width: 100%; flex: 1 1 220px; min-width: 0; padding: 6px 10px; font-size: 0.85rem; }
+    .tts-panel input[type=range] { width: 120px; accent-color: var(--primary); }
+    .tts-hint { flex-basis: 100%; font-size: 0.76rem; color: var(--text-dim); }
+    .tts-hint:empty { display: none; }
+    .tts-test.speaking { background: var(--warning); border-color: var(--warning); color: #0f172a; }
+    @media print { .tts-panel { display: none !important; } }
   </style>
 </head>
 <body class="">
@@ -1233,6 +1245,14 @@
 <button class="tag-btn" onclick="quickSearch('Advarsel')">⚠️ Konsekvenser</button>
 <button class="tag-btn" onclick="quickSearch('Radio')">📻 Radio</button>
 </div>
+<div class="tts-panel" id="ttsPanel" hidden>
+<label for="ttsVoice">🔊 Oplæsning:</label>
+<select aria-label="Vælg stemme til oplæsning" class="form-control" id="ttsVoice" onchange="onVoiceChange()"></select>
+<label for="ttsRate">Tempo <span id="ttsRateVal">1.0×</span></label>
+<input aria-label="Oplæsningstempo" id="ttsRate" max="1.4" min="0.7" oninput="onRateChange()" step="0.1" type="range" value="1"/>
+<button class="btn btn-ghost btn-sm tts-test" data-tts-default-label="▶ Test stemme" onclick="testVoice(this)" type="button">▶ Test stemme</button>
+<div class="tts-hint" id="ttsHint"></div>
+</div>
 <div class="search-status" id="searchStatus">
 <span id="searchStatusText"></span>
 <button class="btn btn-sm btn-ghost" onclick="clearSearch()">Vis hele håndbogen</button>
@@ -1242,7 +1262,7 @@
 <div class="strip-card"><div class="strip-icon">🏛️</div><div><div class="strip-label">Afdelinger</div><div class="strip-val" data-editable="">Medical + EMS</div></div></div>
 <div class="strip-card"><div class="strip-icon">📊</div><div><div class="strip-label">Trin</div><div class="strip-val" data-editable="" id="stripTrin">Medical 6 · EMS 6</div></div></div>
 <div class="strip-card"><div class="strip-icon">⬆️</div><div><div class="strip-label">Oprykning</div><div class="strip-val" data-editable="">Ét trin ad gangen</div></div></div>
-<div class="strip-card"><div class="strip-icon">⚠️</div><div><div class="strip-label">Konsekvenser</div><div class="strip-val" data-editable="">Advarsel → nedrykning → afskedigelse</div></div></div>
+<div class="strip-card"><div class="strip-icon">⚠️</div><div><div class="strip-label">Konsekvenser</div><div class="strip-val" data-editable="">Advarsel (mundtlig/skriftlig) → nedrykning → afskedigelse</div><div class="strip-note" data-editable="">Grove brud: øjeblikkelig afskedigelse · Suspendering under undersøgelse</div></div></div>
 </div>
 <div class="callout warning" data-searchable="" id="betaling">
 <p data-editable=""><strong>💳 Billing &amp; Insurance:</strong> Verificér patientens insurance (sundhedsforsikring), og tag betaling for behandlingen.</p>
@@ -1259,7 +1279,7 @@
 <span class="latest-update-date">Opdateret: <strong data-editable="" id="dateLatestUpdate">05.12.2026</strong></span>
 </div>
 <p data-editable="" id="nyesteOpdateringText">Her vises de seneste ændringer i håndbogen.</p>
-<ul class="latest-update-list" id="nyesteOpdateringLog"><li data-date="05.12.2026" data-editable="">Ny sektion "Tjeklister" med uddannelsestjekliste til Medical og EMT, som kan kopieres.</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt kort "Nyt punkt" under Journal template.</li><li data-date="05.12.2026" data-editable="">Oprettet ny sektion: "Journal template".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt punkt under "📜 Generelle regler".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt punkt under "Standard Radiomeldinger".</li><li data-date="05.12.2026" data-editable="">Slettet punkt i "📜 Generelle regler": "Ny regelIndhold tilføjes snart.".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt punkt under "📜 Generelle regler".</li><li data-date="05.12.2026" data-editable="">Slettet sektion: "Medarbejder".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt kort "Telefon Liste" under Link til dokumenter.</li><li data-date="05.12.2026" data-editable="">Slettet kort: "8. test".</li></ul>
+<ul class="latest-update-list" id="nyesteOpdateringLog"><li data-date="05.12.2026" data-editable="">Oplæsning: du kan nu vælge stemme og tempo (under søgefeltet).</li><li data-date="05.12.2026" data-editable="">Medicinlisten er nu et klikbart link.</li><li data-date="05.12.2026" data-editable="">Konsekvens-oversigten viser nu mundtlig/skriftlig advarsel og suspendering.</li><li data-date="05.12.2026" data-editable="">Eksamen er samlet i ét kort.</li><li data-date="05.12.2026" data-editable="">Ny sektion "Tjeklister" med uddannelsestjekliste til Medical og EMT, som kan kopieres.</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt kort "Nyt punkt" under Journal template.</li><li data-date="05.12.2026" data-editable="">Oprettet ny sektion: "Journal template".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt punkt under "📜 Generelle regler".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt punkt under "Standard Radiomeldinger".</li><li data-date="05.12.2026" data-editable="">Slettet punkt i "📜 Generelle regler": "Ny regelIndhold tilføjes snart.".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt punkt under "📜 Generelle regler".</li><li data-date="05.12.2026" data-editable="">Slettet sektion: "Medarbejder".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt kort "Telefon Liste" under Link til dokumenter.</li><li data-date="05.12.2026" data-editable="">Slettet kort: "8. test".</li></ul>
 </div>
 <section class="handbook-section" data-section="" data-section-name="Forord — Velkommen til hospitalet!" id="forord">
 <div class="section-header">
@@ -1738,31 +1758,21 @@
 </div>
 </div>
 </div>
-<div class="callout" data-searchable=""><p data-editable=""><strong>Eksamen er fælles for Medical og EMS.</strong> Når alle uddannelsespunkter er krydset af, skal eleven til en afsluttende eksamen, som vurderes af 2-3 godkendte eksaminatorer.</p></div>
-<div class="cards-grid">
+<div class="cards-grid single">
 <div class="card" data-searchable="">
 <div class="card-header">
 <h3 class="card-title" data-editable="">📝 Afsluttende eksamen</h3>
 <span class="role-pill pill-alert">2-3 eksaminatorer</span>
 </div>
-<p data-editable="">Når alle uddannelsespunkter er krydset af, skal eleven til en afsluttende eksamen. Eksamen skal vurderes af 2-3 godkendte eksaminatorer.</p>
+<p data-editable=""><strong>Eksamen er fælles for Medical og EMS.</strong> Når alle uddannelsespunkter er krydset af, skal eleven til en afsluttende eksamen, som vurderes af 2-3 godkendte eksaminatorer.</p>
 <ul>
-<li data-editable="">Eksaminatorerne skal være udpeget eller godkendt af ledelsen.</li>
-<li data-editable="">Eleven skal vise sine praktiske færdigheder og forklare sine handlinger.</li>
-<li data-editable="">De 2-3 eksaminatorer vurderer samlet, om eleven består.</li>
+<li data-editable="">Ledelsen fastlægger, hvem der er godkendt som eksaminator. Eksaminatorerne skal være udpeget eller godkendt af ledelsen.</li>
+<li data-editable="">Eleven skal både forklare sine handlinger og vise sine praktiske færdigheder.</li>
+<li data-editable="">De 2-3 eksaminatorer vurderer eleven samlet og på et ensartet grundlag, og afgør i fællesskab, om eleven består.</li>
 <li data-editable="">Resultatet registreres som bestået eller ikke bestået.</li>
 <li data-editable="">En underviser, der har sat krydser, kan godt være eksaminator, hvis vedkommende er godkendt til eksamensopgaven.</li>
 </ul>
-</div>
-<div class="card" data-searchable="">
-<div class="card-header"><h3 class="card-title" data-editable="">📌 Regler for eksamen</h3><span class="role-pill pill-ledelse">Ledelsens ansvar</span></div>
-<ul>
-<li data-editable="">Der skal deltage 2-3 godkendte eksaminatorer.</li>
-<li data-editable="">Eksaminatorerne skal vurdere eleven samlet og på et ensartet grundlag.</li>
-<li data-editable="">Eleven skal både kunne forklare og praktisk vise sine færdigheder.</li>
-<li data-editable="">Ledelsen fastlægger, hvem der er godkendt som eksaminator.</li>
-<li data-editable="">Resultatet registreres som bestået eller ikke bestået.</li>
-</ul>
+<div class="card-attachments"></div>
 </div>
 </div>
 </section>
@@ -2042,8 +2052,8 @@
 <div class="card-header">
 <h3 class="card-title" data-editable="">Medicinlisten</h3>
 </div>
-<p class="" data-editable="">https://docs.google.com/spreadsheets/d/1QoGyJYGfk8w5Dl9E9gixlRtsgFMSyaqVB1VQGRJhqKU/edit?usp=sharing</p>
-<div class="card-attachments"></div>
+<p data-editable="">Oversigt over hospitalets medicin. Åbnes i Google Sheets.</p>
+<div class="card-attachments"><div class="attachment-item"><button type="button" class="del-attachment-btn" onclick="deleteAttachment(this)">🗑️ Fjern</button><a class="attachment-link" href="https://docs.google.com/spreadsheets/d/1QoGyJYGfk8w5Dl9E9gixlRtsgFMSyaqVB1VQGRJhqKU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">🔗 <span>Åbn Medicinlisten</span> ↗</a></div></div>
 </div>
 <div class="card is-placeholder-card" data-searchable="">
 <div class="card-header">
@@ -2377,6 +2387,8 @@
       updateChangelogVisibility();
       expandRankFromHash();
       setupReadAloud();
+      setupVoicePicker();
+      if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = populateVoices;
       window.addEventListener("hashchange", expandRankFromHash);
     });
 
@@ -2516,6 +2528,8 @@
       markPlaceholders();
       updateChangelogVisibility();
       syncSectionSelectOptions();
+      setupReadAloud();
+      setupVoicePicker();
     }
 
     // Søgning: ignorer skjulte admin-knapper når der matches
@@ -3656,6 +3670,10 @@
       const searchInput = docClone.querySelector("#searchInput");
       if (searchInput) searchInput.setAttribute("value", "");
 
+      const ttsSel = docClone.querySelector("#ttsVoice"); if (ttsSel) ttsSel.replaceChildren();
+      const ttsPanel = docClone.querySelector("#ttsPanel"); if (ttsPanel) ttsPanel.hidden = true;
+      const ttsHint = docClone.querySelector("#ttsHint"); if (ttsHint) ttsHint.textContent = "";
+      docClone.querySelectorAll(".tts-test").forEach(b => { b.classList.remove("speaking"); b.textContent = b.dataset.ttsDefaultLabel || "▶ Test stemme"; });
       docClone.querySelectorAll("#saveGithubBtn, #webhookSaveBtn").forEach(b => b.removeAttribute("disabled"));
       const whList = docClone.querySelector("#webhookList"); if (whList) whList.replaceChildren();
       const whMsg = docClone.querySelector("#webhookMsg"); if (whMsg) { whMsg.textContent = ""; whMsg.className = "wh-msg"; }
@@ -3966,7 +3984,12 @@
     // ===== Tekst-til-tale (Web Speech API) =====
     let activeTtsBtn = null;
 
+    let ttsSession = 0;
+    const TTS_VOICE_KEY = "hospitalet-tts-voice";
+    const TTS_RATE_KEY = "hospitalet-tts-rate";
+
     function stopSpeech() {
+      ttsSession++;
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
@@ -3985,35 +4008,152 @@
         .trim();
     }
 
-    function speakElement(btn, targetEl) {
+    // Deler teksten i korte stykker, så onlinestemmer (fx i Chrome) ikke stopper midt i en lang tekst
+    function splitSpeechText(text, max = 180) {
+      const parts = text.match(/.+?(?:[.!?;:](?=\s|$)|$)/g) || [text];
+      const chunks = [];
+      let cur = "";
+      const push = s => { if (s.trim()) chunks.push(s.trim()); };
+      parts.forEach(s => {
+        if (cur && (cur + s).length > max) { push(cur); cur = ""; }
+        if (s.length > max) {
+          let rest = s;
+          while (rest.length > max) {
+            let cut = rest.lastIndexOf(" ", max);
+            if (cut < 40) cut = max;
+            push(rest.slice(0, cut));
+            rest = rest.slice(cut);
+          }
+          cur = rest;
+        } else {
+          cur += s;
+        }
+      });
+      push(cur);
+      return chunks;
+    }
+
+    function isDanishVoice(v) { return !!v.lang && v.lang.toLowerCase().startsWith("da"); }
+    function voiceId(v) { return v.voiceURI || v.name; }
+
+    function getSelectedVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      const sel = document.getElementById("ttsVoice");
+      const id = sel ? sel.value : "";
+      if (id) {
+        const v = voices.find(x => voiceId(x) === id);
+        if (v) return v;
+      }
+      return voices.find(isDanishVoice) || null;
+    }
+
+    function getTtsRate() {
+      const r = parseFloat((document.getElementById("ttsRate") || {}).value);
+      return isFinite(r) ? r : 1;
+    }
+
+    function speakText(btn, text) {
       if (!("speechSynthesis" in window)) {
         alert("Din browser understøtter ikke oplæsning (speechSynthesis).");
         return;
       }
-
       const wasThisSpeaking = activeTtsBtn === btn && window.speechSynthesis.speaking;
       stopSpeech();
-      if (wasThisSpeaking) return;
+      if (wasThisSpeaking || !text) return;
 
-      const text = getCleanSpeechText(targetEl);
-      if (!text) return;
-
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "da-DK";
-      utter.rate = 1.0;
-
-      const voices = window.speechSynthesis.getVoices();
-      const daVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("da"));
-      if (daVoice) utter.voice = daVoice;
+      const session = ttsSession;
+      const voice = getSelectedVoice();
+      const rate = getTtsRate();
+      const chunks = splitSpeechText(text);
+      if (!chunks.length) return;
 
       activeTtsBtn = btn;
       btn.classList.add("speaking");
       btn.textContent = "⏹ Stop";
 
-      utter.onend = () => stopSpeech();
-      utter.onerror = () => stopSpeech();
+      chunks.forEach((chunk, i) => {
+        const utter = new SpeechSynthesisUtterance(chunk);
+        utter.lang = voice ? voice.lang : "da-DK";
+        if (voice) utter.voice = voice;
+        utter.rate = rate;
+        utter.onend = () => { if (session === ttsSession && i === chunks.length - 1) stopSpeech(); };
+        utter.onerror = () => { if (session === ttsSession) stopSpeech(); };
+        window.speechSynthesis.speak(utter);
+      });
+    }
 
-      window.speechSynthesis.speak(utter);
+    function speakElement(btn, targetEl) {
+      speakText(btn, getCleanSpeechText(targetEl));
+    }
+
+    // ===== Valg af stemme og tempo =====
+    function populateVoices() {
+      const panel = document.getElementById("ttsPanel");
+      const sel = document.getElementById("ttsVoice");
+      if (!panel || !sel || !("speechSynthesis" in window)) return;
+      panel.hidden = false;
+      const voices = window.speechSynthesis.getVoices();
+      let saved = "";
+      try { saved = localStorage.getItem(TTS_VOICE_KEY) || ""; } catch (e) {}
+      const keep = sel.value || saved;
+
+      sel.replaceChildren(new Option("Automatisk (dansk stemme, hvis den findes)", ""));
+      const label = v => `${v.name} (${v.lang})${v.localService ? "" : " · online"}`;
+      const sortFn = (a, b) => a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name);
+      const da = voices.filter(isDanishVoice).sort(sortFn);
+      const other = voices.filter(v => !isDanishVoice(v)).sort(sortFn);
+      const addGroup = (title, list) => {
+        if (!list.length) return;
+        const g = document.createElement("optgroup");
+        g.label = title;
+        list.forEach(v => g.appendChild(new Option(label(v), voiceId(v))));
+        sel.appendChild(g);
+      };
+      addGroup("Dansk", da);
+      addGroup("Andre sprog (læser dansk tekst med fremmed accent)", other);
+      if (Array.from(sel.options).some(o => o.value === keep)) sel.value = keep;
+
+      const hint = document.getElementById("ttsHint");
+      if (hint) {
+        hint.textContent = !voices.length
+          ? "Henter stemmer fra din enhed…"
+          : da.length
+            ? `${voices.length} stemmer fundet på din enhed, heraf ${da.length} danske.`
+            : "Ingen danske stemmer fundet på denne enhed. Installér dansk tale i enhedens sprog- eller tilgængelighedsindstillinger for en bedre oplæsning.";
+      }
+    }
+
+    function initTtsRate() {
+      const r = document.getElementById("ttsRate");
+      if (!r) return;
+      let saved = "";
+      try { saved = localStorage.getItem(TTS_RATE_KEY) || ""; } catch (e) {}
+      if (saved) r.value = saved;
+      const out = document.getElementById("ttsRateVal");
+      if (out) out.textContent = `${parseFloat(r.value).toFixed(1)}×`;
+    }
+
+    function onVoiceChange() {
+      const sel = document.getElementById("ttsVoice");
+      try { localStorage.setItem(TTS_VOICE_KEY, sel.value); } catch (e) {}
+      stopSpeech();
+    }
+
+    function onRateChange() {
+      const r = document.getElementById("ttsRate");
+      try { localStorage.setItem(TTS_RATE_KEY, r.value); } catch (e) {}
+      const out = document.getElementById("ttsRateVal");
+      if (out) out.textContent = `${parseFloat(r.value).toFixed(1)}×`;
+    }
+
+    function testVoice(btn) {
+      speakText(btn, "Hej! Sådan lyder oplæsningen af håndbogen med den valgte stemme og det valgte tempo.");
+    }
+
+    function setupVoicePicker() {
+      if (!("speechSynthesis" in window)) return;
+      initTtsRate();
+      populateVoices();
     }
 
     function makeTtsButton(label, title, onClickFn) {
