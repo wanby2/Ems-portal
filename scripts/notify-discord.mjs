@@ -53,6 +53,8 @@ function toLines(inner) {
     .replace(/<span class="role-pill[^"]*">([\s\S]*?)<\/span>/g, "\n§§PILL§§$1\n")
     .replace(/<div class="card-sub"[^>]*>([\s\S]*?)<\/div>/g, "\n§§SUB§§$1\n")
     .replace(/<div class="skills-label">([\s\S]*?)<\/div>/g, "\n§§LBL§§$1\n")
+    .replace(/<pre\b[^>]*>([\s\S]*?)<\/pre>/g, (_, t) =>
+      "\n§§PRE§§" + t.replace(/<br\s*\/?>/g, "\n").replace(/<[^>]+>/g, "").replace(/\r?\n/g, "\u2424") + "\n")
     .replace(/<br\s*\/?>/g, "\n")
     .replace(/<h3\b[^>]*>/g, "\n**__")
     .replace(/<\/h3>/g, "__**\n")
@@ -98,7 +100,7 @@ function diffLines(oldL, newL) {
 const clip = (s, n = 180) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
 // ---------- Pænt Discord-layout ----------
-const PILL = "§§PILL§§", SUB = "§§SUB§§", LBL = "§§LBL§§";
+const PILL = "§§PILL§§", SUB = "§§SUB§§", LBL = "§§LBL§§", PRE = "§§PRE§§";
 const SECTION_COLORS = {
   regler: 0xf59e0b, medical: 0x3b82f6, ems: 0x10b981, videregaaende: 0xa855f7,
   direktoer: 0xeab308, forord: 0x6883a3, forventninger: 0x6883a3, oversigt: 0x6883a3,
@@ -106,8 +108,23 @@ const SECTION_COLORS = {
 };
 const colorFor = (id) => SECTION_COLORS[id] ?? 0x3b82f6;
 
+function chunkByLines(text, max) {
+  const parts = [];
+  let cur = "";
+  for (const l of text.split("\n")) {
+    const line = l.length > max ? l.slice(0, max - 1) + "…" : l;
+    if (cur && cur.length + 1 + line.length > max) { parts.push(cur); cur = line; }
+    else cur += (cur ? "\n" : "") + line;
+  }
+  if (cur) parts.push(cur);
+  return parts;
+}
+
 // Én linje → { text, rule }
 function fmtLine(raw) {
+  if (raw.startsWith(PRE)) { // skabelon → kodeboks (bevarer layout, og Discord giver en kopiér-knap)
+    return { pre: true, body: raw.slice(PRE.length).replace(/\u2424/g, "\n").replace(/[ \t]+\n/g, "\n").trim() };
+  }
   if (raw.startsWith(SUB)) return { text: "*" + raw.slice(SUB.length) + "*" };
   if (raw.startsWith(LBL)) return { text: "▫️ *" + raw.slice(LBL.length) + "*" };
   const m = raw.match(/^(§ \d+\.\d+) (.*)$/);
@@ -136,6 +153,14 @@ function splitGroups(lines, isMarked) {
     if (cur && raw.startsWith(PILL)) { cur.pill = raw.slice(PILL.length); continue; }
     if (raw.startsWith(PILL)) continue;
     const e = fmtLine(raw);
+    if (e.pre) { // lange skabeloner deles ved linjeskift, så intet bliver klippet af
+      chunkByLines(e.body, 950).forEach((part, k) => {
+        const ent = { text: "```\n" + part + "\n```", pre: true };
+        if (k === 0 && mk) { ent.text = "🔸 *Ny eller ændret skabelon*\n" + ent.text; hasMarks = true; }
+        (cur ? cur.entries : intro).push(ent);
+      });
+      continue;
+    }
     if (mk) { e.text = "🔸 " + e.text; hasMarks = true; }
     (cur ? cur.entries : intro).push(e);
   }
