@@ -4358,8 +4358,10 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            content: lines.join("
-"),
+            content: lines.join("\n"),
+            allowed_mentions: { parse: [] }
+          })
+        });
             allowed_mentions: { parse: [] }
           })
         });
