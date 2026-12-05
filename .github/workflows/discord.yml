@@ -1,0 +1,21 @@
+name: Discord-besked ved ændringer i håndbogen
+
+on:
+  push:
+    branches: [main, master]
+    paths: [index.html]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # skal bruge forrige commit til sammenligning
+
+      - name: Send Discord-beskeder for ændrede sektioner
+        run: node scripts/notify-discord.mjs
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          # Valgfrit: link i beskeden direkte til sektionen, fx https://dit-navn.github.io/repo/
+          SITE_URL: ""
