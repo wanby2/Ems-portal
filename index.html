@@ -4362,9 +4362,6 @@
             allowed_mentions: { parse: [] }
           })
         });
-            allowed_mentions: { parse: [] }
-          })
-        });
         if (!res.ok) throw new Error("Discord svarede " + res.status);
         try { localStorage.setItem(ABSENCE_COOLDOWN_KEY, String(Date.now())); } catch (err) {}
         f.reset();
