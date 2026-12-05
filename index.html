@@ -1154,6 +1154,19 @@
     .tts-hint:empty { display: none; }
     .tts-test.speaking { background: var(--warning); border-color: var(--warning); color: #0f172a; }
     @media print { .tts-panel { display: none !important; } }
+
+    /* ===== Fraværsmelding ===== */
+    .abs-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .abs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    #absForm input[type=date] { color-scheme: dark; }
+    #absForm .abs-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .abs-hint { font-size: 0.8rem; color: var(--text-muted); margin-top: 5px; }
+    .abs-hint.warn { color: #fbbf24; font-weight: 600; }
+    .abs-msg { display: none; font-size: 0.88rem; margin-top: 12px; padding: 9px 13px; border-radius: var(--radius-sm); }
+    .abs-msg.show { display: block; }
+    .abs-msg.ok { background: var(--success-soft); color: #a7f3d0; border: 1px solid rgba(16,185,129,0.3); }
+    .abs-msg.err { background: var(--danger-soft); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+    @media print { #fravaer { display: none !important; } }
   </style>
 </head>
 <body class="">
@@ -1209,7 +1222,7 @@
 <li><a class="nav-link" href="#eksamen" onclick="closeSidebarMobile()"><span class="nav-icon">📝</span> <span>Eksamen</span></a></li>
 <li><a class="nav-link" href="#videregaaende" onclick="closeSidebarMobile()"><span class="nav-icon">🎓</span> <span>Videregående uddannelser</span></a></li>
 <li><a class="nav-link" href="#regler" onclick="closeSidebarMobile()"><span class="nav-icon">⚖️</span> <span>Regelsæt</span></a></li><li><a class="nav-link" href="#radiokoder" onclick="closeSidebarMobile()"><span class="nav-icon">📻</span> <span>Radiokoder &amp; Callsigns</span></a></li>
-<li class=""><a class="nav-link" href="#dokumenter" onclick="closeSidebarMobile()"><span class="nav-icon">📄</span> <span>Link til dokumenter</span></a></li><li><a class="nav-link" href="#journal-template-w6c6" onclick="closeSidebarMobile()"><span class="nav-icon">📝</span> <span>Journal template</span></a></li><li><a class="nav-link" href="#tjeklister" onclick="closeSidebarMobile()"><span class="nav-icon">✅</span> <span>Uddannelses Tjeklister</span></a></li></ul>
+<li class=""><a class="nav-link" href="#dokumenter" onclick="closeSidebarMobile()"><span class="nav-icon">📄</span> <span>Link til dokumenter</span></a></li><li><a class="nav-link" href="#journal-template-w6c6" onclick="closeSidebarMobile()"><span class="nav-icon">📝</span> <span>Journal template</span></a></li><li><a class="nav-link" href="#tjeklister" onclick="closeSidebarMobile()"><span class="nav-icon">✅</span> <span>Uddannelses Tjeklister</span></a></li><li><a class="nav-link" href="#fravaer" onclick="closeSidebarMobile()"><span class="nav-icon">📅</span> <span>Fraværsmelding</span></a></li></ul>
 </div>
 <div class="sidebar-footer">
 <button class="btn btn-ghost btn-sm admin-login-btn" id="adminLoginBtn" onclick="toggleAdminFromSidebar()" type="button">🔒 Admin login</button>
@@ -1279,7 +1292,7 @@
 <span class="latest-update-date">Opdateret: <strong data-editable="" id="dateLatestUpdate">05.12.2026</strong></span>
 </div>
 <p data-editable="" id="nyesteOpdateringText">Her vises de seneste ændringer i håndbogen.</p>
-<ul class="latest-update-list" id="nyesteOpdateringLog"><li data-date="05.12.2026" data-editable="">Oplæsning: du kan nu vælge stemme og tempo (under søgefeltet).</li><li data-date="05.12.2026" data-editable="">Medicinlisten er nu et klikbart link.</li><li data-date="05.12.2026" data-editable="">Konsekvens-oversigten viser nu mundtlig/skriftlig advarsel og suspendering.</li><li data-date="05.12.2026" data-editable="">Eksamen er samlet i ét kort.</li><li data-date="05.12.2026" data-editable="">Ny sektion "Tjeklister" med uddannelsestjekliste til Medical og EMT, som kan kopieres.</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt kort "Nyt punkt" under Journal template.</li><li data-date="05.12.2026" data-editable="">Oprettet ny sektion: "Journal template".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt punkt under "📜 Generelle regler".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt punkt under "Standard Radiomeldinger".</li><li data-date="05.12.2026" data-editable="">Slettet punkt i "📜 Generelle regler": "Ny regelIndhold tilføjes snart.".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt punkt under "📜 Generelle regler".</li><li data-date="05.12.2026" data-editable="">Slettet sektion: "Medarbejder".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt kort "Telefon Liste" under Link til dokumenter.</li><li data-date="05.12.2026" data-editable="">Slettet kort: "8. test".</li></ul>
+<ul class="latest-update-list" id="nyesteOpdateringLog"><li data-date="05.12.2026" data-editable="">Ny sektion "Fraværsmelding": skema der sender fravær til kanalen #fravær.</li><li data-date="05.12.2026" data-editable="">Oplæsning: du kan nu vælge stemme og tempo (under søgefeltet).</li><li data-date="05.12.2026" data-editable="">Medicinlisten er nu et klikbart link.</li><li data-date="05.12.2026" data-editable="">Konsekvens-oversigten viser nu mundtlig/skriftlig advarsel og suspendering.</li><li data-date="05.12.2026" data-editable="">Eksamen er samlet i ét kort.</li><li data-date="05.12.2026" data-editable="">Ny sektion "Tjeklister" med uddannelsestjekliste til Medical og EMT, som kan kopieres.</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt kort "Nyt punkt" under Journal template.</li><li data-date="05.12.2026" data-editable="">Oprettet ny sektion: "Journal template".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt punkt under "📜 Generelle regler".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt punkt under "Standard Radiomeldinger".</li><li data-date="05.12.2026" data-editable="">Slettet punkt i "📜 Generelle regler": "Ny regelIndhold tilføjes snart.".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt punkt under "📜 Generelle regler".</li><li data-date="05.12.2026" data-editable="">Slettet sektion: "Medarbejder".</li><li data-date="05.12.2026" data-editable="">Tilføjet nyt kort "Telefon Liste" under Link til dokumenter.</li><li data-date="05.12.2026" data-editable="">Slettet kort: "8. test".</li></ul>
 </div>
 <section class="handbook-section" data-section="" data-section-name="Forord — Velkommen til hospitalet!" id="forord">
 <div class="section-header">
@@ -2233,6 +2246,65 @@
 <div class="card-attachments"></div>
 </div>
 </div>
+</section><section class="handbook-section" data-section="" data-section-name="Fraværsmelding" id="fravaer">
+<div class="section-header">
+<h2 class="section-title"><span>📅</span> <span data-editable="">Fraværsmelding</span></h2>
+<div class="section-header-right">
+<span class="section-badge" data-editable="">Skema</span>
+<div class="admin-section-controls">
+<button class="btn btn-sm btn-ghost" data-move-sec="up" onclick="moveSection(this, -1)" title="Flyt sektion op" type="button">⬆️ Op</button>
+<button class="btn btn-sm btn-ghost" data-move-sec="down" disabled="" onclick="moveSection(this, 1)" title="Flyt sektion ned" type="button">⬇️ Ned</button>
+<button class="btn btn-sm btn-ghost" onclick="openAddCardModal('fravaer')">+ Kort</button>
+<button class="btn btn-sm btn-danger" onclick="deleteSection(this)">🗑️ Slet sektion</button>
+</div>
+</div>
+</div>
+<div class="cards-grid single">
+<div class="card" data-searchable="">
+<div class="abs-head">
+<h3 class="card-title" data-editable="">📅 Fraværsmelding</h3>
+<span class="role-pill pill-hr">Skema</span>
+</div>
+<p data-editable="">Udfyld skemaet, når du er fraværende. Meddelelsen sendes direkte til kanalen #fravær. Ved fravær i mere end 4 sammenhængende dage skal du også give besked til din nærmeste leder, og fravær på ubestemt tid er ikke tilladt.</p>
+<form id="absForm" novalidate="" onsubmit="submitAbsence(event)">
+<div class="abs-grid">
+<div class="form-group">
+<label for="absNavn">Medarbejder</label>
+<input autocomplete="off" class="form-control" id="absNavn" maxlength="60" name="medarbejder" placeholder="Dit navn" type="text"/>
+</div>
+<div class="form-group">
+<label for="absType">Fraværstype</label>
+<select class="form-control" id="absType" name="fravaerstype">
+<option value="">Vælg type…</option>
+<option value="Ferie">Ferie</option>
+<option value="Sygdom">Sygdom</option>
+<option value="Privat">Privat</option>
+<option value="Andet">Andet</option>
+</select>
+</div>
+<div class="form-group">
+<label for="absFra">Fra</label>
+<input class="form-control" id="absFra" name="fra" oninput="absUpdateHint()" type="date"/>
+</div>
+<div class="form-group">
+<label for="absTil">Til</label>
+<input class="form-control" id="absTil" name="til" oninput="absUpdateHint()" type="date"/>
+</div>
+</div>
+<div class="form-group">
+<label for="absNote">Bemærkning (valgfri)</label>
+<textarea class="form-control" id="absNote" maxlength="300" name="note" placeholder="Fx om du kan kontaktes, eller hvem der dækker din vagt"></textarea>
+</div>
+<div class="abs-hp" aria-hidden="true"><label>Lad feltet stå tomt <input autocomplete="off" name="website" tabindex="-1" type="text"/></label></div>
+<div class="abs-hint" id="absHint"></div>
+<div class="modal-actions" style="justify-content:flex-start;">
+<button class="btn btn-primary" id="absSubmit" type="submit">📤 Send fraværsmelding</button>
+</div>
+<div class="abs-msg" id="absMsg" role="status"></div>
+</form>
+<div class="card-attachments"></div>
+</div>
+</div>
 </section><div class="admin-add-section-bar" id="adminAddSectionBar">
 <button class="btn btn-primary" onclick="openAddSectionModal()" type="button">📁 + Opret ny sektion i håndbogen</button>
 <button class="btn btn-ghost" onclick="openAddCardModal()" type="button">➕ Tilføj nyt kort til eksisterende sektion</button>
@@ -3003,7 +3075,7 @@
       const nodes = [];
       let n;
       while ((n = walker.nextNode())) {
-        if (n.nodeValue.trim() && !["SCRIPT", "STYLE", "BUTTON"].includes(n.parentNode.tagName)) {
+        if (n.nodeValue.trim() && !["SCRIPT", "STYLE", "BUTTON", "OPTION", "TEXTAREA", "SELECT"].includes(n.parentNode.tagName)) {
           nodes.push(n);
         }
       }
@@ -3677,6 +3749,9 @@
       docClone.querySelectorAll("#saveGithubBtn, #webhookSaveBtn").forEach(b => b.removeAttribute("disabled"));
       const whList = docClone.querySelector("#webhookList"); if (whList) whList.replaceChildren();
       const whMsg = docClone.querySelector("#webhookMsg"); if (whMsg) { whMsg.textContent = ""; whMsg.className = "wh-msg"; }
+      const absMsgEl = docClone.querySelector("#absMsg"); if (absMsgEl) { absMsgEl.textContent = ""; absMsgEl.className = "abs-msg"; }
+      const absHintEl = docClone.querySelector("#absHint"); if (absHintEl) { absHintEl.textContent = ""; absHintEl.className = "abs-hint"; }
+      const absBtnEl = docClone.querySelector("#absSubmit"); if (absBtnEl) absBtnEl.removeAttribute("disabled");
       return { htmlStr: "<!DOCTYPE html>\n" + docClone.outerHTML, formattedNow };
     }
 
@@ -4211,6 +4286,93 @@
           }
         }
       });
+    }
+
+    // ===== Fraværsmelding → direkte til Discord-webhook (#fravær) =====
+    const ABSENCE_WEBHOOK_URL = "INDSÆT_DIN_DISCORD_WEBHOOK_URL_HER";
+    const ABSENCE_COOLDOWN_KEY = "hospitalet-fravaer-sidst";
+    const ABSENCE_COOLDOWN_MS = 30000;
+
+    function absDays(fra, til) {
+      if (!fra || !til) return null;
+      const a = Date.parse(fra + "T00:00:00Z"), b = Date.parse(til + "T00:00:00Z");
+      if (isNaN(a) || isNaN(b)) return null;
+      return Math.round((b - a) / 86400000) + 1;
+    }
+
+    function absUpdateHint() {
+      const hint = document.getElementById("absHint");
+      if (!hint) return;
+      const d = absDays(document.getElementById("absFra").value, document.getElementById("absTil").value);
+      hint.className = "abs-hint";
+      if (d === null) { hint.textContent = ""; return; }
+      if (d < 1) { hint.textContent = "Slutdato skal være samme dag som eller efter startdato."; hint.classList.add("warn"); return; }
+      hint.textContent = `Varighed: ${d} ${d === 1 ? "dag" : "dage"}.` + (d > 4 ? " Over 4 sammenhængende dage – husk også at give besked til din nærmeste leder." : "");
+      if (d > 4) hint.classList.add("warn");
+    }
+
+    function absMessage(text, kind) {
+      const el = document.getElementById("absMsg");
+      if (!el) return;
+      el.textContent = text || "";
+      el.className = "abs-msg" + (text ? " show " + (kind || "err") : "");
+    }
+
+    async function submitAbsence(e) {
+      e.preventDefault();
+      const f = e.target;
+      if (f.website.value) return; // honeypot mod robotter
+      const navn = f.medarbejder.value.trim();
+      const type = f.fravaerstype.value;
+      const fra = f.fra.value, til = f.til.value;
+      const note = f.note.value.trim();
+      const dage = absDays(fra, til);
+
+      if (!navn) return absMessage("Skriv dit navn.", "err");
+      if (!type) return absMessage("Vælg en fraværstype.", "err");
+      if (!fra || !til) return absMessage("Udfyld både Fra og Til. Fravær på ubestemt tid er ikke tilladt.", "err");
+      if (dage < 1) return absMessage("Slutdato skal være samme dag som eller efter startdato.", "err");
+      if (!ABSENCE_WEBHOOK_URL || ABSENCE_WEBHOOK_URL.includes("INDSÆT_DIN")) {
+        return absMessage("Fraværsmeldingen er ikke sat op endnu. Kontakt ledelsen.", "err");
+      }
+
+      let last = 0;
+      try { last = parseInt(localStorage.getItem(ABSENCE_COOLDOWN_KEY) || "0", 10) || 0; } catch (err) {}
+      if (Date.now() - last < ABSENCE_COOLDOWN_MS) return absMessage("Vent et øjeblik, før du sender en ny fraværsmelding.", "err");
+
+      const btn = document.getElementById("absSubmit");
+      btn.disabled = true;
+      absMessage("Sender…", "ok");
+
+      const lines = [
+        `📅 **Ny fraværsmelding**`,
+        `**Medarbejder:** ${navn}`,
+        `**Type:** ${type}`,
+        `**Periode:** ${fra} til ${til} (${dage} ${dage === 1 ? "dag" : "dage"})`
+      ];
+      if (dage > 4) lines.push(`⚠️ *Over 4 sammenhængende dage – husk også besked til nærmeste leder.*`);
+      if (note) lines.push(`**Bemærkning:** ${note}`);
+
+      try {
+        const res = await fetch(ABSENCE_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            content: lines.join("
+"),
+            allowed_mentions: { parse: [] }
+          })
+        });
+        if (!res.ok) throw new Error("Discord svarede " + res.status);
+        try { localStorage.setItem(ABSENCE_COOLDOWN_KEY, String(Date.now())); } catch (err) {}
+        f.reset();
+        absUpdateHint();
+        absMessage("Fraværsmeldingen er sendt til #fravær.", "ok");
+      } catch (err) {
+        absMessage("Kunne ikke sende fraværsmeldingen (" + err.message + "). Prøv igen, eller skriv den i kanalen manuelt.", "err");
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     window.addEventListener("beforeunload", stopSpeech);
