@@ -9,9 +9,17 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}.layout{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);padding:24px 16px;background:#0f172a;border-right:1px solid var(--border);overflow:auto}.brand{padding:4px 10px 22px;border-bottom:1px solid var(--border);margin-bottom:18px}.brand .icon{font-size:30px}.brand small{display:block;color:#93c5fd;font-size:11px;font-weight:800;letter-spacing:.13em}.brand strong{font-size:18px}.nav-title{padding:10px;color:#718096;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.nav a{display:flex;gap:10px;align-items:center;padding:9px 10px;margin:2px 0;border-radius:8px;color:#cbd5e1;text-decoration:none;font-size:13px}.nav a:hover,.nav a:focus{background:var(--elev);color:white}.nav .back{color:#93c5fd;border:1px solid var(--border);margin-bottom:14px}.main{margin-left:var(--side);max-width:1120px;padding:38px clamp(20px,5vw,64px) 80px}.hero{padding:30px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(125deg,#142746,#111827 65%);margin-bottom:28px}.eyebrow{color:#93c5fd;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:8px 0}.hero p{color:var(--muted);max-width:760px;margin:10px 0 0}.notice{border:1px solid #92400e;background:#78350f25;color:#fde68a;padding:14px 16px;border-radius:10px;margin:18px 0 28px}.section{margin:30px 0}.section h2{font-size:24px;margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid var(--border)}.section h3{font-size:17px;margin:18px 0 7px;color:#bfdbfe}.section p{color:#d2dbe7;margin:8px 0}.section ul,.section ol{padding-left:22px;color:#d2dbe7}.section li{margin:6px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:17px}.card h3{margin:0 0 7px;color:#bfdbfe}.card p{margin:0;color:var(--muted);font-size:14px}.tag{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;background:#1e3a5f;color:#bfdbfe;margin-bottom:8px}.callout{padding:14px 16px;border-left:3px solid var(--blue);background:#172033;border-radius:0 9px 9px 0;margin:14px 0;color:#dbeafe}.callout.warn{border-color:var(--yellow);background:#3b2b102e;color:#fde68a}.callout.danger{border-color:var(--red);background:#451a1a40;color:#fecaca}.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--border);vertical-align:top}th{background:#1e293b;color:#bfdbfe;font-size:13px}td{color:#d2dbe7;font-size:14px}tr:last-child td{border-bottom:0}.checklist{list-style:none;padding:0!important}.checklist li{padding:7px 0;border-bottom:1px solid #283548}.checklist li:before{content:'□';color:var(--blue);font-weight:bold;margin-right:10px}.top{position:fixed;right:20px;bottom:20px;background:#1d4ed8;color:white;text-decoration:none;padding:9px 13px;border-radius:9px;box-shadow:0 5px 20px #0006}.footer{border-top:1px solid var(--border);margin-top:48px;padding-top:18px;color:#8291a7;font-size:12px}.mobile-head{display:none}
 @media(max-width:800px){.sidebar{position:relative;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:15px}.brand{padding-bottom:10px;margin-bottom:8px}.nav{display:flex;flex-wrap:wrap;gap:3px}.nav-title{width:100%;padding:8px 10px 3px}.nav a{font-size:12px;padding:7px 9px}.main{margin:0;padding:20px 16px 60px}.hero{padding:22px}.top{right:12px;bottom:12px}}
 @media print{body{background:white;color:#111}.sidebar,.top{display:none}.main{margin:0;max-width:none;padding:0}.hero,.card,.callout{background:white!important;color:#111;border:1px solid #aaa}.section p,.section li,td{color:#222}.section h2,.section h3{color:#111}}
+
+/* SAMS-lignende søgning og adgang */
+.search-panel{position:sticky;top:10px;z-index:5;margin:0 0 22px;padding:12px;background:#0f172a;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px #0004}
+.search-row{display:flex;gap:8px;align-items:center}.search-row input{flex:1;min-width:0;background:#111827;color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:12px 14px;font:inherit;outline:none}.search-row input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #60a5fa22}.search-row button,.login-box button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:11px 14px;font-weight:700;cursor:pointer}.search-help,.search-result{color:var(--muted);font-size:12px;margin:6px 2px 0}.search-result:empty{display:none}.search-hit{outline:2px solid #60a5fa;border-radius:8px;background:#1e3a5f55!important}.access-screen{position:fixed;inset:0;z-index:1000;background:#080e1b;display:grid;place-items:center;padding:20px}.login-box{width:min(420px,100%);background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:28px;box-shadow:0 20px 70px #0009;text-align:center}.login-box .brain{font-size:42px}.login-box h2{margin:8px 0}.login-box p{color:var(--muted)}.login-box input{width:100%;margin:12px 0;background:#0b1120;color:white;border:1px solid var(--border2);border-radius:8px;padding:12px;font:inherit}.login-box button{width:100%}.login-error{color:#fca5a5;font-size:13px;min-height:20px}.locked .layout,.locked .top{display:none!important}.section.search-hidden{display:none!important}.search-mark{background:#fbbf24;color:#111827;border-radius:2px;padding:0 1px}
+@media(max-width:800px){.search-panel{position:relative;top:auto}.search-row{flex-wrap:wrap}.search-row input{flex-basis:100%}}
 </style>
 </head>
-<body id="top">
+<body id="top" class="locked">
+<div class="access-screen" id="accessScreen">
+  <div class="login-box"><div class="brain">🧠</div><div class="eyebrow">SAMS · INTERN MATERIALE</div><h2>Psykiatrisk Håndbog</h2><p>Indtast adgangskoden for at åbne håndbogen.</p><form id="accessForm"><input id="accessPassword" type="password" placeholder="Adgangskode" autocomplete="current-password" aria-label="Adgangskode"><button type="submit">Åbn håndbogen</button></form><div class="login-error" id="loginError" role="alert"></div><p style="font-size:11px">Intern FiveM roleplay-vejledning</p></div>
+</div>
 <div class="layout">
 <aside class="sidebar">
   <div class="brand"><div class="icon">🧠</div><small>SAMS · INTERN MATERIALE</small><strong>Psykiatrisk Håndbog</strong></div>
@@ -21,7 +29,8 @@
     <a href="#formaal">🎯 Formål og rolle</a><a href="#grundprincipper">🤝 Grundprincipper</a><a href="#samtale">🗣️ Den psykiatriske samtale</a><a href="#vurdering">📝 Vurdering</a><a href="#tilstande">🧩 Psykiske tilstande</a><a href="#krise">🚨 Akut krise</a><a href="#indlaeggelse">🏥 Indlæggelse og samarbejde</a><a href="#journal">📋 Journalføring</a><a href="#etik">🔒 Etik og grænser</a><a href="#tjekliste">✅ Tjekliste</a>
   </nav>
 </aside>
-<main class="main">
+<main class="main" id="mainContent">
+<div class="search-panel"><div class="search-row"><input id="handbookSearch" type="search" placeholder="🔍 Søg i hele håndbogen…" autocomplete="off" aria-label="Søg i hele håndbogen"><button type="button" id="clearSearch">Ryd søgning</button></div><div class="search-help">Søg efter emner, begreber eller ord i håndbogen. Tryk Ctrl + K for at gå til søgefeltet.</div><div class="search-result" id="searchResult" aria-live="polite"></div></div>
 <header class="hero"><div class="eyebrow">San Andreas Medical Services · Specialområde</div><h1>🧠 Psykiatrisk Håndbog</h1><p>En praktisk vejledning til psykiatrisk arbejde i SAMS. Håndbogen beskriver arbejdsgange, samtaler, vurderinger og samarbejde i FiveM roleplay.</p></header>
 <div class="notice"><strong>Vigtigt:</strong> Dette materiale er udarbejdet til rollespil på serveren. Det er ikke en klinisk behandlingsvejledning og må ikke bruges som erstatning for virkelig sundhedsfaglig rådgivning. Hold altid handlinger og behandling inden for serverens RP-regler og den aftalte faglige ramme.</div>
 <section class="section" id="formaal"><h2>🎯 1. Formål og rolle</h2><p>Psykiatriens opgave i SAMS er at skabe troværdige og respektfulde RP-forløb for personer, der oplever psykisk mistrivsel, kriser eller ændret adfærd.</p><div class="grid"><article class="card"><span class="tag">Psykiatrisk læge</span><h3>Udredning og plan</h3><p>Gennemfører samtaler, foretager en samlet RP-vurdering, lægger en plan og koordinerer med relevante afdelinger.</p></article><article class="card"><span class="tag">EMS / akutpersonale</span><h3>Første kontakt</h3><p>Skaber ro, vurderer om der er akut fare eller fysisk skade og tilkalder relevant hjælp ved behov.</p></article><article class="card"><span class="tag">Samarbejde</span><h3>Fælles indsats</h3><p>Udveksler relevante oplysninger og sikrer en tydelig overlevering mellem EMS, akutlæge og psykiatri.</p></article></div></section>
@@ -37,4 +46,42 @@
 <footer class="footer">SAMS · Psykiatrisk Håndbog · Internt FiveM roleplay-materiale<br>Tilbage til <a href="../" style="color:#93c5fd">SAMS-hovedportalen</a>.</footer>
 </main>
 </div><a class="top" href="#top" aria-label="Til toppen">↑ Top</a>
+<script>
+// Adgangskode ønsket af SAMS: bemærk at klient-side kode ikke er en sikker adgangskontrol.
+const HANDBOOK_PASSWORD = "Psy2026";
+// Indsæt en særskilt Discord-webhook her. Brug ikke en webhook, der er beregnet til andre formål.
+const PSYKIATRI_WEBHOOK_URL = "INDSÆT_DISCORD_WEBHOOK_HER";
+let webhookNoticeShown = false;
+async function sendPsyLog(title, description, color=5793266) {
+  if (!PSYKIATRI_WEBHOOK_URL || PSYKIATRI_WEBHOOK_URL.includes("INDSÆT_DISCORD_WEBHOOK_HER")) {
+    if (!webhookNoticeShown) { console.info("Psykiatri-webhook mangler. Indsæt URL i PSYKIATRI_WEBHOOK_URL."); webhookNoticeShown = true; }
+    return;
+  }
+  try { await fetch(PSYKIATRI_WEBHOOK_URL, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({embeds:[{title,description,color,timestamp:new Date().toISOString(),footer:{text:"SAMS · Psykiatrisk Håndbog"}}]})}); }
+  catch(err) { console.warn("Webhook kunne ikke sendes", err); }
+}
+const accessForm=document.getElementById("accessForm");
+accessForm.addEventListener("submit", async e=>{
+  e.preventDefault();
+  const value=document.getElementById("accessPassword").value;
+  if(value===HANDBOOK_PASSWORD){document.body.classList.remove("locked");document.getElementById("accessScreen").remove();sessionStorage.setItem("psykiatriAccess","1");sendPsyLog("Adgang til Psykiatrisk Håndbog","En bruger har åbnet håndbogen.");}
+  else{document.getElementById("loginError").textContent="Forkert adgangskode. Prøv igen.";document.getElementById("accessPassword").select();}
+});
+if(sessionStorage.getItem("psykiatriAccess")==="1"){document.body.classList.remove("locked");document.getElementById("accessScreen").remove();}
+const searchInput=document.getElementById("handbookSearch"), searchResult=document.getElementById("searchResult");
+const searchableSections=[...document.querySelectorAll("main .section")];
+function doHandbookSearch(){
+ const q=searchInput.value.trim().toLocaleLowerCase("da"); let count=0;
+ searchableSections.forEach(section=>{section.classList.remove("search-hidden");section.querySelectorAll(".search-mark").forEach(mark=>mark.replaceWith(document.createTextNode(mark.textContent)));section.normalize();
+  if(!q){return;} const text=section.innerText.toLocaleLowerCase("da"); if(!text.includes(q)){section.classList.add("search-hidden");return;} count++;
+  const walker=document.createTreeWalker(section,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())if(walker.currentNode.nodeValue.toLocaleLowerCase("da").includes(q)&&!walker.currentNode.parentElement.closest("script,style"))nodes.push(walker.currentNode);
+  nodes.forEach(node=>{const val=node.nodeValue,idx=val.toLocaleLowerCase("da").indexOf(q);if(idx<0)return;const frag=document.createDocumentFragment();frag.append(document.createTextNode(val.slice(0,idx)));const mark=document.createElement("mark");mark.className="search-mark";mark.textContent=val.slice(idx,idx+q.length);frag.append(mark,document.createTextNode(val.slice(idx+q.length)));node.replaceWith(frag);});
+ });
+ searchResult.textContent=q?`Fandt ${count} afsnit med “${searchInput.value.trim()}”.`:"";
+ if(q)sendPsyLog("Søgning i Psykiatrisk Håndbog",`Der blev søgt efter: ${searchInput.value.trim().slice(0,100)}`,3447003);
+}
+searchInput.addEventListener("input",doHandbookSearch);
+document.getElementById("clearSearch").addEventListener("click",()=>{searchInput.value="";doHandbookSearch();searchInput.focus();});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();searchInput.focus();searchInput.select();}});
+</script>
 </body></html>
