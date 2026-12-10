@@ -1,10 +1,16 @@
-SAMS PORTAL – OPDATERET MAPPESTRUKTUR
+SAMS-PORTAL – OPDATERING
 
-1. Erstat repositoryets nuværende index.html med denne index.html.
-2. Upload hele mappen psykiatri til samme niveau som index.html.
-3. Linket Psykiatrisk Håndbog vises nu i venstremenuen og åbner ./psykiatri/.
+Indhold:
+- index.html: SAMS-hovedportalen med link til Psykiatrisk Håndbog.
+- psykiatri/index.html: Ekstra underside med Psykiatrisk Håndbog.
 
-VIGTIGT OM ADGANGSKODE
-GitHub Pages er statisk hosting. En fælleskode, der kun kontrolleres i HTML/JavaScript, kan omgås, og filer kan stadig hentes direkte. Derfor er der ikke indbygget en falsk adgangskode her. Hvis indholdet skal være privat, skal vi sætte serverbaseret adgangskontrol foran /psykiatri/ (fx Cloudflare Access eller en backend).
+Upload hele mappen til samme placering på jeres hosting/GitHub Pages, så undermappen
+psykiatri følger med. Linket i hovedportalens menu peger på ./psykiatri/.
 
-Når du sender selve Psykiatrisk Dashboard/HTML-indholdet, lægger vi det ind i psykiatri/index.html og bevarer dets funktioner.
+Bemærk om adgangskontrol:
+En adgangskode, der kun ligger i HTML/JavaScript, kan omgås og beskytter ikke indholdet.
+Hvis siden skal være reelt privat, skal adgangskontrol sættes op på hostingniveau,
+fx via Cloudflare Access eller en anden serverbaseret løsning.
+
+Håndbogens indhold er skrevet til FiveM roleplay og er ikke klinisk vejledning.
+Tilpas den til jeres serverregler og godkendte SAMS-procedurer før brug.
